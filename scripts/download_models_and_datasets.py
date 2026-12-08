@@ -59,8 +59,8 @@ def verify_offline_cache() -> dict[str, object]:
     nli_err = None
     verified_files: list[str] = []
     try:
-        tok = AutoTokenizer.from_pretrained(NLI_MODEL_ID, local_files_only=True)
-        mod = AutoModelForSequenceClassification.from_pretrained(NLI_MODEL_ID, local_files_only=True)
+        tok = AutoTokenizer.from_pretrained(NLI_MODEL_ID, revision=NLI_REVISION, local_files_only=True)
+        mod = AutoModelForSequenceClassification.from_pretrained(NLI_MODEL_ID, revision=NLI_REVISION, local_files_only=True)
         nli_ok = tok is not None and mod is not None
         hf_hub = Path(os.environ.get("HF_HOME", str(Path.home() / ".cache" / "huggingface"))) / "hub"
         snap = hf_hub / "models--cross-encoder--nli-deberta-v3-xsmall" / "snapshots" / NLI_REVISION

@@ -52,8 +52,16 @@ def _load_nli_model() -> tuple[Any, Any, Optional[str]]:
 
             torch.set_num_threads(1)
             try:
-                tok = AutoTokenizer.from_pretrained(settings.NLI_MODEL_NAME, local_files_only=True)
-                mod = AutoModelForSequenceClassification.from_pretrained(settings.NLI_MODEL_NAME, local_files_only=True)
+                tok = AutoTokenizer.from_pretrained(
+                    settings.NLI_MODEL_NAME,
+                    revision=settings.NLI_MODEL_REVISION,
+                    local_files_only=True,
+                )
+                mod = AutoModelForSequenceClassification.from_pretrained(
+                    settings.NLI_MODEL_NAME,
+                    revision=settings.NLI_MODEL_REVISION,
+                    local_files_only=True,
+                )
             except Exception:
                 tok = AutoTokenizer.from_pretrained(settings.NLI_MODEL_NAME, revision=settings.NLI_MODEL_REVISION)
                 mod = AutoModelForSequenceClassification.from_pretrained(settings.NLI_MODEL_NAME, revision=settings.NLI_MODEL_REVISION)
