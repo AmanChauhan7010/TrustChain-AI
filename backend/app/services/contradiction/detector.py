@@ -34,6 +34,15 @@ _MODEL_LOCK = threading.Lock()
 _NLI_PIPELINE: dict[str, Any] = {"tokenizer": None, "model": None, "loaded": False, "error": None}
 
 
+def reset_nli_cache() -> None:
+    """Clear the cached NLI model state (used by tests to isolate configuration changes)."""
+    with _MODEL_LOCK:
+        _NLI_PIPELINE["tokenizer"] = None
+        _NLI_PIPELINE["model"] = None
+        _NLI_PIPELINE["loaded"] = False
+        _NLI_PIPELINE["error"] = None
+
+
 def _load_nli_model() -> tuple[Any, Any, Optional[str]]:
     """Lazy-load and cache the lightweight DeBERTa NLI model on CPU/MPS."""
     if _NLI_PIPELINE["loaded"]:
@@ -423,6 +432,7 @@ class ContradictionDetectionEngine:
             str_pairs.append((text_a, text_b))
 
         tok, mod, err = _load_nli_model()
+        fallback_reason = err or "NLI model disabled by configuration."
         if tok is not None and mod is not None:
             try:
                 import torch
@@ -461,10 +471,11 @@ class ContradictionDetectionEngine:
                 return results, "deberta_nli"
             except Exception as exc:
                 logger.warning(f"NLI batch inference error, falling back to heuristic: {exc}")
+                fallback_reason = f"NLI inference error: {exc}"
 
         # Offline heuristic fallback if model cannot run
         fallback_results = [self._heuristic_nli(p, h) for p, h in str_pairs]
-        return fallback_results, f"offline_heuristic_fallback ({err or 'disabled'})"
+        return fallback_results, f"offline_heuristic_fallback ({fallback_reason})"
 
     @staticmethod
     def _heuristic_nli(text_a: str, text_b: str) -> dict[str, Any]:

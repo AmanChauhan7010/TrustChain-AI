@@ -59,24 +59,23 @@ _INITIALIZED = False
 def _ensure_runtime_initialized() -> None:
     """Idempotent initialization for both ASGI lifespan servers and serverless cold starts."""
     global _INITIALIZED
-    if _INITIALIZED:
-        return
-    with _INIT_LOCK:
-        if _INITIALIZED:
-            return
-        init_db()
-        live_db = SessionLocal()
-        try:
-            bootstrap_admin_from_env(live_db)
-        finally:
-            live_db.close()
-        if settings.ENABLE_NLI_MODEL:
-            from backend.app.services.contradiction.detector import _load_nli_model
+    cur_settings = get_settings()
+    if not _INITIALIZED:
+        with _INIT_LOCK:
+            if not _INITIALIZED:
+                init_db()
+                live_db = SessionLocal()
+                try:
+                    bootstrap_admin_from_env(live_db)
+                finally:
+                    live_db.close()
+                if cur_settings.APP_ENV.lower() != "production":
+                    _seed_initial_demo_decisions()
+                _INITIALIZED = True
+    if cur_settings.ENABLE_NLI_MODEL:
+        from backend.app.services.contradiction.detector import _load_nli_model
 
-            _load_nli_model()
-        if settings.APP_ENV.lower() != "production":
-            _seed_initial_demo_decisions()
-        _INITIALIZED = True
+        _load_nli_model()
 
 
 @asynccontextmanager
@@ -109,10 +108,11 @@ _RATE_WINDOWS: dict[str, deque[float]] = defaultdict(deque)
 @app.middleware("http")
 async def security_and_rate_limit_middleware(request: Request, call_next):
     _ensure_runtime_initialized()
+    cur_settings = get_settings()
     # Enforce Content-Length upper bound before reading payload
     content_len = request.headers.get("content-length")
     if content_len and content_len.isdigit():
-        if int(content_len) > settings.MAX_REQUEST_BODY_BYTES:
+        if int(content_len) > cur_settings.MAX_REQUEST_BODY_BYTES:
             return JSONResponse(
                 status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                 content={"detail": "Request payload exceeds configured size ceiling."},
@@ -130,7 +130,7 @@ async def security_and_rate_limit_middleware(request: Request, call_next):
         cutoff = now - 60.0
         while win and win[0] < cutoff:
             win.popleft()
-        limit = max(1, int(settings.RATE_LIMIT_PER_MINUTE))
+        limit = max(1, int(cur_settings.RATE_LIMIT_PER_MINUTE))
         if len(win) >= limit:
             return JSONResponse(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -165,7 +165,7 @@ async def security_and_rate_limit_middleware(request: Request, call_next):
             "path": path,
             "status_code": response.status_code,
             "latency_ms": latency_ms,
-            "environment": settings.APP_ENV,
+            "environment": cur_settings.APP_ENV,
             "error_category": (
                 "auth_error"
                 if response.status_code in {401, 403}

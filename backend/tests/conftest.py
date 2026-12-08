@@ -1,14 +1,26 @@
-"""Pytest fixtures ensuring model_registry.json and model artifacts remain clean after tests."""
+"""Pytest fixtures ensuring model_registry.json, settings, and NLI cache remain isolated across tests."""
 
 from __future__ import annotations
 
 from pathlib import Path
 import pytest
 
+from backend.app.core.config import get_settings
 from backend.app.services.confidence.engine import reload_confidence_model
+from backend.app.services.contradiction.detector import reset_nli_cache
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 MODELS_DIR = ROOT_DIR / "models"
+
+
+@pytest.fixture(autouse=True)
+def reset_nli_and_settings_state():
+    """Ensure settings and NLI model caches never leak across tests."""
+    get_settings.cache_clear()
+    reset_nli_cache()
+    yield
+    get_settings.cache_clear()
+    reset_nli_cache()
 
 
 @pytest.fixture(autouse=True, scope="session")

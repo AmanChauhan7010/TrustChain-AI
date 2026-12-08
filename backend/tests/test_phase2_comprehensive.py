@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
 
+from backend.app.core.config import get_settings
 from backend.app.database.models import DecisionRecordORM
 from backend.app.database.session import DemoSessionLocal
 from backend.app.main import app
@@ -19,7 +22,10 @@ from backend.app.schemas import (
     PolicyStatus,
 )
 from backend.app.services.case_loader import CaseLoader
-from backend.app.services.contradiction.detector import ContradictionDetectionEngine
+from backend.app.services.contradiction.detector import (
+    ContradictionDetectionEngine,
+    reset_nli_cache,
+)
 from backend.app.services.decision.orchestrator import DecisionOrchestrator
 from backend.app.services.external_adapter import three_way_row_to_case
 from backend.app.services.feedback.engine import ControlledRecalibrationEngine
@@ -89,21 +95,132 @@ def test_confidence_threshold_boundaries_trigger_abstention():
     assert audit_low.audited_decision == DecisionType.MANUAL_REVIEW
 
 
-def test_nli_vs_offline_fallback_modes():
+def _make_fake_nli_components(logits_rows: list[list[float]] | None = None, raise_on_infer: Exception | None = None):
+    import torch
+
+    class _FakeTokenizer:
+        def __call__(self, premises, hypotheses, **_kwargs):
+            return {"input_ids": [[1] * len(premises)], "attention_mask": [[1] * len(hypotheses)]}
+
+    class _FakeModel:
+        config = SimpleNamespace(id2label={0: "contradiction", 1: "entailment", 2: "neutral"})
+
+        def eval(self):
+            return self
+
+        def __call__(self, **_kwargs):
+            if raise_on_infer is not None:
+                raise raise_on_infer
+            rows = logits_rows or [[4.0, -2.0, -2.0], [-2.0, -2.0, 4.0]]
+            return SimpleNamespace(logits=torch.tensor(rows, dtype=torch.float32))
+
+    return _FakeTokenizer(), _FakeModel()
+
+
+def test_nli_vs_offline_fallback_modes(monkeypatch):
     detector = ContradictionDetectionEngine()
     pairs = [
         ("All 20 ordered sensors were delivered in full.", "Five sensors remain undelivered and backordered."),
         ("The invoice carries Net 30 payment terms.", "The vendor headquarters is in Mumbai."),
     ]
+
+    # 1. NLI-enabled execution path using mocked transformer inference interface
+    monkeypatch.setenv("ENABLE_NLI_MODEL", "true")
+    get_settings.cache_clear()
+    reset_nli_cache()
+    fake_tok, fake_mod = _make_fake_nli_components()
+    monkeypatch.setattr("transformers.AutoTokenizer.from_pretrained", lambda *a, **k: fake_tok)
+    monkeypatch.setattr("transformers.AutoModelForSequenceClassification.from_pretrained", lambda *a, **k: fake_mod)
+
     res_nli, mode_nli = detector.classify_text_pairs(pairs)
     assert mode_nli == "deberta_nli"
     assert res_nli[0]["label"] == "CONTRADICTION"
+    assert res_nli[0]["layer"] == "Layer2_DeBERTa_NLI"
+    assert res_nli[0]["contradiction_prob"] > 0.9
+    assert res_nli[1]["label"] == "NEUTRAL"
+    assert res_nli[1]["layer"] == "Layer2_DeBERTa_NLI"
+    assert res_nli[1]["neutral_prob"] > 0.9
 
-    # Simulate unavailable NLI model -> explicit offline fallback mode
-    with patch("backend.app.services.contradiction.detector._load_nli_model", return_value=(None, None, "Simulated offline")):
-        res_fb, mode_fb = detector.classify_text_pairs(pairs)
-    assert "offline_heuristic_fallback" in mode_fb
-    assert res_fb[0]["label"] == "CONTRADICTION"
+    # 2. NLI-disabled execution path using genuine deterministic heuristic fallback
+    monkeypatch.setenv("ENABLE_NLI_MODEL", "false")
+    get_settings.cache_clear()
+    reset_nli_cache()
+
+    res_off, mode_off = detector.classify_text_pairs(pairs)
+    assert "offline_heuristic_fallback" in mode_off
+    assert "NLI model disabled by configuration." in mode_off
+    assert mode_off != "deberta_nli"
+    assert res_off[0]["label"] == "CONTRADICTION"
+    assert res_off[0]["layer"] == "Layer2_Fallback"
+    assert res_off[1]["label"] == "NEUTRAL"
+    assert res_off[1]["layer"] == "Layer2_Fallback"
+
+
+def test_nli_load_failure_and_inference_failure_fallback(monkeypatch):
+    detector = ContradictionDetectionEngine()
+    pairs = [
+        ("All 20 ordered sensors were delivered in full.", "Five sensors remain undelivered and backordered."),
+        ("The invoice carries Net 30 payment terms.", "The vendor headquarters is in Mumbai."),
+    ]
+
+    # 1. Model-loading failure -> explicit fallback reason preserved, never masquerades as DeBERTa
+    monkeypatch.setenv("ENABLE_NLI_MODEL", "true")
+    get_settings.cache_clear()
+    reset_nli_cache()
+
+    def _raise_load(*_args, **_kwargs):
+        raise OSError("Local HF snapshot missing")
+
+    monkeypatch.setattr("transformers.AutoTokenizer.from_pretrained", _raise_load)
+    monkeypatch.setattr("transformers.AutoModelForSequenceClassification.from_pretrained", _raise_load)
+
+    res_load_fail, mode_load_fail = detector.classify_text_pairs(pairs)
+    assert mode_load_fail.startswith("offline_heuristic_fallback")
+    assert "Local HF snapshot missing" in mode_load_fail
+    assert mode_load_fail != "deberta_nli"
+    assert res_load_fail[0]["label"] == "CONTRADICTION"
+    assert res_load_fail[0]["layer"] == "Layer2_Fallback"
+    assert res_load_fail[1]["label"] == "NEUTRAL"
+    assert res_load_fail[1]["layer"] == "Layer2_Fallback"
+
+    # 2. Batch inference failure -> explicit inference error fallback metadata preserved
+    reset_nli_cache()
+    fake_tok, failing_mod = _make_fake_nli_components(raise_on_infer=RuntimeError("Inference timeout"))
+    monkeypatch.setattr("transformers.AutoTokenizer.from_pretrained", lambda *a, **k: fake_tok)
+    monkeypatch.setattr("transformers.AutoModelForSequenceClassification.from_pretrained", lambda *a, **k: failing_mod)
+
+    res_inf_fail, mode_inf_fail = detector.classify_text_pairs(pairs)
+    assert mode_inf_fail.startswith("offline_heuristic_fallback")
+    assert "NLI inference error: Inference timeout" in mode_inf_fail
+    assert mode_inf_fail != "deberta_nli"
+    assert res_inf_fail[0]["label"] == "CONTRADICTION"
+    assert res_inf_fail[0]["layer"] == "Layer2_Fallback"
+    assert res_inf_fail[1]["label"] == "NEUTRAL"
+    assert res_inf_fail[1]["layer"] == "Layer2_Fallback"
+
+
+@pytest.mark.integration
+def test_genuine_deberta_nli_integration():
+    """Optional integration test for genuine pretrained DeBERTa NLI inference when cached locally."""
+    settings = get_settings()
+    if not settings.ENABLE_NLI_MODEL:
+        pytest.skip("Skipping genuine DeBERTa integration test while ENABLE_NLI_MODEL=false.")
+    hf_hub = Path(os.environ.get("HF_HOME", str(Path.home() / ".cache" / "huggingface"))) / "hub"
+    snap = hf_hub / "models--cross-encoder--nli-deberta-v3-xsmall" / "snapshots" / settings.NLI_MODEL_REVISION
+    if not (snap.exists() and (snap / "model.safetensors").exists()):
+        pytest.skip("Skipping genuine DeBERTa integration test: pinned HF cache not present locally.")
+
+    reset_nli_cache()
+    detector = ContradictionDetectionEngine()
+    pairs = [
+        ("All 20 ordered sensors were delivered in full.", "Five sensors remain undelivered and backordered."),
+        ("The invoice carries Net 30 payment terms.", "The vendor headquarters is in Mumbai."),
+    ]
+    res, mode = detector.classify_text_pairs(pairs)
+    assert mode == "deberta_nli"
+    assert res[0]["label"] == "CONTRADICTION"
+    assert res[0]["layer"] == "Layer2_DeBERTa_NLI"
+    assert res[1]["layer"] == "Layer2_DeBERTa_NLI"
 
 
 def test_unseen_uploaded_document_drives_decision_independently():
