@@ -35,9 +35,9 @@ if [ ! -x "$PYTHON_BIN" ]; then
 fi
 
 if [ "$OFFLINE_MODE" != "1" ]; then
-  echo "Installing pinned Python dependencies from requirements.txt..."
+  echo "Installing pinned Python dependencies from requirements-full.txt..."
   "$PYTHON_BIN" -m pip install --upgrade pip >/dev/null
-  "$PYTHON_BIN" -m pip install -r requirements.txt >/dev/null
+  "$PYTHON_BIN" -m pip install -r requirements-full.txt >/dev/null
 fi
 "$PYTHON_BIN" -m pip check
 

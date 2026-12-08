@@ -42,6 +42,33 @@ CONFIDENCE_FEATURES = [
     "provisional_is_reject",
 ]
 
+DEFAULT_COST_MATRIX = {
+    "approve_invalid": 10.0,
+    "reject_valid": 4.0,
+    "manual_review": 1.5,
+    "correct_auto": 0.0,
+}
+
+
+def compute_ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> float:
+    """Compute Expected Calibration Error (ECE)."""
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    n = len(y_true)
+    if n == 0:
+        return 0.0
+    for i in range(n_bins):
+        lo, hi = bins[i], bins[i + 1]
+        if i == n_bins - 1:
+            mask = (y_prob >= lo) & (y_prob <= hi)
+        else:
+            mask = (y_prob >= lo) & (y_prob < hi)
+        if np.any(mask):
+            acc = float(np.mean(y_true[mask]))
+            conf = float(np.mean(y_prob[mask]))
+            ece += (np.sum(mask) / n) * abs(acc - conf)
+    return float(ece)
+
 
 def simulate_provisional_outcomes(
     X_raw: pd.DataFrame,

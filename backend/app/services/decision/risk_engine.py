@@ -11,7 +11,6 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
-import shap
 
 from backend.app.core.config import get_settings
 from backend.app.core.exceptions import ModelArtifactIntegrityError
@@ -72,6 +71,8 @@ def _verify_and_load_risk_bundle() -> tuple[dict[str, Any], Any]:
     try:
         base = bundle.get("base_model")
         if bundle.get("selected_model_name") in {"xgboost", "random_forest"}:
+            import shap
+
             explainer = shap.TreeExplainer(base)
     except Exception as exc:
         logger.warning(f"SHAP TreeExplainer init warning: {exc}")

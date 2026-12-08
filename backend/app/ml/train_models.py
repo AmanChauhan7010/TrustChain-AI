@@ -49,38 +49,13 @@ if str(ROOT_DIR) not in sys.path:
 
 from backend.app.ml.confidence_features import (
     CONFIDENCE_FEATURES,
+    DEFAULT_COST_MATRIX,
     build_confidence_meta_features_batch,
+    compute_ece,
     extract_live_confidence_meta_batch,
     simulate_provisional_outcomes,
 )
 from backend.app.ml.features import FEATURE_COLUMNS, build_feature_dataframe
-
-DEFAULT_COST_MATRIX = {
-    "approve_invalid": 10.0,
-    "reject_valid": 4.0,
-    "manual_review": 1.5,
-    "correct_auto": 0.0,
-}
-
-
-def compute_ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> float:
-    """Compute Expected Calibration Error (ECE)."""
-    bins = np.linspace(0.0, 1.0, n_bins + 1)
-    ece = 0.0
-    n = len(y_true)
-    if n == 0:
-        return 0.0
-    for i in range(n_bins):
-        lo, hi = bins[i], bins[i + 1]
-        if i == n_bins - 1:
-            mask = (y_prob >= lo) & (y_prob <= hi)
-        else:
-            mask = (y_prob >= lo) & (y_prob < hi)
-        if np.any(mask):
-            acc = float(np.mean(y_true[mask]))
-            conf = float(np.mean(y_prob[mask]))
-            ece += (np.sum(mask) / n) * abs(acc - conf)
-    return float(ece)
 
 
 def _evaluate_binary_model(model: Any, X: pd.DataFrame, y: np.ndarray) -> dict[str, Any]:

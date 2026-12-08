@@ -20,12 +20,10 @@ from backend.app.core.config import get_settings
 from backend.app.core.logging import get_logger
 from backend.app.ml.confidence_features import (
     CONFIDENCE_FEATURES,
-    extract_live_confidence_meta_batch,
-    simulate_provisional_outcomes,
-)
-from backend.app.ml.train_models import (
     DEFAULT_COST_MATRIX,
     compute_ece,
+    extract_live_confidence_meta_batch,
+    simulate_provisional_outcomes,
 )
 from backend.app.services.confidence.engine import reload_confidence_model
 from backend.app.schemas import (

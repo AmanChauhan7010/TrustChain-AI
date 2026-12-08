@@ -16,7 +16,7 @@ engine = create_engine(settings.DATABASE_URL, connect_args=connect_args, future=
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, future=True)
 
 # Isolated demonstration database so demo seeding/resets NEVER modify live audit history
-demo_db_url = f"sqlite:///{settings.DATA_DIR / 'trustchain_demo.db'}"
+demo_db_url = f"sqlite:///{settings.RUNTIME_DATA_DIR / 'trustchain_demo.db'}"
 demo_engine = create_engine(demo_db_url, connect_args={"check_same_thread": False, "timeout": 15.0}, future=True)
 DemoSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=demo_engine, future=True)
 Base = declarative_base()

@@ -9,6 +9,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import json
+import threading
 import time
 import uuid
 from collections import defaultdict, deque
@@ -51,20 +52,36 @@ def _seed_initial_demo_decisions() -> None:
         db.close()
 
 
+_INIT_LOCK = threading.Lock()
+_INITIALIZED = False
+
+
+def _ensure_runtime_initialized() -> None:
+    """Idempotent initialization for both ASGI lifespan servers and serverless cold starts."""
+    global _INITIALIZED
+    if _INITIALIZED:
+        return
+    with _INIT_LOCK:
+        if _INITIALIZED:
+            return
+        init_db()
+        live_db = SessionLocal()
+        try:
+            bootstrap_admin_from_env(live_db)
+        finally:
+            live_db.close()
+        if settings.ENABLE_NLI_MODEL:
+            from backend.app.services.contradiction.detector import _load_nli_model
+
+            _load_nli_model()
+        if settings.APP_ENV.lower() != "production":
+            _seed_initial_demo_decisions()
+        _INITIALIZED = True
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
-    live_db = SessionLocal()
-    try:
-        bootstrap_admin_from_env(live_db)
-    finally:
-        live_db.close()
-    if settings.ENABLE_NLI_MODEL:
-        from backend.app.services.contradiction.detector import _load_nli_model
-
-        _load_nli_model()
-    if settings.APP_ENV.lower() != "production":
-        _seed_initial_demo_decisions()
+    _ensure_runtime_initialized()
     yield
 
 
@@ -91,6 +108,7 @@ _RATE_WINDOWS: dict[str, deque[float]] = defaultdict(deque)
 
 @app.middleware("http")
 async def security_and_rate_limit_middleware(request: Request, call_next):
+    _ensure_runtime_initialized()
     # Enforce Content-Length upper bound before reading payload
     content_len = request.headers.get("content-length")
     if content_len and content_len.isdigit():

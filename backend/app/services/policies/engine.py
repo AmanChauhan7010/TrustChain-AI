@@ -50,7 +50,13 @@ class PolicyValidationEngine:
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "policies": [r.model_dump() for r in self.rules],
         }
-        self.policies_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+        try:
+            self.policies_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+        except OSError:
+            fallback_path = self.settings.RUNTIME_DATA_DIR / "policies.yaml"
+            fallback_path.parent.mkdir(parents=True, exist_ok=True)
+            fallback_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+            self.policies_path = fallback_path
 
     def get_active_policies(self) -> list[PolicyRule]:
         return [r for r in self.rules if r.active]

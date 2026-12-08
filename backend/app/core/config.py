@@ -1,5 +1,6 @@
 """Application settings using Pydantic Settings."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import List
@@ -7,6 +8,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
+_IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+_VERCEL_TMP = Path("/tmp/trustchain_runtime")
 
 
 class Settings(BaseSettings):
@@ -21,15 +24,20 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     APP_NAME: str = "TrustChain AI"
     LOG_LEVEL: str = "INFO"
-    DATABASE_URL: str = f"sqlite:///{ROOT_DIR / 'data' / 'trustchain.db'}"
+    DATABASE_URL: str = (
+        f"sqlite:///{_VERCEL_TMP / 'trustchain.db'}"
+        if _IS_VERCEL
+        else f"sqlite:///{ROOT_DIR / 'data' / 'trustchain.db'}"
+    )
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
 
     # Paths
     ROOT_PATH: Path = ROOT_DIR
     DATA_DIR: Path = ROOT_DIR / "data"
+    RUNTIME_DATA_DIR: Path = _VERCEL_TMP if _IS_VERCEL else (ROOT_DIR / "data")
     SYNTHETIC_DATA_DIR: Path = ROOT_DIR / "data" / "synthetic"
     DEMO_CASES_DIR: Path = ROOT_DIR / "data" / "demo_cases"
-    UPLOAD_DIR: Path = ROOT_DIR / "data" / "uploads"
+    UPLOAD_DIR: Path = (_VERCEL_TMP / "uploads") if _IS_VERCEL else (ROOT_DIR / "data" / "uploads")
     MODELS_DIR: Path = ROOT_DIR / "models"
     CONFIGS_DIR: Path = ROOT_DIR / "configs"
     POLICIES_PATH: Path = ROOT_DIR / "configs" / "policies.yaml"
@@ -40,7 +48,7 @@ class Settings(BaseSettings):
     NLI_MODEL_NAME: str = "cross-encoder/nli-deberta-v3-xsmall"
     NLI_MODEL_REVISION: str = "a150876415327c80daeff35ca6f68f5ed8cf5c24"
     EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
-    ENABLE_NLI_MODEL: bool = True
+    ENABLE_NLI_MODEL: bool = not _IS_VERCEL
     ENABLE_OFFLINE_FALLBACK: bool = True
 
     # Optional LLM Provider
@@ -64,7 +72,7 @@ class Settings(BaseSettings):
     AUTH_REQUIRED: bool = False
     AUTH_SECRET_KEY: str = ""
     AUTH_TOKEN_TTL_SECONDS: int = 28800
-    LOCAL_DEMO_MODE: bool = False
+    LOCAL_DEMO_MODE: bool = _IS_VERCEL
     ADMIN_BOOTSTRAP_USER: str = ""
     ADMIN_BOOTSTRAP_PASSWORD: str = ""
     RATE_LIMIT_PER_MINUTE: int = 300
@@ -90,13 +98,17 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     settings = Settings()
-    for d in (
-        settings.DATA_DIR,
-        settings.SYNTHETIC_DATA_DIR,
-        settings.DEMO_CASES_DIR,
-        settings.UPLOAD_DIR,
-        settings.MODELS_DIR,
-        settings.REPORTS_DIR,
-    ):
+    writable_dirs = [settings.RUNTIME_DATA_DIR, settings.UPLOAD_DIR]
+    if not _IS_VERCEL:
+        writable_dirs.extend(
+            [
+                settings.DATA_DIR,
+                settings.SYNTHETIC_DATA_DIR,
+                settings.DEMO_CASES_DIR,
+                settings.MODELS_DIR,
+                settings.REPORTS_DIR,
+            ]
+        )
+    for d in writable_dirs:
         d.mkdir(parents=True, exist_ok=True)
     return settings

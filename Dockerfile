@@ -21,8 +21,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HF_HUB_OFFLINE=1 \
     TRANSFORMERS_OFFLINE=1
 
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt requirements-full.txt ./
+RUN pip install --no-cache-dir -r requirements-full.txt
 
 COPY backend ./backend
 COPY configs ./configs
