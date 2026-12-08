@@ -1,0 +1,98 @@
+{
+  "active_risk_model": "risk_model_v1.joblib",
+  "active_confidence_model": "confidence_model_v1.joblib",
+  "dataset_version": "synthetic_enterprise_v2.0",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "feature_schemas": {
+    "risk_features": [
+      "log_invoice_amount",
+      "rel_amount_diff",
+      "signed_amount_diff",
+      "qty_delivery_ratio",
+      "tax_ratio",
+      "tax_anomaly_flag",
+      "item_count",
+      "hist_vendor_tx_count",
+      "hist_vendor_dispute_rate",
+      "hist_vendor_invalid_rate",
+      "amount_vs_vendor_avg_ratio",
+      "vendor_age_days",
+      "vendor_is_active",
+      "vendor_verified_bank",
+      "is_duplicate_invoice",
+      "bank_account_changed",
+      "bank_change_unapproved",
+      "missing_po_flag",
+      "missing_delivery_flag",
+      "po_vendor_mismatch",
+      "po_is_expired_or_cancelled",
+      "high_value_no_mgr_approval",
+      "damage_flag",
+      "amount_x_dispute_interaction",
+      "new_vendor_spike",
+      "elevated_vendor_mild_overbill",
+      "unverified_bank_x_amount",
+      "vendor_risk_composite"
+    ],
+    "confidence_features": [
+      "base_risk_prob",
+      "base_uncertainty",
+      "evidence_completeness",
+      "unresolved_conflict_count",
+      "max_conflict_severity",
+      "source_reliability",
+      "extraction_uncertainty",
+      "policy_ambiguity",
+      "hist_vendor_dispute_rate",
+      "amount_vs_vendor_avg_ratio",
+      "tax_anomaly_flag",
+      "hard_policy_fail_count",
+      "soft_policy_fail_count",
+      "provisional_is_approve",
+      "provisional_is_reject"
+    ]
+  },
+  "history": [
+    {
+      "version": "risk-v2.0.0",
+      "type": "risk_prediction",
+      "algorithm": "logistic_regression + sigmoid",
+      "status": "ACTIVE",
+      "metrics": {
+        "precision": 0.8235,
+        "recall": 0.4828,
+        "f1": 0.6087,
+        "pr_auc": 0.7045,
+        "roc_auc": 0.8992,
+        "brier_score": 0.0471,
+        "ece": 0.0106,
+        "avg_inference_ms_per_sample": 0.0005,
+        "confusion_matrix": [
+          [
+            1340,
+            15
+          ],
+          [
+            75,
+            70
+          ]
+        ]
+      },
+      "trained_at": "2026-12-06T09:40:55.276595+00:00"
+    },
+    {
+      "version": "conf-v2.0.0",
+      "type": "confidence_calibration",
+      "algorithm": "logistic_regression_meta_calibrator",
+      "status": "ACTIVE",
+      "metrics": {
+        "brier_score": 0.0325,
+        "ece": 0.0189
+      },
+      "trained_at": "2026-12-06T09:40:55.276598+00:00"
+    }
+  ]
+}

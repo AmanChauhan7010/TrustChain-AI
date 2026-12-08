@@ -1,0 +1,43 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": false,
+  "dataset_version": "demo_cases_001_006",
+  "evaluation_split": "runtime_latency_and_wal_concurrency",
+  "evaluation_date": "2026-12-08T05:28:37+00:00",
+  "sample_count": 52,
+  "metric_definitions": "Cold ms, warm mean/p50/p95/p99 ms, read mean/p95 ms, 6-worker concurrent throughput & WAL audit validity",
+  "inference_mode": "deberta_nli+logistic_regression",
+  "platform": "darwin",
+  "cold_start_eval_ms": 54.11,
+  "warm_eval_latency_ms": {
+    "samples": 20,
+    "mean": 16.56,
+    "p50": 16.55,
+    "p95": 17.54,
+    "p99": 17.54
+  },
+  "read_api_latency_ms": {
+    "samples": 20,
+    "mean": 5.38,
+    "p95": 11.91
+  },
+  "concurrent_write_benchmark": {
+    "requests": 12,
+    "workers": 6,
+    "wall_time_s": 0.192,
+    "throughput_req_per_s": 62.5,
+    "p95_ms": 99.97,
+    "audit_chain_valid_after_concurrency": true
+  },
+  "peak_process_rss_mb": 873.3
+}

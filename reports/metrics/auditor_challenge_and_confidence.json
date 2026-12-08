@@ -1,0 +1,89 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline auditor challenge (42 cases) & boundary confidence check from 2026-12-06.",
+  "dataset_version": "auditor_challenge_v2.0",
+  "evaluation_split": "challenge_42_plus_boundaries",
+  "evaluation_date": "2026-12-06T09:17:15+00:00",
+  "sample_count": 42,
+  "metric_definitions": "Precision, Recall, F1, unsafe approvals intercepted/leaked on injected auditor faults",
+  "inference_mode": "deterministic_self_auditor",
+  "auditor_independent_challenge": {
+    "generated_at": "2026-12-06T09:17:15.245903+00:00",
+    "total_challenge_cases": 42,
+    "clean_edge_cases": 6,
+    "fault_cases": 36,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_alarm_rate": 0.0,
+    "unsafe_approvals_intercepted": 34,
+    "unsafe_approvals_leaked": 0,
+    "confusion_matrix": [
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        36
+      ]
+    ],
+    "failures": []
+  },
+  "confidence_abstention_verification": {
+    "boundary_profiles": [
+      {
+        "profile": "LOW-RISK-HIGH-CONF",
+        "all_policies_non_failing": true,
+        "risk_prob": 0.0251,
+        "decision_confidence": 0.9923,
+        "abstention_recommended": false,
+        "decision_with_abstention": "APPROVE",
+        "decision_without_abstention_or_audit": "APPROVE"
+      },
+      {
+        "profile": "BORDERLINE-DISPUTE",
+        "all_policies_non_failing": true,
+        "risk_prob": 0.3641,
+        "decision_confidence": 0.8602,
+        "abstention_recommended": false,
+        "decision_with_abstention": "MANUAL_REVIEW",
+        "decision_without_abstention_or_audit": "MANUAL_REVIEW"
+      },
+      {
+        "profile": "EXTREME-SPIKE-DISPUTE",
+        "all_policies_non_failing": true,
+        "risk_prob": 0.6263,
+        "decision_confidence": 0.9527,
+        "abstention_recommended": false,
+        "decision_with_abstention": "MANUAL_REVIEW",
+        "decision_without_abstention_or_audit": "REJECT"
+      },
+      {
+        "profile": "TAX-ANOMALY-DISPUTE",
+        "all_policies_non_failing": true,
+        "risk_prob": 0.5712,
+        "decision_confidence": 0.996,
+        "abstention_recommended": false,
+        "decision_with_abstention": "MANUAL_REVIEW",
+        "decision_without_abstention_or_audit": "MANUAL_REVIEW"
+      }
+    ],
+    "threshold_boundary_check": {
+      "conf_0.819_audited_decision": "MANUAL_REVIEW",
+      "conf_0.821_audited_decision": "APPROVE"
+    },
+    "explanation_of_natural_ablation_parity": "At the validation-selected operating point (tau_approve=0.14, tau_conf=0.82), all clean cases passing policies AND having risk <= 0.14 already yield calibrated confidence >= 0.85, while incomplete/borderline cases are already escalated by MissingInformationDetector or tau_approve=0.14. Thus confidence abstention acts as a verified secondary safety barrier at tau_conf=0.82 and becomes actively binding at stricter confidence thresholds (tau_conf >= 0.88-0.95) as shown in the Risk-Coverage curve."
+  }
+}

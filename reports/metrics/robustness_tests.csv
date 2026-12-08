@@ -1,0 +1,7 @@
+condition,total_cases,automation_coverage,manual_review_rate,selective_decision_accuracy,selective_accuracy_95ci,false_approval_rate,false_approval_per_invalid,false_approval_per_approved,false_rejection_rate,policy_violation_rate,evidence_provenance_accuracy,avg_latency_ms,p95_latency_ms
+Clean Locked Final Set,200,0.77,0.23,0.9545,"[0.9156, 0.9805]",0.0556,0.0556,0.0072,0.033,0.0,1.0,11.73,12.33
+Missing Documents (20-25% dropped),200,0.495,0.505,0.9293,"[0.8788, 0.9798]",0.0556,0.0556,0.0119,0.033,0.0,1.0,10.39,12.27
+Noisy Extracted Amounts (sigma=6%),200,0.415,0.585,0.9157,"[0.8434, 0.9639]",0.0,0.0,0.0,0.0385,0.0,1.0,11.8,12.34
+High Semantic Contradictions (33%),200,0.545,0.455,0.9358,"[0.8899, 0.9817]",0.0556,0.0556,0.0108,0.033,0.0,1.0,11.71,12.31
+Unseen Vendors (Zero History),200,0.65,0.35,0.9462,"[0.9, 0.9846]",0.0556,0.0556,0.0088,0.033,0.0,1.0,11.7,12.23
+Offline Mode (No LLM API),200,0.77,0.23,0.9545,"[0.9156, 0.9805]",0.0556,0.0556,0.0072,0.033,0.0,1.0,12.32,14.92

@@ -1,0 +1,14 @@
+# TrustChain AI — Known Limitations & Scope Boundaries (`v1.0.1`)
+
+1. **Simulated ERP Master Records:** `TrustedERPLedger` verifies records against local synthetic master CSVs (`data/synthetic_enterprise/*.csv`) rather than live external SAP/Oracle ERP APIs. Real enterprise deployment requires replacing `TrustedERPLedger` with authenticated ERP connectors.
+2. **Synthetic Internal Benchmarks:** Internal training (`seed=42`) and locked evaluation (`seed=202612`) datasets are synthetic simulations (`risk-v2.0.0`, `conf-v2.0.0`). Reported classification metrics validate algorithmic properties and must not be claimed as audited production financial performance.
+3. **External Benchmark Schema & Policy Differences:**
+   - `tokelomashile2/procurement-invoice-fraud-dataset` (Kaggle) returned `HTTP 404` and could not be acquired.
+   - `DevLCodes/three-way-matching-dataset` (`500` official cases) uses USD totals without manager approval records and `2%` tolerances versus TrustChain's `5%` policy tolerance (`43.40%` manual review / `72.60%` exact 3-class alignment).
+4. **No Built-In OCR Engine for Scanned PDFs:** Image-only PDFs without an embedded text layer are safely flagged with `UNSUPPORTED_FORMAT` and routed to `MANUAL_REVIEW`, rather than attempting OCR extraction.
+5. **NLI Numerical & Temporal Reasoning Limits:** `cross-encoder/nli-deberta-v3-xsmall` (pinned at `a150876415327c80daeff35ca6f68f5ed8cf5c24`) achieves `0.8444` F1 on the 50-pair challenging contradiction benchmark (`CHAL-08` percentage math and `CHAL-16` date orderings can still miss semantically), making Layer 1 deterministic checks mandatory.
+6. **Diagnostic vs Fresh Challenge Behavior (`v1.0.1`):**
+   - On `diagnostic_acceptance_challenge.py` (`9/10`), `JDG-01` escalated to `MANUAL_REVIEW` under strict v1.0.1 field-level ERP verification because the legacy fixture hardcoded `"Vendor Name: Verified Supplier"` instead of the authoritative ERP name `"Enterprise Supplier 330 Pvt Ltd"`.
+   - On `fresh_challenge_v101.py` (`4/6` on frozen code), `FC-03` flagged all PO/Vendor claims unverified (`MANUAL_REVIEW`) while submitted invoice attributes retain invoice-claim status, and `FC-04` returned `MANUAL_REVIEW` instead of `REJECT` because authoritative ERP master `PO-000015` overrides spoofed client `"CANCELLED"` back to `"APPROVED"` while logging a status contradiction.
+7. **Container Build Unverified Locally & SQLite Single-Node Scope:** `Dockerfile` and `docker-compose.yml` are updated for pinned NLI builds, but live Docker image build/run was not executed because `docker` is absent on the local macOS build host. Production multi-host concurrency requires managed PostgreSQL, TLS termination, and external KMS secret management.
+8. **Decision-Support Only:** TrustChain AI generates audited recommendations (`APPROVE`, `REJECT`, `MANUAL_REVIEW`) and never executes live financial disbursements.

@@ -1,0 +1,30 @@
+{
+  "dataset_type": "SYNTHETIC_ENTERPRISE_SIMULATION",
+  "disclaimer": "All records are synthetically generated using seeded stochastic simulation. Performance metrics reflect controlled synthetic validation and must not be claimed as verified real-world financial fraud detection accuracy.",
+  "seed": 202612,
+  "generated_at": "2026-12-06T08:27:33.222499+00:00",
+  "counts": {
+    "vendors": 200,
+    "invoices": 4000,
+    "purchase_orders": 3966,
+    "delivery_receipts": 3960,
+    "manager_approvals": 2751,
+    "historical_payments": 5425,
+    "audit_outcomes": 4000,
+    "text_contradictions": 1200
+  },
+  "splits": {
+    "train": 2400,
+    "validation": 600,
+    "test": 600,
+    "calibration": 400
+  },
+  "invalid_rate": 0.0998,
+  "fraud_rate": 0.0175,
+  "anti_leakage_guarantees": [
+    "Strictly chronological day offsets (2024-01-01 to 2026-06-20).",
+    "Vendor historical features computed strictly from transactions prior to current invoice.",
+    "Hidden latent simulation variables are never exported to ML feature matrices.",
+    "Test split (last 15% chronologically) includes distribution drift (+25% amounts) and remains untouched during model selection."
+  ]
+}

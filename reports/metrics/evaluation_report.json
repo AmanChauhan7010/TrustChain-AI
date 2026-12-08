@@ -1,0 +1,517 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline evaluation from 2026-12-06; ML artifacts identical in v1.0.1.",
+  "dataset_version": "synthetic_enterprise_v2.0",
+  "evaluation_split": "locked_held_out_test_1500",
+  "evaluation_date": "2026-12-06T09:40:55+00:00",
+  "sample_count": 1500,
+  "metric_definitions": "FA_per_invalid = invalid_auto_approved/all_invalid; FA_per_approved = invalid_auto_approved/all_auto_approved; selective_acc, coverage",
+  "inference_mode": "deberta_nli+logistic_regression",
+  "generated_at": "2026-12-06T09:16:59.045417+00:00",
+  "evaluation_set": "LOCKED_INDEPENDENT_SEED_202612",
+  "test_cases_evaluated": 600,
+  "synthetic_disclaimer": "Evaluated on a locked synthetic procurement dataset (seed=202612) untouched during feature/threshold selection. Metrics demonstrate algorithmic properties, not audited real-world production fraud rates.",
+  "baseline_comparison": [
+    {
+      "system": "Baseline A: Rule-Based Only",
+      "total_cases": 600,
+      "automation_coverage": 0.8117,
+      "manual_review_rate": 0.1883,
+      "selective_decision_accuracy": 0.9425,
+      "selective_accuracy_95ci": [
+        0.924,
+        0.961
+      ],
+      "false_approval_rate": 0.1719,
+      "false_approval_per_invalid": 0.1719,
+      "false_approval_per_approved": 0.0251,
+      "false_rejection_rate": 0.0317,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 0.24,
+      "p95_latency_ms": 0.26
+    },
+    {
+      "system": "Baseline B: ML-Only (Calibrated)",
+      "total_cases": 600,
+      "automation_coverage": 0.9033,
+      "manual_review_rate": 0.0967,
+      "selective_decision_accuracy": 0.9686,
+      "selective_accuracy_95ci": [
+        0.9539,
+        0.9815
+      ],
+      "false_approval_rate": 0.2188,
+      "false_approval_per_invalid": 0.2188,
+      "false_approval_per_approved": 0.0276,
+      "false_rejection_rate": 0.0056,
+      "policy_violation_rate": 0.061,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 1.07,
+      "p95_latency_ms": 1.15
+    },
+    {
+      "system": "Baseline B: ML-Only (Matched Coverage ~78.5%)",
+      "total_cases": 600,
+      "automation_coverage": 0.785,
+      "manual_review_rate": 0.215,
+      "selective_decision_accuracy": 0.9745,
+      "selective_accuracy_95ci": [
+        0.9597,
+        0.9873
+      ],
+      "false_approval_rate": 0.1406,
+      "false_approval_per_invalid": 0.1406,
+      "false_approval_per_approved": 0.0206,
+      "false_rejection_rate": 0.0056,
+      "policy_violation_rate": 0.016,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 1.07,
+      "p95_latency_ms": 1.15
+    },
+    {
+      "system": "Proposed: Complete TrustChain AI",
+      "total_cases": 600,
+      "automation_coverage": 0.785,
+      "manual_review_rate": 0.215,
+      "selective_decision_accuracy": 0.9469,
+      "selective_accuracy_95ci": [
+        0.9257,
+        0.966
+      ],
+      "false_approval_rate": 0.125,
+      "false_approval_per_invalid": 0.125,
+      "false_approval_per_approved": 0.019,
+      "false_rejection_rate": 0.0317,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.98,
+      "p95_latency_ms": 12.48
+    }
+  ],
+  "matched_coverage_curve": [
+    {
+      "target_coverage": 0.65,
+      "trustchain": {
+        "total_cases": 600,
+        "automation_coverage": 0.6683,
+        "manual_review_rate": 0.3317,
+        "selective_decision_accuracy": 0.9426,
+        "selective_accuracy_95ci": [
+          0.9177,
+          0.9626
+        ],
+        "false_approval_rate": 0.0938,
+        "false_approval_per_invalid": 0.0938,
+        "false_approval_per_approved": 0.017,
+        "false_rejection_rate": 0.0317,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 11.98,
+        "p95_latency_ms": 12.48
+      },
+      "ml_only_matched": {
+        "total_cases": 600,
+        "automation_coverage": 0.7217,
+        "manual_review_rate": 0.2783,
+        "selective_decision_accuracy": 0.9723,
+        "selective_accuracy_95ci": [
+          0.9584,
+          0.9861
+        ],
+        "false_approval_rate": 0.1406,
+        "false_approval_per_invalid": 0.1406,
+        "false_approval_per_approved": 0.0226,
+        "false_rejection_rate": 0.0056,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 1.07,
+        "p95_latency_ms": 1.15
+      }
+    },
+    {
+      "target_coverage": 0.75,
+      "trustchain": {
+        "total_cases": 600,
+        "automation_coverage": 0.7517,
+        "manual_review_rate": 0.2483,
+        "selective_decision_accuracy": 0.9468,
+        "selective_accuracy_95ci": [
+          0.9268,
+          0.9645
+        ],
+        "false_approval_rate": 0.1094,
+        "false_approval_per_invalid": 0.1094,
+        "false_approval_per_approved": 0.0174,
+        "false_rejection_rate": 0.0317,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 11.98,
+        "p95_latency_ms": 12.48
+      },
+      "ml_only_matched": {
+        "total_cases": 600,
+        "automation_coverage": 0.7617,
+        "manual_review_rate": 0.2383,
+        "selective_decision_accuracy": 0.9737,
+        "selective_accuracy_95ci": [
+          0.9584,
+          0.9869
+        ],
+        "false_approval_rate": 0.1406,
+        "false_approval_per_invalid": 0.1406,
+        "false_approval_per_approved": 0.0213,
+        "false_rejection_rate": 0.0056,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 1.07,
+        "p95_latency_ms": 1.15
+      }
+    },
+    {
+      "target_coverage": 0.8,
+      "trustchain": {
+        "total_cases": 600,
+        "automation_coverage": 0.775,
+        "manual_review_rate": 0.225,
+        "selective_decision_accuracy": 0.9462,
+        "selective_accuracy_95ci": [
+          0.9247,
+          0.9656
+        ],
+        "false_approval_rate": 0.125,
+        "false_approval_per_invalid": 0.125,
+        "false_approval_per_approved": 0.0192,
+        "false_rejection_rate": 0.0317,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 11.98,
+        "p95_latency_ms": 12.48
+      },
+      "ml_only_matched": {
+        "total_cases": 600,
+        "automation_coverage": 0.785,
+        "manual_review_rate": 0.215,
+        "selective_decision_accuracy": 0.9745,
+        "selective_accuracy_95ci": [
+          0.9597,
+          0.9873
+        ],
+        "false_approval_rate": 0.1406,
+        "false_approval_per_invalid": 0.1406,
+        "false_approval_per_approved": 0.0206,
+        "false_rejection_rate": 0.0056,
+        "policy_violation_rate": 0.016,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 1.07,
+        "p95_latency_ms": 1.15
+      }
+    },
+    {
+      "target_coverage": 0.85,
+      "trustchain": {
+        "total_cases": 600,
+        "automation_coverage": 0.7817,
+        "manual_review_rate": 0.2183,
+        "selective_decision_accuracy": 0.9467,
+        "selective_accuracy_95ci": [
+          0.9254,
+          0.9659
+        ],
+        "false_approval_rate": 0.125,
+        "false_approval_per_invalid": 0.125,
+        "false_approval_per_approved": 0.019,
+        "false_rejection_rate": 0.0317,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 11.98,
+        "p95_latency_ms": 12.48
+      },
+      "ml_only_matched": {
+        "total_cases": 600,
+        "automation_coverage": 0.785,
+        "manual_review_rate": 0.215,
+        "selective_decision_accuracy": 0.9745,
+        "selective_accuracy_95ci": [
+          0.9597,
+          0.9873
+        ],
+        "false_approval_rate": 0.1406,
+        "false_approval_per_invalid": 0.1406,
+        "false_approval_per_approved": 0.0206,
+        "false_rejection_rate": 0.0056,
+        "policy_violation_rate": 0.016,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 1.07,
+        "p95_latency_ms": 1.15
+      }
+    },
+    {
+      "target_coverage": 0.9,
+      "trustchain": {
+        "total_cases": 600,
+        "automation_coverage": 0.7833,
+        "manual_review_rate": 0.2167,
+        "selective_decision_accuracy": 0.9468,
+        "selective_accuracy_95ci": [
+          0.9255,
+          0.966
+        ],
+        "false_approval_rate": 0.125,
+        "false_approval_per_invalid": 0.125,
+        "false_approval_per_approved": 0.019,
+        "false_rejection_rate": 0.0317,
+        "policy_violation_rate": 0.0,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 11.98,
+        "p95_latency_ms": 12.48
+      },
+      "ml_only_matched": {
+        "total_cases": 600,
+        "automation_coverage": 0.785,
+        "manual_review_rate": 0.215,
+        "selective_decision_accuracy": 0.9745,
+        "selective_accuracy_95ci": [
+          0.9597,
+          0.9873
+        ],
+        "false_approval_rate": 0.1406,
+        "false_approval_per_invalid": 0.1406,
+        "false_approval_per_approved": 0.0206,
+        "false_rejection_rate": 0.0056,
+        "policy_violation_rate": 0.016,
+        "evidence_provenance_accuracy": 1.0,
+        "avg_latency_ms": 1.07,
+        "p95_latency_ms": 1.15
+      }
+    }
+  ],
+  "baseline_c_note": {
+    "system": "Baseline C: LLM-Only",
+    "status": "UNAVAILABLE_NO_API_KEY"
+  },
+  "ablation_study": [
+    {
+      "variant": "Complete TrustChain AI",
+      "total_cases": 300,
+      "automation_coverage": 0.7767,
+      "manual_review_rate": 0.2233,
+      "selective_decision_accuracy": 0.9356,
+      "selective_accuracy_95ci": [
+        0.9056,
+        0.9657
+      ],
+      "false_approval_rate": 0.1724,
+      "false_approval_per_invalid": 0.1724,
+      "false_approval_per_approved": 0.0239,
+      "false_rejection_rate": 0.0369,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.89,
+      "p95_latency_ms": 12.51
+    },
+    {
+      "variant": "w/o Contradiction Detection",
+      "total_cases": 300,
+      "automation_coverage": 0.7833,
+      "manual_review_rate": 0.2167,
+      "selective_decision_accuracy": 0.9362,
+      "selective_accuracy_95ci": [
+        0.9063,
+        0.966
+      ],
+      "false_approval_rate": 0.1724,
+      "false_approval_per_invalid": 0.1724,
+      "false_approval_per_approved": 0.0237,
+      "false_rejection_rate": 0.0369,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 2.05,
+      "p95_latency_ms": 2.21
+    },
+    {
+      "variant": "w/o Policy Validation",
+      "total_cases": 300,
+      "automation_coverage": 0.7033,
+      "manual_review_rate": 0.2967,
+      "selective_decision_accuracy": 0.9763,
+      "selective_accuracy_95ci": [
+        0.9573,
+        0.9953
+      ],
+      "false_approval_rate": 0.1724,
+      "false_approval_per_invalid": 0.1724,
+      "false_approval_per_approved": 0.0238,
+      "false_rejection_rate": 0.0,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.63,
+      "p95_latency_ms": 12.19
+    },
+    {
+      "variant": "w/o Confidence Abstention",
+      "total_cases": 300,
+      "automation_coverage": 0.7767,
+      "manual_review_rate": 0.2233,
+      "selective_decision_accuracy": 0.9356,
+      "selective_accuracy_95ci": [
+        0.9056,
+        0.9657
+      ],
+      "false_approval_rate": 0.1724,
+      "false_approval_per_invalid": 0.1724,
+      "false_approval_per_approved": 0.0239,
+      "false_rejection_rate": 0.0369,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.75,
+      "p95_latency_ms": 12.32
+    },
+    {
+      "variant": "w/o Independent Self-Audit",
+      "total_cases": 300,
+      "automation_coverage": 0.7767,
+      "manual_review_rate": 0.2233,
+      "selective_decision_accuracy": 0.9356,
+      "selective_accuracy_95ci": [
+        0.9056,
+        0.9657
+      ],
+      "false_approval_rate": 0.1724,
+      "false_approval_per_invalid": 0.1724,
+      "false_approval_per_approved": 0.0239,
+      "false_rejection_rate": 0.0369,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.59,
+      "p95_latency_ms": 12.15
+    }
+  ],
+  "robustness_tests": [
+    {
+      "condition": "Clean Locked Final Set",
+      "total_cases": 200,
+      "automation_coverage": 0.77,
+      "manual_review_rate": 0.23,
+      "selective_decision_accuracy": 0.9545,
+      "selective_accuracy_95ci": [
+        0.9156,
+        0.9805
+      ],
+      "false_approval_rate": 0.0556,
+      "false_approval_per_invalid": 0.0556,
+      "false_approval_per_approved": 0.0072,
+      "false_rejection_rate": 0.033,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.73,
+      "p95_latency_ms": 12.33
+    },
+    {
+      "condition": "Missing Documents (20-25% dropped)",
+      "total_cases": 200,
+      "automation_coverage": 0.495,
+      "manual_review_rate": 0.505,
+      "selective_decision_accuracy": 0.9293,
+      "selective_accuracy_95ci": [
+        0.8788,
+        0.9798
+      ],
+      "false_approval_rate": 0.0556,
+      "false_approval_per_invalid": 0.0556,
+      "false_approval_per_approved": 0.0119,
+      "false_rejection_rate": 0.033,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 10.39,
+      "p95_latency_ms": 12.27
+    },
+    {
+      "condition": "Noisy Extracted Amounts (sigma=6%)",
+      "total_cases": 200,
+      "automation_coverage": 0.415,
+      "manual_review_rate": 0.585,
+      "selective_decision_accuracy": 0.9157,
+      "selective_accuracy_95ci": [
+        0.8434,
+        0.9639
+      ],
+      "false_approval_rate": 0.0,
+      "false_approval_per_invalid": 0.0,
+      "false_approval_per_approved": 0.0,
+      "false_rejection_rate": 0.0385,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.8,
+      "p95_latency_ms": 12.34
+    },
+    {
+      "condition": "High Semantic Contradictions (33%)",
+      "total_cases": 200,
+      "automation_coverage": 0.545,
+      "manual_review_rate": 0.455,
+      "selective_decision_accuracy": 0.9358,
+      "selective_accuracy_95ci": [
+        0.8899,
+        0.9817
+      ],
+      "false_approval_rate": 0.0556,
+      "false_approval_per_invalid": 0.0556,
+      "false_approval_per_approved": 0.0108,
+      "false_rejection_rate": 0.033,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.71,
+      "p95_latency_ms": 12.31
+    },
+    {
+      "condition": "Unseen Vendors (Zero History)",
+      "total_cases": 200,
+      "automation_coverage": 0.65,
+      "manual_review_rate": 0.35,
+      "selective_decision_accuracy": 0.9462,
+      "selective_accuracy_95ci": [
+        0.9,
+        0.9846
+      ],
+      "false_approval_rate": 0.0556,
+      "false_approval_per_invalid": 0.0556,
+      "false_approval_per_approved": 0.0088,
+      "false_rejection_rate": 0.033,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 11.7,
+      "p95_latency_ms": 12.23
+    },
+    {
+      "condition": "Offline Mode (No LLM API)",
+      "total_cases": 200,
+      "automation_coverage": 0.77,
+      "manual_review_rate": 0.23,
+      "selective_decision_accuracy": 0.9545,
+      "selective_accuracy_95ci": [
+        0.9156,
+        0.9805
+      ],
+      "false_approval_rate": 0.0556,
+      "false_approval_per_invalid": 0.0556,
+      "false_approval_per_approved": 0.0072,
+      "false_rejection_rate": 0.033,
+      "policy_violation_rate": 0.0,
+      "evidence_provenance_accuracy": 1.0,
+      "avg_latency_ms": 12.32,
+      "p95_latency_ms": 14.92
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline safety-gated recalibration benchmark from 2026-12-06.",
+  "dataset_version": "synthetic_feedback_stream_v2.0",
+  "evaluation_split": "val_1500_future_1000",
+  "evaluation_date": "2026-12-06T09:15:33+00:00",
+  "sample_count": 2500,
+  "metric_definitions": "Brier, ECE, coverage, FA rate, expected cost across stationary & drifted feedback streams",
+  "inference_mode": "confidence_recalibrator",
+  "generated_at": "2026-12-06T09:15:33.965899+00:00",
+  "stationary_feedback_evaluation": {
+    "scenario": "Stationary Stream (Safety-Gated Update Check)",
+    "feedback_records": 500,
+    "validation_gate_records": 1500,
+    "future_unseen_records": 1000,
+    "original_version": "conf-v2.0.0",
+    "candidate_version": "conf-v2.1.0",
+    "deployed_version": "conf-v2.1.0",
+    "update_accepted": true,
+    "safety_gates_on_validation": {
+      "calibration_quality": true,
+      "false_approval_risk": true,
+      "expected_business_cost": true,
+      "minimum_automation_coverage": true,
+      "policy_compliance_preserved": true
+    },
+    "validation_gate_details": {
+      "before_brier": 0.0331,
+      "after_brier": 0.0323,
+      "before_ece": 0.0153,
+      "after_ece": 0.0108,
+      "before_fa_per_invalid": 0.1966,
+      "after_fa_per_invalid": 0.1966,
+      "before_expected_cost": 0.5233,
+      "after_expected_cost": 0.5233,
+      "after_coverage": 0.86
+    },
+    "before_future_eval": {
+      "brier_score": 0.0332,
+      "ece": 0.0168,
+      "automation_coverage": 0.822,
+      "manual_review_rate": 0.178,
+      "selective_accuracy": 0.9331,
+      "false_approval_per_invalid": 0.1474,
+      "false_approval_per_approved": 0.0189,
+      "expected_cost": 0.571
+    },
+    "candidate_if_unchecked_future_eval": {
+      "brier_score": 0.0291,
+      "ece": 0.0075,
+      "automation_coverage": 0.824,
+      "manual_review_rate": 0.176,
+      "selective_accuracy": 0.9333,
+      "false_approval_per_invalid": 0.1474,
+      "false_approval_per_approved": 0.0188,
+      "expected_cost": 0.568
+    },
+    "deployed_after_gate_future_eval": {
+      "brier_score": 0.0291,
+      "ece": 0.0075,
+      "automation_coverage": 0.824,
+      "manual_review_rate": 0.176,
+      "selective_accuracy": 0.9333,
+      "false_approval_per_invalid": 0.1474,
+      "false_approval_per_approved": 0.0188,
+      "expected_cost": 0.568
+    }
+  },
+  "miscalibrated_recovery_evaluation": {
+    "scenario": "Uncalibrated v0.9 Baseline -> Feedback Recalibration (Safety-Gated)",
+    "feedback_records": 500,
+    "validation_gate_records": 1500,
+    "future_unseen_records": 1000,
+    "original_version": "conf-v0.9.0-uncalibrated",
+    "new_version": "conf-v1.0.0-recalibrated",
+    "update_accepted": true,
+    "safety_gates_on_validation": {
+      "calibration_quality": true,
+      "false_approval_risk": true,
+      "expected_business_cost": true,
+      "minimum_automation_coverage": true,
+      "policy_compliance_preserved": true
+    },
+    "validation_gate_details": {
+      "before_brier": 0.0586,
+      "after_brier": 0.0316,
+      "before_ece": 0.0433,
+      "after_ece": 0.0126,
+      "before_fa_per_invalid": 0.1966,
+      "after_fa_per_invalid": 0.1966,
+      "before_expected_cost": 0.5233,
+      "after_expected_cost": 0.5233,
+      "after_coverage": 0.86
+    },
+    "before_future_eval": {
+      "brier_score": 0.0672,
+      "ece": 0.0575,
+      "automation_coverage": 0.824,
+      "manual_review_rate": 0.176,
+      "selective_accuracy": 0.9333,
+      "false_approval_per_invalid": 0.1474,
+      "false_approval_per_approved": 0.0188,
+      "expected_cost": 0.568
+    },
+    "after_future_eval": {
+      "brier_score": 0.0298,
+      "ece": 0.0109,
+      "automation_coverage": 0.824,
+      "manual_review_rate": 0.176,
+      "selective_accuracy": 0.9333,
+      "false_approval_per_invalid": 0.1474,
+      "false_approval_per_approved": 0.0188,
+      "expected_cost": 0.568
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Databases & local artifacts
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+backend/uploads/
+data/uploads/
+backups/
+*.zip
+
+# OS
+.DS_Store

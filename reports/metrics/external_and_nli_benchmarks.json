@@ -1,0 +1,303 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline external three-way match and domain NLI benchmark from 2026-12-06.",
+  "dataset_version": "external_benchmark_v2.0",
+  "evaluation_split": "domain_nli_50_and_3way_500",
+  "evaluation_date": "2026-12-06T09:17:13+00:00",
+  "sample_count": 550,
+  "metric_definitions": "Precision, Recall, F1, Accuracy comparing DeBERTa NLI vs Layer2 fallback",
+  "inference_mode": "deberta_nli_vs_fallback",
+  "generated_at": "2026-12-06T09:17:13.215426+00:00",
+  "note": "External benchmarks reported strictly separately from internal synthetic datasets.",
+  "challenging_domain_contradiction_benchmark": {
+    "samples": 50,
+    "deberta_nli": {
+      "inference_mode": "deberta_nli",
+      "precision": 0.8261,
+      "recall": 0.8636,
+      "f1_score": 0.8444,
+      "accuracy": 0.86,
+      "confusion_matrix": [
+        [
+          24,
+          4
+        ],
+        [
+          3,
+          19
+        ]
+      ]
+    },
+    "heuristic_fallback": {
+      "inference_mode": "Layer2_Fallback",
+      "precision": 0.5,
+      "recall": 0.0909,
+      "f1_score": 0.1538,
+      "accuracy": 0.56,
+      "confusion_matrix": [
+        [
+          26,
+          2
+        ],
+        [
+          20,
+          2
+        ]
+      ]
+    },
+    "deberta_failure_examples": [
+      {
+        "id": "CHAL-08",
+        "category": "numerical_inconsistency",
+        "claim_a": "Tax rate applied on the bill is 18% GST.",
+        "claim_b": "The billed tax of INR 14,000 on INR 50,000 equals 28%.",
+        "true_is_contradiction": true,
+        "predicted_label": "NEUTRAL",
+        "contradiction_prob": 0.0485
+      },
+      {
+        "id": "CHAL-16",
+        "category": "temporal_differences",
+        "claim_a": "The purchase order was approved on November 15, 2026.",
+        "claim_b": "The vendor submitted the invoice on November 10, 2026, before PO creation.",
+        "true_is_contradiction": true,
+        "predicted_label": "NEUTRAL",
+        "contradiction_prob": 0.0059
+      },
+      {
+        "id": "CHAL-25",
+        "category": "different_entities",
+        "claim_a": "Warehouse North received 40 pallets on Tuesday.",
+        "claim_b": "Warehouse South scheduled an annual safety drill on Thursday.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9746
+      },
+      {
+        "id": "CHAL-38",
+        "category": "ambiguous_claims",
+        "claim_a": "Some units were placed in quarantine pending calibration verification.",
+        "claim_b": "The receiving dock logged receipt of the full crate count.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9482
+      },
+      {
+        "id": "CHAL-39",
+        "category": "ambiguous_claims",
+        "claim_a": "Approval email says 'looks reasonable, check with finance'.",
+        "claim_b": "Formal finance sign-off has not yet been recorded in the ERP.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9369
+      },
+      {
+        "id": "CHAL-40",
+        "category": "ambiguous_claims",
+        "claim_a": "Invoice references revised bank instructions attached separately.",
+        "claim_b": "Treasury callback log shows an unanswered verification call.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9756
+      },
+      {
+        "id": "CHAL-41",
+        "category": "similar_wording_different_meaning",
+        "claim_a": "The vendor is authorized to invoice up to INR 50,000.",
+        "claim_b": "The vendor invoiced INR 50,000 above the authorized ceiling.",
+        "true_is_contradiction": true,
+        "predicted_label": "NEUTRAL",
+        "contradiction_prob": 0.0918
+      }
+    ]
+  },
+  "snli_official_test_subset": {
+    "samples": 500,
+    "deberta_nli": {
+      "inference_mode": "deberta_nli",
+      "precision": 0.9521,
+      "recall": 0.9695,
+      "f1_score": 0.9607,
+      "accuracy": 0.974,
+      "confusion_matrix": [
+        [
+          328,
+          8
+        ],
+        [
+          5,
+          159
+        ]
+      ]
+    },
+    "heuristic_fallback": {
+      "inference_mode": "Layer2_Fallback",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "accuracy": 0.672,
+      "confusion_matrix": [
+        [
+          336,
+          0
+        ],
+        [
+          164,
+          0
+        ]
+      ]
+    },
+    "deberta_failure_examples": [
+      {
+        "id": "SNLI-TEST-0024",
+        "category": "snli",
+        "claim_a": "One tan girl with a wool hat is running and leaning over an object, while another person in a wool hat is sitting on the ground.",
+        "claim_b": "A man watches his daughter leap",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9769
+      },
+      {
+        "id": "SNLI-TEST-0047",
+        "category": "snli",
+        "claim_a": "During calf roping a cowboy calls off his horse.",
+        "claim_b": "A man ropes a calf successfully.",
+        "true_is_contradiction": true,
+        "predicted_label": "NEUTRAL",
+        "contradiction_prob": 0.0056
+      },
+      {
+        "id": "SNLI-TEST-0054",
+        "category": "snli",
+        "claim_a": "Two children re laying on a rug with some wooden bricks laid out in a square between them.",
+        "claim_b": "Two children are building a brick furnace.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9825
+      },
+      {
+        "id": "SNLI-TEST-0068",
+        "category": "snli",
+        "claim_a": "A snowboarder on a wide plain of snow",
+        "claim_b": "A snowmobile in a blizzard",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9937
+      },
+      {
+        "id": "SNLI-TEST-0174",
+        "category": "snli",
+        "claim_a": "A man of the cloth puts a black substance on a man's forehead.",
+        "claim_b": "The men are at church.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.6674
+      },
+      {
+        "id": "SNLI-TEST-0200",
+        "category": "snli",
+        "claim_a": "A bird is flapping its wings on the water.",
+        "claim_b": "The duck is swimming in the lake.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.9068
+      },
+      {
+        "id": "SNLI-TEST-0326",
+        "category": "snli",
+        "claim_a": "A biker races.",
+        "claim_b": "The car is yellow",
+        "true_is_contradiction": true,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.58
+      },
+      {
+        "id": "SNLI-TEST-0373",
+        "category": "snli",
+        "claim_a": "Everyone on the street in the city seem to be busy doing their own thing.",
+        "claim_b": "People are conducting business in the city.",
+        "true_is_contradiction": false,
+        "predicted_label": "CONTRADICTION",
+        "contradiction_prob": 0.812
+      }
+    ]
+  },
+  "three_way_matching_external_benchmark": {
+    "dataset": "DevLCodes/three-way-matching-dataset (Structured Ground-Truth JSON \u2014 Diagnostic Evaluation, Not Raw PDF OCR)",
+    "total_cases": 500,
+    "exact_3class_verdict_agreement": 0.566,
+    "confusion_matrix_labels": [
+      "APPROVE",
+      "REJECT",
+      "MANUAL_REVIEW"
+    ],
+    "confusion_matrix_3class": [
+      [
+        0,
+        2,
+        178
+      ],
+      [
+        0,
+        45,
+        30
+      ],
+      [
+        0,
+        7,
+        238
+      ]
+    ],
+    "automation_coverage": 0.108,
+    "manual_review_rate": 0.892,
+    "abstention_reason_breakdown": {
+      "missing_delivery_receipt": 25,
+      "missing_vendor_registry_schema_gap": 421,
+      "missing_manager_approval_schema_gap": 0,
+      "procurement_discrepancy_or_policy_fail": 0,
+      "ml_risk_or_confidence_uncertainty": 0,
+      "semantic_contradiction": 0
+    },
+    "selective_decision_accuracy": 0.963,
+    "false_approval_per_all_invalid": 0.0,
+    "false_approval_per_all_approved": 0.0,
+    "false_rejection_rate": 0.0111,
+    "procurement_3way_verifier_standalone": {
+      "exact_3class_verdict_agreement": 0.924,
+      "confusion_matrix_3class": [
+        [
+          156,
+          0,
+          24
+        ],
+        [
+          0,
+          75,
+          0
+        ],
+        [
+          14,
+          0,
+          231
+        ]
+      ],
+      "manual_review_rate": 0.51,
+      "selective_decision_accuracy": 0.9429,
+      "false_approval_per_all_invalid": 0.0437
+    },
+    "evidence_extraction_success_rate": 1.0,
+    "avg_latency_ms": 12.63,
+    "p95_latency_ms": 14.35
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": [
+    {
+      "version": "risk-v2.0.0",
+      "type": "risk_prediction",
+      "algorithm": "logistic_regression + sigmoid",
+      "status": "ACTIVE",
+      "metrics": {
+        "precision": 0.8235,
+        "recall": 0.4828,
+        "f1": 0.6087,
+        "pr_auc": 0.7045,
+        "roc_auc": 0.8992,
+        "brier_score": 0.0471,
+        "ece": 0.0106,
+        "avg_inference_ms_per_sample": 0.0005,
+        "confusion_matrix": [
+          [
+            1340,
+            15
+          ],
+          [
+            75,
+            70
+          ]
+        ]
+      },
+      "trained_at": "2026-12-06T09:40:55.276595+00:00"
+    },
+    {
+      "version": "conf-v2.0.0",
+      "type": "confidence_calibration",
+      "algorithm": "logistic_regression_meta_calibrator",
+      "status": "ACTIVE",
+      "metrics": {
+        "brier_score": 0.0325,
+        "ece": 0.0189
+      },
+      "trained_at": "2026-12-06T09:40:55.276598+00:00"
+    }
+  ],
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline training metrics from 2026-12-06; ML joblib artifacts unchanged in v1.0.1.",
+  "dataset_version": "synthetic_enterprise_v2.0",
+  "evaluation_split": "train_6000_val_1500_cal_1000_test_1500",
+  "evaluation_date": "2026-12-06T09:40:55+00:00",
+  "sample_count": 10000,
+  "metric_definitions": "Precision, Recall, F1, PR-AUC, ROC-AUC, Brier, ECE on validation/test splits",
+  "inference_mode": "logistic_regression+sigmoid_meta_calibrator",
+  "generated_at": "2026-12-06T09:40:55.276544+00:00",
+  "seed": 42,
+  "dataset_splits": {
+    "train": 6000,
+    "validation": 1500,
+    "calibration": 1000,
+    "test": 1500
+  },
+  "class_distribution": {
+    "train_invalid_rate": 0.0867,
+    "val_invalid_rate": 0.078,
+    "test_invalid_rate": 0.0967,
+    "test_fraud_rate": 0.0153
+  },
+  "validation_model_comparison": {
+    "logistic_regression": {
+      "precision": 0.3886,
+      "recall": 0.7009,
+      "f1": 0.5,
+      "pr_auc": 0.61,
+      "roc_auc": 0.8711,
+      "brier_score": 0.1059,
+      "ece": 0.2236,
+      "avg_inference_ms_per_sample": 0.0004,
+      "confusion_matrix": [
+        [
+          1254,
+          129
+        ],
+        [
+          35,
+          82
+        ]
+      ]
+    },
+    "random_forest": {
+      "precision": 0.5315,
+      "recall": 0.5043,
+      "f1": 0.5175,
+      "pr_auc": 0.5502,
+      "roc_auc": 0.837,
+      "brier_score": 0.0779,
+      "ece": 0.1647,
+      "avg_inference_ms_per_sample": 0.0084,
+      "confusion_matrix": [
+        [
+          1331,
+          52
+        ],
+        [
+          58,
+          59
+        ]
+      ]
+    },
+    "xgboost": {
+      "precision": 0.395,
+      "recall": 0.6752,
+      "f1": 0.4984,
+      "pr_auc": 0.5746,
+      "roc_auc": 0.8488,
+      "brier_score": 0.1073,
+      "ece": 0.2236,
+      "avg_inference_ms_per_sample": 0.0011,
+      "confusion_matrix": [
+        [
+          1262,
+          121
+        ],
+        [
+          38,
+          79
+        ]
+      ]
+    }
+  },
+  "selected_model": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "raw_vs_calibrated_val_brier": {
+    "raw": 0.1059,
+    "sigmoid": 0.0466,
+    "isotonic": 0.048
+  },
+  "validation_threshold_optimization": {
+    "selected": {
+      "tau_approve": 0.06,
+      "tau_reject": 0.6,
+      "tau_conf": 0.8,
+      "expected_cost": 0.5233,
+      "coverage": 0.86,
+      "fa_per_invalid": 0.1966,
+      "fa_per_approved": 0.0196,
+      "fr_per_valid": 0.0434
+    },
+    "cost_matrix": {
+      "approve_invalid": 10.0,
+      "reject_valid": 4.0,
+      "manual_review": 1.5,
+      "correct_auto": 0.0
+    },
+    "sweep_top10": [
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.6,
+        "tau_conf": 0.8,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.6,
+        "tau_conf": 0.84,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.6,
+        "tau_conf": 0.88,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.65,
+        "tau_conf": 0.8,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.65,
+        "tau_conf": 0.84,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.65,
+        "tau_conf": 0.88,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.72,
+        "tau_conf": 0.8,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.72,
+        "tau_conf": 0.84,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.06,
+        "tau_reject": 0.72,
+        "tau_conf": 0.88,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      },
+      {
+        "tau_approve": 0.08,
+        "tau_reject": 0.6,
+        "tau_conf": 0.8,
+        "expected_cost": 0.5233,
+        "coverage": 0.86,
+        "fa_per_invalid": 0.1966,
+        "fa_per_approved": 0.0196,
+        "fr_per_valid": 0.0434
+      }
+    ]
+  },
+  "test_model_comparison": {
+    "logistic_regression": {
+      "precision": 0.4167,
+      "recall": 0.7931,
+      "f1": 0.5463,
+      "pr_auc": 0.7045,
+      "roc_auc": 0.8992,
+      "brier_score": 0.1137,
+      "ece": 0.2331,
+      "avg_inference_ms_per_sample": 0.0003,
+      "confusion_matrix": [
+        [
+          1194,
+          161
+        ],
+        [
+          30,
+          115
+        ]
+      ]
+    },
+    "random_forest": {
+      "precision": 0.6056,
+      "recall": 0.5931,
+      "f1": 0.5993,
+      "pr_auc": 0.6535,
+      "roc_auc": 0.866,
+      "brier_score": 0.0853,
+      "ece": 0.1788,
+      "avg_inference_ms_per_sample": 0.0099,
+      "confusion_matrix": [
+        [
+          1299,
+          56
+        ],
+        [
+          59,
+          86
+        ]
+      ]
+    },
+    "xgboost": {
+      "precision": 0.3889,
+      "recall": 0.7241,
+      "f1": 0.506,
+      "pr_auc": 0.6534,
+      "roc_auc": 0.8723,
+      "brier_score": 0.1315,
+      "ece": 0.2626,
+      "avg_inference_ms_per_sample": 0.0011,
+      "confusion_matrix": [
+        [
+          1190,
+          165
+        ],
+        [
+          40,
+          105
+        ]
+      ]
+    },
+    "logistic_regression_calibrated_sigmoid": {
+      "precision": 0.8235,
+      "recall": 0.4828,
+      "f1": 0.6087,
+      "pr_auc": 0.7045,
+      "roc_auc": 0.8992,
+      "brier_score": 0.0471,
+      "ece": 0.0106,
+      "avg_inference_ms_per_sample": 0.0005,
+      "confusion_matrix": [
+        [
+          1340,
+          15
+        ],
+        [
+          75,
+          70
+        ]
+      ]
+    }
+  },
+  "fraud_auxiliary_test_metrics": {
+    "precision": 0.1528,
+    "recall": 0.4783,
+    "f1": 0.2316,
+    "pr_auc": 0.2203,
+    "roc_auc": 0.8879,
+    "brier_score": 0.0403,
+    "ece": 0.0821,
+    "avg_inference_ms_per_sample": 0.0009,
+    "confusion_matrix": [
+      [
+        1416,
+        61
+      ],
+      [
+        12,
+        11
+      ]
+    ]
+  },
+  "confidence_model_evaluation": {
+    "version": "conf-v2.0.0",
+    "training_feature_source": "actual_production_pre_confidence_pipeline (use_nli=False)",
+    "tabular_approx_vs_live_max_abs_delta": {
+      "base_risk_prob": 0.0,
+      "base_uncertainty": 0.0,
+      "evidence_completeness": 0.3333,
+      "unresolved_conflict_count": 2.0,
+      "max_conflict_severity": 1.0,
+      "source_reliability": 0.0288,
+      "extraction_uncertainty": 0.17,
+      "policy_ambiguity": 0.95,
+      "hist_vendor_dispute_rate": 0.0,
+      "amount_vs_vendor_avg_ratio": 0.0,
+      "tax_anomaly_flag": 0.0,
+      "hard_policy_fail_count": 1.0,
+      "soft_policy_fail_count": 1.0,
+      "provisional_is_approve": 1.0,
+      "provisional_is_reject": 1.0
+    },
+    "brier_score": 0.0325,
+    "ece": 0.0189,
+    "risk_coverage_curve": [
+      {
+        "coverage": 0.2,
+        "selective_accuracy": 0.978,
+        "selective_error_rate": 0.022,
+        "min_confidence_at_coverage": 0.9888
+      },
+      {
+        "coverage": 0.4,
+        "selective_accuracy": 0.9836,
+        "selective_error_rate": 0.0164,
+        "min_confidence_at_coverage": 0.9873
+      },
+      {
+        "coverage": 0.6,
+        "selective_accuracy": 0.9799,
+        "selective_error_rate": 0.0201,
+        "min_confidence_at_coverage": 0.9856
+      },
+      {
+        "coverage": 0.7,
+        "selective_accuracy": 0.9765,
+        "selective_error_rate": 0.0235,
+        "min_confidence_at_coverage": 0.9844
+      },
+      {
+        "coverage": 0.8,
+        "selective_accuracy": 0.9795,
+        "selective_error_rate": 0.0205,
+        "min_confidence_at_coverage": 0.9816
+      },
+      {
+        "coverage": 0.9,
+        "selective_accuracy": 0.9805,
+        "selective_error_rate": 0.0195,
+        "min_confidence_at_coverage": 0.967
+      },
+      {
+        "coverage": 1.0,
+        "selective_accuracy": 0.9278,
+        "selective_error_rate": 0.0722,
+        "min_confidence_at_coverage": 0.0255
+      }
+    ]
+  },
+  "shap_global_importance": [
+    {
+      "feature": "rel_amount_diff",
+      "mean_abs_shap": 0.5287
+    },
+    {
+      "feature": "signed_amount_diff",
+      "mean_abs_shap": 0.4552
+    },
+    {
+      "feature": "qty_delivery_ratio",
+      "mean_abs_shap": 0.3657
+    },
+    {
+      "feature": "missing_delivery_flag",
+      "mean_abs_shap": 0.2245
+    },
+    {
+      "feature": "vendor_is_active",
+      "mean_abs_shap": 0.1439
+    },
+    {
+      "feature": "bank_change_unapproved",
+      "mean_abs_shap": 0.1273
+    },
+    {
+      "feature": "missing_po_flag",
+      "mean_abs_shap": 0.1019
+    },
+    {
+      "feature": "elevated_vendor_mild_overbill",
+      "mean_abs_shap": 0.094
+    },
+    {
+      "feature": "tax_ratio",
+      "mean_abs_shap": 0.0799
+    },
+    {
+      "feature": "is_duplicate_invoice",
+      "mean_abs_shap": 0.0797
+    },
+    {
+      "feature": "high_value_no_mgr_approval",
+      "mean_abs_shap": 0.0732
+    },
+    {
+      "feature": "amount_x_dispute_interaction",
+      "mean_abs_shap": 0.0712
+    }
+  ]
+}

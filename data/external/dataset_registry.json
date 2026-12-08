@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-06T09:40:36.836970+00:00",
+  "datasets": [
+    {
+      "id": "three_way_matching",
+      "name": "DevLCodes/three-way-matching-dataset",
+      "source": "https://huggingface.co/datasets/DevLCodes/three-way-matching-dataset",
+      "pinned_hf_fingerprint": "c97a3a83c59befdc9c5bcb38323268304dbb8cf3",
+      "license_and_redistribution": "See Hugging Face repository card (DevLCodes/three-way-matching-dataset); diagnostic test subset cached locally for offline evaluation only.",
+      "local_sha256": "ad867c946c981e2a8d533fbd5ea92f4cf4b76f674dffe8ec7c140341ea485abc",
+      "status": "ACQUIRED",
+      "origin": "Public synthetic procurement 3-way matching benchmark (PO / GRN / Invoice)",
+      "splits": {
+        "train": 2000,
+        "test": 500
+      },
+      "official_test_saved": 500,
+      "suitability": "Diagnostic structured JSON matching evaluation (not raw PDF OCR); missing ERP Vendor Master history."
+    },
+    {
+      "id": "snli",
+      "name": "stanfordnlp/snli",
+      "source": "https://huggingface.co/datasets/stanfordnlp/snli",
+      "pinned_hf_fingerprint": "cdb5c3d5eed6ead6e5a341c8e56e669bb666725b",
+      "license": "CC BY-SA 4.0",
+      "license_and_redistribution": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); attribution required for redistributed subsets.",
+      "local_sha256": "eea14215e788ab3413729f06008164c2a14b0f2be153fddfe7d1771b51d55129",
+      "status": "ACQUIRED",
+      "origin": "Human-written English NLI benchmark (official test split, first 500 valid-label pairs)",
+      "official_test_saved": 500,
+      "suitability": "Independent semantic contradiction & NLI calibration benchmark."
+    },
+    {
+      "id": "kaggle_procurement_fraud",
+      "name": "tokelomashile2/procurement-invoice-fraud-dataset",
+      "source": "https://www.kaggle.com/datasets/tokelomashile2/procurement-invoice-fraud-dataset",
+      "status": "UNAVAILABLE_404",
+      "blocker": "Direct HTTP probe to https://www.kaggle.com/datasets/tokelomashile2/procurement-invoice-fraud-dataset failed with: HTTP Error 404: Not Found. Dataset either removed, private, or renamed.",
+      "impact": "No impact on core pipeline; documented transparently and replaced by Hugging Face three-way-matching benchmark for external procurement verification."
+    }
+  ]
+}

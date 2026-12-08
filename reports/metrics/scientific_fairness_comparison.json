@@ -1,0 +1,101 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline locked 600-case Phase-1 vs Phase-2 ablation from 2026-12-06.",
+  "dataset_version": "locked_seed_202612",
+  "evaluation_split": "locked_600",
+  "evaluation_date": "2026-12-06T08:37:22+00:00",
+  "sample_count": 600,
+  "metric_definitions": "Paired PR-AUC, ROC-AUC, Brier, ECE, coverage, FA rates on identical 600 cases",
+  "inference_mode": "deberta_nli+logistic_regression",
+  "generated_at": "2026-12-06T08:37:22.732790+00:00",
+  "locked_eval_sample_size": 600,
+  "locked_invalid_prevalence": 0.1067,
+  "note": "Evaluates Phase-1-equivalent (22 features, 0.30/0.75 thresholds) vs Phase-2 (28 features, 0.14/0.65 thresholds) on the IDENTICAL 600 locked cases (seed=202612). Note that Phase 1's originally reported 39.36% FA rate came from an earlier synthetic generator with 18.08% invalid prevalence (~8.3% unobservable baseline noise), whereas Phase 2 generator has 8.62% prevalence; this table isolates pure model/feature/threshold effects on identical cases.",
+  "binary_risk_comparison_on_identical_600": {
+    "phase1_22_features": {
+      "pr_auc": 0.7526,
+      "roc_auc": 0.8934,
+      "brier_score": 0.0466,
+      "ece": 0.0283
+    },
+    "phase2_28_features": {
+      "pr_auc": 0.7686,
+      "roc_auc": 0.8969,
+      "brier_score": 0.0449,
+      "ece": 0.0093
+    }
+  },
+  "end_to_end_on_identical_600": {
+    "phase1_features_and_phase1_thresholds": {
+      "automation_coverage": 0.8033,
+      "manual_review_rate": 0.1967,
+      "selective_accuracy": 0.944,
+      "false_approval_per_invalid": 0.1562,
+      "false_approval_per_approved": 0.0231,
+      "false_rejection_rate": 0.0317,
+      "confusion_matrix_rows_valid_invalid_cols_app_rej_man": [
+        [
+          423,
+          17,
+          96
+        ],
+        [
+          10,
+          32,
+          22
+        ]
+      ]
+    },
+    "phase1_features_with_phase2_thresholds_matched_cov": {
+      "automation_coverage": 0.8033,
+      "manual_review_rate": 0.1967,
+      "selective_accuracy": 0.944,
+      "false_approval_per_invalid": 0.1562,
+      "false_approval_per_approved": 0.0231,
+      "false_rejection_rate": 0.0317,
+      "confusion_matrix_rows_valid_invalid_cols_app_rej_man": [
+        [
+          423,
+          17,
+          96
+        ],
+        [
+          10,
+          32,
+          22
+        ]
+      ]
+    },
+    "phase2_features_and_phase2_thresholds": {
+      "automation_coverage": 0.7883,
+      "manual_review_rate": 0.2117,
+      "selective_accuracy": 0.9471,
+      "false_approval_per_invalid": 0.125,
+      "false_approval_per_approved": 0.0189,
+      "false_rejection_rate": 0.0317,
+      "confusion_matrix_rows_valid_invalid_cols_app_rej_man": [
+        [
+          416,
+          17,
+          103
+        ],
+        [
+          8,
+          32,
+          24
+        ]
+      ]
+    }
+  }
+}

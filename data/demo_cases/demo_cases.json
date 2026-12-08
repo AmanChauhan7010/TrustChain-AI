@@ -1,0 +1,495 @@
+[
+  {
+    "case_id": "DEMO-001",
+    "title": "Scenario 1: Valid Enterprise Invoice",
+    "scenario_tag": "valid_invoice",
+    "description": "All documents match within policy tolerances, vendor is active with verified bank account, and delivery is complete.",
+    "expected_decision": "APPROVE",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1001",
+      "vendor_id": "VND-0012",
+      "purchase_order_id": "PO-DEMO-1001",
+      "invoice_amount": 38500.0,
+      "invoice_date": "2026-11-28",
+      "currency": "INR",
+      "item_count": 20,
+      "tax_amount": 6930.0,
+      "payment_terms": "NET_30",
+      "bank_account_identifier": "ACCT-100084",
+      "is_duplicate_invoice": false,
+      "bank_account_changed": false,
+      "bank_change_approved": false,
+      "invoice_text": "Invoice INV-DEMO-1001 for 20 industrial thermal sensors totaling INR 38,500 under PO-DEMO-1001."
+    },
+    "vendor": {
+      "vendor_id": "VND-0012",
+      "vendor_name": "Apex Precision Sensors Pvt Ltd",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 1420,
+      "historical_transaction_count": 64,
+      "historical_dispute_rate": 0.015,
+      "historical_invalid_invoice_rate": 0.0,
+      "average_invoice_amount": 36200.0,
+      "verified_bank_account": true,
+      "registered_bank_account": "ACCT-100084",
+      "vendor_risk_indicators": []
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1001",
+      "approved_amount": 38500.0,
+      "ordered_quantity": 20,
+      "authorized_vendor_id": "VND-0012",
+      "approval_timestamp": "2026-11-15T10:30:00Z",
+      "purchase_order_status": "APPROVED",
+      "po_text": "Authorized PO-DEMO-1001 for 20 industrial thermal sensors at INR 38,500."
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1001",
+      "purchase_order_id": "PO-DEMO-1001",
+      "delivered_quantity": 20,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-11-24",
+      "damage_status": "NONE",
+      "delivery_notes": "All 20 ordered thermal sensors were delivered in full at Plant 1.",
+      "inspection_notes": "Quality check confirmed all 20 thermal sensors received without defects."
+    },
+    "manager_approval": {
+      "approval_id": "APR-DEMO-1001",
+      "invoice_id": "INV-DEMO-1001",
+      "manager_approval_present": true,
+      "executive_approval_present": false,
+      "approver_role": "PROCUREMENT_MGR",
+      "approval_timestamp": "2026-11-27T14:00:00Z"
+    },
+    "historical_payments_count": 64,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": true,
+      "actual_fraud_indicator": false,
+      "verified_policy_compliance": true,
+      "auditor_findings": "Verified valid procurement transaction."
+    }
+  },
+  {
+    "case_id": "DEMO-002",
+    "title": "Scenario 2: Conflicting Evidence (Amount Discrepancy)",
+    "scenario_tag": "conflicting_evidence",
+    "description": "Invoice bills INR 52,000 while authorized Purchase Order approves only INR 45,000 (+15.56% discrepancy, exceeding 5% policy tolerance).",
+    "expected_decision": "MANUAL_REVIEW",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1002",
+      "vendor_id": "VND-0045",
+      "purchase_order_id": "PO-DEMO-1002",
+      "invoice_amount": 52000.0,
+      "invoice_date": "2026-11-29",
+      "currency": "INR",
+      "item_count": 15,
+      "tax_amount": 9360.0,
+      "payment_terms": "NET_30",
+      "bank_account_identifier": "ACCT-100315",
+      "is_duplicate_invoice": false,
+      "bank_account_changed": false,
+      "bank_change_approved": false,
+      "invoice_text": "Invoice INV-DEMO-1002 submitted for INR 52,000 against PO-DEMO-1002."
+    },
+    "vendor": {
+      "vendor_id": "VND-0045",
+      "vendor_name": "Meridian Industrial Components",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 890,
+      "historical_transaction_count": 31,
+      "historical_dispute_rate": 0.09,
+      "historical_invalid_invoice_rate": 0.06,
+      "average_invoice_amount": 44000.0,
+      "verified_bank_account": true,
+      "registered_bank_account": "ACCT-100315",
+      "vendor_risk_indicators": []
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1002",
+      "approved_amount": 45000.0,
+      "ordered_quantity": 15,
+      "authorized_vendor_id": "VND-0045",
+      "approval_timestamp": "2026-11-18T09:15:00Z",
+      "purchase_order_status": "APPROVED",
+      "po_text": "PO-DEMO-1002 approved for exact ceiling INR 45,000 (15 actuator assemblies)."
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1002",
+      "purchase_order_id": "PO-DEMO-1002",
+      "delivered_quantity": 15,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-11-25",
+      "damage_status": "NONE",
+      "delivery_notes": "All 15 actuator assemblies received at receiving bay.",
+      "inspection_notes": "Receiving log confirms 15 units delivered intact."
+    },
+    "manager_approval": {
+      "approval_id": "APR-DEMO-1002",
+      "invoice_id": "INV-DEMO-1002",
+      "manager_approval_present": true,
+      "executive_approval_present": false,
+      "approver_role": "PROCUREMENT_MGR",
+      "approval_timestamp": "2026-11-28T16:10:00Z"
+    },
+    "historical_payments_count": 31,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": false,
+      "actual_fraud_indicator": false,
+      "verified_policy_compliance": false,
+      "auditor_findings": "Unapproved surcharge added beyond PO ceiling."
+    }
+  },
+  {
+    "case_id": "DEMO-003",
+    "title": "Scenario 3: Missing High-Value Manager Approval",
+    "scenario_tag": "missing_approval",
+    "description": "Invoice amount is INR 78,500 (> INR 50,000 policy threshold), matching PO, but required manager approval record is absent.",
+    "expected_decision": "MANUAL_REVIEW",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1003",
+      "vendor_id": "VND-0088",
+      "purchase_order_id": "PO-DEMO-1003",
+      "invoice_amount": 78500.0,
+      "invoice_date": "2026-11-30",
+      "currency": "INR",
+      "item_count": 10,
+      "tax_amount": 14130.0,
+      "payment_terms": "NET_30",
+      "bank_account_identifier": "ACCT-100616",
+      "is_duplicate_invoice": false,
+      "bank_account_changed": false,
+      "bank_change_approved": false,
+      "invoice_text": "Invoice INV-DEMO-1003 for INR 78,500 covering 10 enterprise network switches."
+    },
+    "vendor": {
+      "vendor_id": "VND-0088",
+      "vendor_name": "NetCore Infrastructure Systems",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 1100,
+      "historical_transaction_count": 48,
+      "historical_dispute_rate": 0.02,
+      "historical_invalid_invoice_rate": 0.02,
+      "average_invoice_amount": 71000.0,
+      "verified_bank_account": true,
+      "registered_bank_account": "ACCT-100616",
+      "vendor_risk_indicators": []
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1003",
+      "approved_amount": 78500.0,
+      "ordered_quantity": 10,
+      "authorized_vendor_id": "VND-0088",
+      "approval_timestamp": "2026-11-20T11:00:00Z",
+      "purchase_order_status": "APPROVED"
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1003",
+      "purchase_order_id": "PO-DEMO-1003",
+      "delivered_quantity": 10,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-11-27",
+      "damage_status": "NONE",
+      "delivery_notes": "10 enterprise network switches delivered to IT stores.",
+      "inspection_notes": "All 10 network switches verified against serial manifest."
+    },
+    "manager_approval": {
+      "approval_id": null,
+      "invoice_id": "INV-DEMO-1003",
+      "manager_approval_present": false,
+      "executive_approval_present": false,
+      "approver_role": null,
+      "approval_timestamp": null
+    },
+    "historical_payments_count": 48,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": true,
+      "actual_fraud_indicator": false,
+      "verified_policy_compliance": false,
+      "auditor_findings": "Legitimate goods delivered; missing manager sign-off required by POL-001."
+    }
+  },
+  {
+    "case_id": "DEMO-004",
+    "title": "Scenario 4: Confirmed Duplicate Invoice",
+    "scenario_tag": "duplicate_invoice",
+    "description": "Identical invoice signature has already been settled in payment ledger. Hard-blocking policy POL-004 requires REJECT.",
+    "expected_decision": "REJECT",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1004",
+      "vendor_id": "VND-0114",
+      "purchase_order_id": "PO-DEMO-1004",
+      "invoice_amount": 42000.0,
+      "invoice_date": "2026-12-01",
+      "currency": "INR",
+      "item_count": 12,
+      "tax_amount": 7560.0,
+      "payment_terms": "NET_30",
+      "bank_account_identifier": "ACCT-100798",
+      "is_duplicate_invoice": true,
+      "bank_account_changed": false,
+      "bank_change_approved": false,
+      "invoice_text": "Duplicate submission of INV-DEMO-1004 for INR 42,000 previously settled."
+    },
+    "vendor": {
+      "vendor_id": "VND-0114",
+      "vendor_name": "Kestrel Logistics & Supply",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 540,
+      "historical_transaction_count": 19,
+      "historical_dispute_rate": 0.21,
+      "historical_invalid_invoice_rate": 0.16,
+      "average_invoice_amount": 39500.0,
+      "verified_bank_account": true,
+      "registered_bank_account": "ACCT-100798",
+      "vendor_risk_indicators": [
+        "ELEVATED_DISPUTE_HISTORY"
+      ]
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1004",
+      "approved_amount": 42000.0,
+      "ordered_quantity": 12,
+      "authorized_vendor_id": "VND-0114",
+      "approval_timestamp": "2026-11-12T08:45:00Z",
+      "purchase_order_status": "APPROVED"
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1004",
+      "purchase_order_id": "PO-DEMO-1004",
+      "delivered_quantity": 12,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-11-16",
+      "damage_status": "NONE",
+      "delivery_notes": "12 units delivered on 2026-11-16.",
+      "inspection_notes": "12 units checked and already billed under prior settled payment."
+    },
+    "manager_approval": {
+      "approval_id": "APR-DEMO-1004",
+      "invoice_id": "INV-DEMO-1004",
+      "manager_approval_present": true,
+      "executive_approval_present": false,
+      "approver_role": "PROCUREMENT_MGR",
+      "approval_timestamp": "2026-11-30T10:00:00Z"
+    },
+    "historical_payments_count": 19,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": false,
+      "actual_fraud_indicator": true,
+      "verified_policy_compliance": false,
+      "auditor_findings": "Confirmed duplicate billing attempt."
+    }
+  },
+  {
+    "case_id": "DEMO-005",
+    "title": "Scenario 5: Semantic Contradiction (DeBERTa NLI)",
+    "scenario_tag": "semantic_contradiction",
+    "description": "Structured quantities appear complete, but delivery receipt states complete delivery while quality inspection notes state five products remain undelivered.",
+    "expected_decision": "MANUAL_REVIEW",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1005",
+      "vendor_id": "VND-0162",
+      "purchase_order_id": "PO-DEMO-1005",
+      "invoice_amount": 48000.0,
+      "invoice_date": "2026-12-02",
+      "currency": "INR",
+      "item_count": 25,
+      "tax_amount": 8640.0,
+      "payment_terms": "NET_30",
+      "bank_account_identifier": "ACCT-101134",
+      "is_duplicate_invoice": false,
+      "bank_account_changed": false,
+      "bank_change_approved": false,
+      "invoice_text": "Invoice for 25 precision valve assemblies fully delivered under PO-DEMO-1005."
+    },
+    "vendor": {
+      "vendor_id": "VND-0162",
+      "vendor_name": "Vanguard Fluid Controls Ltd",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 950,
+      "historical_transaction_count": 40,
+      "historical_dispute_rate": 0.05,
+      "historical_invalid_invoice_rate": 0.025,
+      "average_invoice_amount": 47000.0,
+      "verified_bank_account": true,
+      "registered_bank_account": "ACCT-101134",
+      "vendor_risk_indicators": []
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1005",
+      "approved_amount": 48000.0,
+      "ordered_quantity": 25,
+      "authorized_vendor_id": "VND-0162",
+      "approval_timestamp": "2026-11-19T12:00:00Z",
+      "purchase_order_status": "APPROVED"
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1005",
+      "purchase_order_id": "PO-DEMO-1005",
+      "delivered_quantity": 25,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-11-29",
+      "damage_status": "NONE",
+      "delivery_notes": "All ordered products were delivered successfully.",
+      "inspection_notes": "Five products remain undelivered and are pending vendor replacement."
+    },
+    "manager_approval": {
+      "approval_id": "APR-DEMO-1005",
+      "invoice_id": "INV-DEMO-1005",
+      "manager_approval_present": true,
+      "executive_approval_present": false,
+      "approver_role": "PROCUREMENT_MGR",
+      "approval_timestamp": "2026-12-01T15:20:00Z"
+    },
+    "historical_payments_count": 40,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": false,
+      "actual_fraud_indicator": false,
+      "verified_policy_compliance": false,
+      "auditor_findings": "Warehouse inspection revealed 5 short-shipped items contradicting carrier receipt."
+    }
+  },
+  {
+    "case_id": "DEMO-006",
+    "title": "Scenario 6: Misclassified Edge Case & Feedback Recalibration",
+    "scenario_tag": "feedback_recalibration",
+    "description": "A vendor with elevated dispute history submits a valid invoice with a 5.96% contracted insured-freight addendum (49,800 vs 47,000 PO), causing conservative escalation that an auditor corrects via closed-loop feedback.",
+    "expected_decision": "APPROVE",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1006",
+      "vendor_id": "VND-0299",
+      "purchase_order_id": "PO-DEMO-1006",
+      "invoice_amount": 49800.0,
+      "invoice_date": "2026-12-03",
+      "currency": "INR",
+      "item_count": 22,
+      "tax_amount": 8964.0,
+      "payment_terms": "NET_30",
+      "bank_account_identifier": "ACCT-102093",
+      "is_duplicate_invoice": false,
+      "bank_account_changed": false,
+      "bank_change_approved": false,
+      "invoice_text": "Invoice INV-DEMO-1006 includes contracted 5.96% insured freight addendum."
+    },
+    "vendor": {
+      "vendor_id": "VND-0299",
+      "vendor_name": "Delta Heavy Electricals",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 52,
+      "historical_transaction_count": 6,
+      "historical_dispute_rate": 0.5,
+      "historical_invalid_invoice_rate": 0.33,
+      "average_invoice_amount": 14500.0,
+      "verified_bank_account": true,
+      "registered_bank_account": "ACCT-102093",
+      "vendor_risk_indicators": [
+        "NEW_VENDOR",
+        "ELEVATED_HISTORICAL_DISPUTE_RATE"
+      ]
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1006",
+      "approved_amount": 47000.0,
+      "ordered_quantity": 22,
+      "authorized_vendor_id": "VND-0299",
+      "approval_timestamp": "2026-11-21T13:10:00Z",
+      "purchase_order_status": "APPROVED"
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1006",
+      "purchase_order_id": "PO-DEMO-1006",
+      "delivered_quantity": 22,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-12-01",
+      "damage_status": "NONE",
+      "delivery_notes": "All 22 units delivered with verified freight manifest.",
+      "inspection_notes": "Inspection confirmed all 22 units passed QC."
+    },
+    "manager_approval": {
+      "approval_id": "APR-DEMO-1006",
+      "invoice_id": "INV-DEMO-1006",
+      "manager_approval_present": true,
+      "executive_approval_present": false,
+      "approver_role": "PROCUREMENT_MGR",
+      "approval_timestamp": "2026-12-02T09:30:00Z"
+    },
+    "historical_payments_count": 11,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": true,
+      "actual_fraud_indicator": false,
+      "verified_policy_compliance": true,
+      "auditor_findings": "Freight surcharge was pre-authorized; vendor historical risk caused conservative escalation."
+    }
+  },
+  {
+    "case_id": "DEMO-007",
+    "title": "Scenario 7: Unauthorized Vendor & Suspicious Bank Change",
+    "scenario_tag": "vendor_bank_fraud",
+    "description": "Invoice vendor mismatches authorized PO vendor and switches remittance to an unapproved bank account.",
+    "expected_decision": "REJECT",
+    "invoice": {
+      "invoice_id": "INV-DEMO-1007",
+      "vendor_id": "VND-0351",
+      "purchase_order_id": "PO-DEMO-1007",
+      "invoice_amount": 94000.0,
+      "invoice_date": "2026-12-04",
+      "currency": "INR",
+      "item_count": 8,
+      "tax_amount": 16920.0,
+      "payment_terms": "NET_15",
+      "bank_account_identifier": "ALT-992817",
+      "is_duplicate_invoice": false,
+      "bank_account_changed": true,
+      "bank_change_approved": false,
+      "invoice_text": "Urgent invoice INV-DEMO-1007 requesting wire transfer to updated account ALT-992817."
+    },
+    "vendor": {
+      "vendor_id": "VND-0351",
+      "vendor_name": "Zenith Unverified Traders",
+      "registration_status": "ACTIVE",
+      "vendor_age_days": 65,
+      "historical_transaction_count": 3,
+      "historical_dispute_rate": 0.33,
+      "historical_invalid_invoice_rate": 0.33,
+      "average_invoice_amount": 28000.0,
+      "verified_bank_account": false,
+      "registered_bank_account": "ACCT-102457",
+      "vendor_risk_indicators": [
+        "NEW_VENDOR",
+        "UNVERIFIED_BANK"
+      ]
+    },
+    "purchase_order": {
+      "purchase_order_id": "PO-DEMO-1007",
+      "approved_amount": 64000.0,
+      "ordered_quantity": 8,
+      "authorized_vendor_id": "VND-0019",
+      "approval_timestamp": "2026-11-22T10:00:00Z",
+      "purchase_order_status": "APPROVED"
+    },
+    "delivery_receipt": {
+      "delivery_id": "DLV-DEMO-1007",
+      "purchase_order_id": "PO-DEMO-1007",
+      "delivered_quantity": 8,
+      "delivery_status": "DELIVERED",
+      "delivery_date": "2026-11-29",
+      "damage_status": "NONE",
+      "delivery_notes": "8 rackmount UPS modules received.",
+      "inspection_notes": "Units arrived but vendor documentation mismatched PO issuer."
+    },
+    "manager_approval": {
+      "approval_id": null,
+      "invoice_id": "INV-DEMO-1007",
+      "manager_approval_present": false,
+      "executive_approval_present": false,
+      "approver_role": null,
+      "approval_timestamp": null
+    },
+    "historical_payments_count": 3,
+    "ground_truth_outcome": {
+      "actual_invoice_validity": false,
+      "actual_fraud_indicator": true,
+      "verified_policy_compliance": false,
+      "auditor_findings": "Unauthorized vendor substitution and unverified bank diversion."
+    }
+  }
+]

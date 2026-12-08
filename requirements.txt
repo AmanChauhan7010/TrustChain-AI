@@ -1,0 +1,27 @@
+# TrustChain AI — Pinned Tested Python Dependencies
+# Tested on Python 3.12.12 (macOS Apple Silicon M4 & Linux x86_64/arm64)
+# For offline Apple Silicon PyTorch stability set:
+#   HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1
+
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+transformers==5.26.0
+torch==2.15.0
+datasets==5.2.0
+pypdf==7.2.0
+PyYAML==6.0.4
+python-dateutil==4.0.0
+python-multipart==0.0.34
+google-genai==3.7.0
+pytest==9.2.0
+httpx==0.29.0

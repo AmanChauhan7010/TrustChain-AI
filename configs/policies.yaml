@@ -1,0 +1,269 @@
+version: 1.0.84
+updated_at: '2026-12-08T06:18:23.142245+00:00'
+policies:
+- policy_id: POL-001
+  policy_name: High-Value Manager Approval
+  version: '1.3'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: threshold_requires_flag
+    field: invoice_amount
+    operator: '>'
+    threshold: 50000
+    required_flag: manager_approval_present
+    expected_flag: true
+  required_evidence:
+  - invoice_amount
+  - manager_approval_present
+  severity: HIGH
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Invoices above INR 50,000 require documented manager approval.
+- policy_id: POL-002
+  policy_name: Invoice vs PO Amount Tolerance
+  version: '1.1'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: relative_diff_max
+    field_a: invoice_amount
+    field_b: po_approved_amount
+    max_relative_diff: 0.05
+  required_evidence:
+  - invoice_amount
+  - po_approved_amount
+  severity: HIGH
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Invoice amount must match purchase order approved amount within 5%
+    tolerance.
+- policy_id: POL-003
+  policy_name: Active Vendor Registration
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: equals
+    field: vendor_registration_status
+    expected: ACTIVE
+  required_evidence:
+  - vendor_registration_status
+  severity: CRITICAL
+  recommended_action: REJECT
+  is_hard_block: true
+  explanation: Vendor registration status must be ACTIVE to process payment.
+- policy_id: POL-004
+  policy_name: Duplicate Invoice Blocking
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: equals
+    field: is_duplicate_invoice
+    expected: false
+  required_evidence:
+  - is_duplicate_invoice
+  severity: CRITICAL
+  recommended_action: REJECT
+  is_hard_block: true
+  explanation: Confirmed duplicate invoices or duplicate payments must be blocked.
+- policy_id: POL-005
+  policy_name: Purchase Order Existence
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: present
+    field: purchase_order_id
+  required_evidence:
+  - purchase_order_id
+  - po_approved_amount
+  severity: HIGH
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Every vendor invoice must reference a valid purchase order.
+- policy_id: POL-006
+  policy_name: Delivery Quantity Verification
+  version: '1.1'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: ratio_min
+    numerator: delivered_quantity
+    denominator: ordered_quantity
+    min_ratio: 0.95
+  required_evidence:
+  - delivered_quantity
+  - ordered_quantity
+  severity: MEDIUM
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Partial deliveries (<95% of ordered quantity) require additional verification.
+- policy_id: POL-007
+  policy_name: Verified Bank Account & Change Approval
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: bank_change_verified
+    changed_field: bank_account_changed
+    approved_field: bank_change_approved
+    verified_field: vendor_verified_bank_account
+  required_evidence:
+  - bank_account_changed
+  - vendor_verified_bank_account
+  severity: CRITICAL
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Bank account modifications or unverified bank accounts require independent
+    approval.
+- policy_id: POL-008
+  policy_name: Non-Expired Purchase Order
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: not_equals
+    field: purchase_order_status
+    disallowed: EXPIRED
+  required_evidence:
+  - purchase_order_status
+  severity: HIGH
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Expired purchase orders cannot be automatically approved.
+- policy_id: POL-009
+  policy_name: Vendor Identity Consistency
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: fields_match
+    field_a: invoice_vendor_id
+    field_b: po_authorized_vendor_id
+  required_evidence:
+  - invoice_vendor_id
+  - po_authorized_vendor_id
+  severity: CRITICAL
+  recommended_action: REJECT
+  is_hard_block: true
+  explanation: Invoice vendor ID must match the purchase order authorized vendor ID.
+- policy_id: POL-010
+  policy_name: Severe Amount Overbill Hard Block
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: relative_diff_max
+    field_a: invoice_amount
+    field_b: po_approved_amount
+    max_relative_diff: 0.25
+  required_evidence:
+  - invoice_amount
+  - po_approved_amount
+  severity: CRITICAL
+  recommended_action: REJECT
+  is_hard_block: true
+  explanation: Invoices exceeding PO amount by more than 25% are blocked pending fraud
+    investigation.
+- policy_id: POL-011
+  policy_name: Delivery Damage Hold
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: not_equals
+    field: damage_status
+    disallowed: MAJOR_DAMAGE
+  required_evidence:
+  - damage_status
+  severity: HIGH
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Deliveries marked with MAJOR_DAMAGE require manual review before settlement.
+- policy_id: POL-012
+  policy_name: Invoice Date After PO Approval
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: date_not_before
+    later_field: invoice_date
+    earlier_field: po_approval_timestamp
+  required_evidence:
+  - invoice_date
+  - po_approval_timestamp
+  severity: MEDIUM
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Invoice date should not precede Purchase Order approval date.
+- policy_id: POL-013
+  policy_name: Tax Ratio Sanity Check
+  version: '1.83'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: tax_ratio_range
+    tax_field: tax_amount
+    amount_field: invoice_amount
+    min_ratio: 0.0
+    max_ratio: 0.3
+  required_evidence:
+  - tax_amount
+  - invoice_amount
+  severity: MEDIUM
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Tax amount must be within 0% to 30% of invoice amount.
+- policy_id: POL-014
+  policy_name: High-Value Dual Executive Signoff
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: threshold_requires_flag
+    field: invoice_amount
+    operator: '>'
+    threshold: 250000.0
+    required_flag: executive_approval_present
+    expected_flag: true
+  required_evidence:
+  - invoice_amount
+  - executive_approval_present
+  severity: HIGH
+  recommended_action: MANUAL_REVIEW
+  is_hard_block: false
+  explanation: Invoices above INR 250,000 require secondary executive sign-off.
+- policy_id: POL-015
+  policy_name: Positive Invoice Amount & Item Count
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: positive_fields
+    fields:
+    - invoice_amount
+    - item_count
+  required_evidence:
+  - invoice_amount
+  - item_count
+  severity: CRITICAL
+  recommended_action: REJECT
+  is_hard_block: true
+  explanation: Invoice amount and item count must be strictly positive.
+- policy_id: POL-016
+  policy_name: Cancelled PO Rejection
+  version: '1.0'
+  effective_date: '2026-01-01'
+  active: true
+  condition:
+    type: not_equals
+    field: purchase_order_status
+    disallowed: CANCELLED
+  required_evidence:
+  - purchase_order_status
+  severity: CRITICAL
+  recommended_action: REJECT
+  is_hard_block: true
+  explanation: Invoices referencing CANCELLED purchase orders must be rejected.

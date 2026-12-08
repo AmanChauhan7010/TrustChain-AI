@@ -1,0 +1,3502 @@
+[
+  {
+    "id": "SNLI-TEST-0001",
+    "premise": "This church choir sings to the masses as they sing joyous songs from the book at a church.",
+    "hypothesis": "The church has cracks in the ceiling.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0002",
+    "premise": "This church choir sings to the masses as they sing joyous songs from the book at a church.",
+    "hypothesis": "The church is filled with song.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0003",
+    "premise": "This church choir sings to the masses as they sing joyous songs from the book at a church.",
+    "hypothesis": "A choir singing at a baseball game.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0004",
+    "premise": "A woman with a green headscarf, blue shirt and a very big grin.",
+    "hypothesis": "The woman is young.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0005",
+    "premise": "A woman with a green headscarf, blue shirt and a very big grin.",
+    "hypothesis": "The woman is very happy.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0006",
+    "premise": "A woman with a green headscarf, blue shirt and a very big grin.",
+    "hypothesis": "The woman has been shot.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0007",
+    "premise": "An old man with a package poses in front of an advertisement.",
+    "hypothesis": "A man poses in front of an ad.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0008",
+    "premise": "An old man with a package poses in front of an advertisement.",
+    "hypothesis": "A man poses in front of an ad for beer.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0009",
+    "premise": "An old man with a package poses in front of an advertisement.",
+    "hypothesis": "A man walks by an ad.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0010",
+    "premise": "A statue at a museum that no seems to be looking at.",
+    "hypothesis": "The statue is offensive and people are mad that it is on display.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0011",
+    "premise": "A statue at a museum that no seems to be looking at.",
+    "hypothesis": "There is a statue that not many people seem to be interested in.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0012",
+    "premise": "A statue at a museum that no seems to be looking at.",
+    "hypothesis": "Tons of people are gathered around the statue.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0013",
+    "premise": "A land rover is being driven across a river.",
+    "hypothesis": "A Land Rover is splashing water as it crosses a river.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0014",
+    "premise": "A land rover is being driven across a river.",
+    "hypothesis": "A vehicle is crossing a river.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0015",
+    "premise": "A land rover is being driven across a river.",
+    "hypothesis": "A sedan is stuck in the middle of a river.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0016",
+    "premise": "A man playing an electric guitar on stage.",
+    "hypothesis": "A man playing banjo on the floor.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0017",
+    "premise": "A man playing an electric guitar on stage.",
+    "hypothesis": "A man playing guitar on stage.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0018",
+    "premise": "A man playing an electric guitar on stage.",
+    "hypothesis": "A man is performing for cash.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0019",
+    "premise": "A blond-haired doctor and her African american assistant looking threw new medical manuals.",
+    "hypothesis": "A doctor is looking at a book",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0020",
+    "premise": "A blond-haired doctor and her African american assistant looking threw new medical manuals.",
+    "hypothesis": "A man is eating pb and j",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0021",
+    "premise": "A blond-haired doctor and her African american assistant looking threw new medical manuals.",
+    "hypothesis": "A doctor is studying",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0022",
+    "premise": "One tan girl with a wool hat is running and leaning over an object, while another person in a wool hat is sitting on the ground.",
+    "hypothesis": "A boy runs into a wall",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0023",
+    "premise": "One tan girl with a wool hat is running and leaning over an object, while another person in a wool hat is sitting on the ground.",
+    "hypothesis": "A tan girl runs leans over an object",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0024",
+    "premise": "One tan girl with a wool hat is running and leaning over an object, while another person in a wool hat is sitting on the ground.",
+    "hypothesis": "A man watches his daughter leap",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0025",
+    "premise": "A young family enjoys feeling ocean waves lap at their feet.",
+    "hypothesis": "A young man and woman take their child to the beach for the first time.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0026",
+    "premise": "A young family enjoys feeling ocean waves lap at their feet.",
+    "hypothesis": "A family is out at a restaurant.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0027",
+    "premise": "A young family enjoys feeling ocean waves lap at their feet.",
+    "hypothesis": "A family is at the beach.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0028",
+    "premise": "A couple walk hand in hand down a street.",
+    "hypothesis": "A couple is walking together.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0029",
+    "premise": "A couple walk hand in hand down a street.",
+    "hypothesis": "The couple is married.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0030",
+    "premise": "A couple walk hand in hand down a street.",
+    "hypothesis": "A couple is sitting on a bench.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0031",
+    "premise": "3 young man in hoods standing in the middle of a quiet street facing the camera.",
+    "hypothesis": "Three people sit by a busy street bareheaded.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0032",
+    "premise": "3 young man in hoods standing in the middle of a quiet street facing the camera.",
+    "hypothesis": "Three hood wearing people pose for a picture.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0033",
+    "premise": "3 young man in hoods standing in the middle of a quiet street facing the camera.",
+    "hypothesis": "Three hood wearing people stand in a street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0034",
+    "premise": "A man reads the paper in a bar with green lighting.",
+    "hypothesis": "The man is inside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0035",
+    "premise": "A man reads the paper in a bar with green lighting.",
+    "hypothesis": "The man is reading the sportspage.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0036",
+    "premise": "A man reads the paper in a bar with green lighting.",
+    "hypothesis": "The man is climbing a mountain.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0037",
+    "premise": "Three firefighter come out of subway station.",
+    "hypothesis": "Three firefighters putting out a fire inside of a subway station.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0038",
+    "premise": "Three firefighter come out of subway station.",
+    "hypothesis": "Three firefighters coming up from a subway station.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0039",
+    "premise": "Three firefighter come out of subway station.",
+    "hypothesis": "Three firefighters playing cards inside a fire station.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0040",
+    "premise": "A person wearing a straw hat, standing outside working a steel apparatus with a pile of coconuts on the ground.",
+    "hypothesis": "A person is near a pile of coconuts.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0041",
+    "premise": "A person wearing a straw hat, standing outside working a steel apparatus with a pile of coconuts on the ground.",
+    "hypothesis": "A person is selling coconuts.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0042",
+    "premise": "A person wearing a straw hat, standing outside working a steel apparatus with a pile of coconuts on the ground.",
+    "hypothesis": "A person is burning a straw hat.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0043",
+    "premise": "Male in a blue jacket decides to lay in the grass.",
+    "hypothesis": "The guy in yellow is rolling on the grass",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0044",
+    "premise": "Male in a blue jacket decides to lay in the grass.",
+    "hypothesis": "The guy wearing a blue jacket is laying on the green grass",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0045",
+    "premise": "Male in a blue jacket decides to lay in the grass.",
+    "hypothesis": "The guy wearing a blue jacket is laying on the green grass taking a nap.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0046",
+    "premise": "During calf roping a cowboy calls off his horse.",
+    "hypothesis": "A first time roper falls off his horse.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0047",
+    "premise": "During calf roping a cowboy calls off his horse.",
+    "hypothesis": "A man ropes a calf successfully.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0048",
+    "premise": "A little boy in a gray and white striped sweater and tan pants is playing on a piece of playground equipment.",
+    "hypothesis": "A boy is on a playground.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0049",
+    "premise": "A little boy in a gray and white striped sweater and tan pants is playing on a piece of playground equipment.",
+    "hypothesis": "The boy is playing on the swings after school.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0050",
+    "premise": "A little boy in a gray and white striped sweater and tan pants is playing on a piece of playground equipment.",
+    "hypothesis": "The boy is sitting on the school bus on his way home.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0051",
+    "premise": "A woman wearing a ball cap squats down to touch the cracked earth.",
+    "hypothesis": "An archeologist wearing a hat squats to examine the site for a dig",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0052",
+    "premise": "A woman wearing a ball cap squats down to touch the cracked earth.",
+    "hypothesis": "A squatting woman wearing a hat touching the ground.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0053",
+    "premise": "A woman wearing a ball cap squats down to touch the cracked earth.",
+    "hypothesis": "A woman wearing a sun bonnet planting a garden.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0054",
+    "premise": "Two children re laying on a rug with some wooden bricks laid out in a square between them.",
+    "hypothesis": "Two children are building a brick furnace.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0055",
+    "premise": "Two children re laying on a rug with some wooden bricks laid out in a square between them.",
+    "hypothesis": "Two children are playing catch at a park.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0056",
+    "premise": "Two children re laying on a rug with some wooden bricks laid out in a square between them.",
+    "hypothesis": "Two children are on a rug.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0057",
+    "premise": "A man standing in front of a building on the phone as two men to the side pain on the side.",
+    "hypothesis": "a guy near a building stands by two other men",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0058",
+    "premise": "A man standing in front of a building on the phone as two men to the side pain on the side.",
+    "hypothesis": "two girls walk through a hall",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0059",
+    "premise": "A man standing in front of a building on the phone as two men to the side pain on the side.",
+    "hypothesis": "a busy man stands with bodyguards",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0060",
+    "premise": "The two young girls are dressed as fairies, and are playing in the leaves outdoors.",
+    "hypothesis": "Girls are playing outdoors.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0061",
+    "premise": "The two young girls are dressed as fairies, and are playing in the leaves outdoors.",
+    "hypothesis": "Two girls play dress up indoors.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0062",
+    "premise": "The two young girls are dressed as fairies, and are playing in the leaves outdoors.",
+    "hypothesis": "The two girls play in the Autumn.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0063",
+    "premise": "People jump over a mountain crevasse on a rope.",
+    "hypothesis": "Some people look visually afraid to jump.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0064",
+    "premise": "People jump over a mountain crevasse on a rope.",
+    "hypothesis": "People are jumping outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0065",
+    "premise": "People jump over a mountain crevasse on a rope.",
+    "hypothesis": "People slide over a mountain crevasse on a slide.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0066",
+    "premise": "A snowboarder on a wide plain of snow",
+    "hypothesis": "A snow field with a snowboarder on it",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0067",
+    "premise": "A snowboarder on a wide plain of snow",
+    "hypothesis": "A snowboarder gliding over a field of snow",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0068",
+    "premise": "A snowboarder on a wide plain of snow",
+    "hypothesis": "A snowmobile in a blizzard",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0069",
+    "premise": "An older women tending to a garden.",
+    "hypothesis": "The lady is cooking dinner",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0070",
+    "premise": "An older women tending to a garden.",
+    "hypothesis": "The lady is weeding her garden",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0071",
+    "premise": "An older women tending to a garden.",
+    "hypothesis": "The lady has a garden",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0072",
+    "premise": "A man in a black shirt overlooking bike maintenance.",
+    "hypothesis": "A man destroys a bike.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0073",
+    "premise": "A man in a black shirt overlooking bike maintenance.",
+    "hypothesis": "A man watches bike repairs.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0074",
+    "premise": "A man in a black shirt overlooking bike maintenance.",
+    "hypothesis": "A man learns bike maintenance.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0075",
+    "premise": "A man in a black shirt is looking at a bike in a workshop.",
+    "hypothesis": "A man is wearing a red shirt",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0076",
+    "premise": "A man in a black shirt is looking at a bike in a workshop.",
+    "hypothesis": "A man is in a black shirt",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0077",
+    "premise": "A man in a black shirt is looking at a bike in a workshop.",
+    "hypothesis": "A man is deciding which bike to buy",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0078",
+    "premise": "A man looking over a bicycle's rear wheel in the maintenance garage with various tools visible in the background.",
+    "hypothesis": "A person is in a garage.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0079",
+    "premise": "A man looking over a bicycle's rear wheel in the maintenance garage with various tools visible in the background.",
+    "hypothesis": "A man repairs bicycles.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0080",
+    "premise": "A man looking over a bicycle's rear wheel in the maintenance garage with various tools visible in the background.",
+    "hypothesis": "A man waits outside a garage.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0081",
+    "premise": "Three people sit on a bench at a station, the man looks oddly at the two women, the redheaded women looks up and forward in an awkward position, and the yellow blond girl twiddles with her hair.",
+    "hypothesis": "Some people stand around.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0082",
+    "premise": "Three people sit on a bench at a station, the man looks oddly at the two women, the redheaded women looks up and forward in an awkward position, and the yellow blond girl twiddles with her hair.",
+    "hypothesis": "People run together.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0083",
+    "premise": "Three people sit on a bench at a station, the man looks oddly at the two women, the redheaded women looks up and forward in an awkward position, and the yellow blond girl twiddles with her hair.",
+    "hypothesis": "People wait at a station.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0084",
+    "premise": "A child wearing a red top is standing behind a blond headed child sitting in a wheelbarrow.",
+    "hypothesis": "A child wearing a red top is standing behind a blond headed child",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0085",
+    "premise": "A child wearing a red top is standing behind a blond headed child sitting in a wheelbarrow.",
+    "hypothesis": "A child wearing a red top is standing on top of a blond headed child",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0086",
+    "premise": "A child wearing a red top is standing behind a blond headed child sitting in a wheelbarrow.",
+    "hypothesis": "A child wearing a red top is standing behind a pretty blond headed child",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0087",
+    "premise": "A person dressed in a dress with flowers and a stuffed bee attached to it, is pushing a baby stroller down the street.",
+    "hypothesis": "A lady sitting on a bench in the park.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0088",
+    "premise": "A person dressed in a dress with flowers and a stuffed bee attached to it, is pushing a baby stroller down the street.",
+    "hypothesis": "An old lady pushing a stroller down a busy street.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0089",
+    "premise": "A person dressed in a dress with flowers and a stuffed bee attached to it, is pushing a baby stroller down the street.",
+    "hypothesis": "A person outside pushing a stroller.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0090",
+    "premise": "A dog jumping for a Frisbee in the snow.",
+    "hypothesis": "A pet is enjoying a game of fetch with his owner.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0091",
+    "premise": "A dog jumping for a Frisbee in the snow.",
+    "hypothesis": "A cat washes his face and whiskers with his front paw.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0092",
+    "premise": "A dog jumping for a Frisbee in the snow.",
+    "hypothesis": "An animal is outside in the cold weather, playing with a plastic toy.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0093",
+    "premise": "People are conversing at a dining table under a canopy.",
+    "hypothesis": "People at a party are seated for dinner on the lawn.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0094",
+    "premise": "People are conversing at a dining table under a canopy.",
+    "hypothesis": "People are talking underneath a covering.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0095",
+    "premise": "People are conversing at a dining table under a canopy.",
+    "hypothesis": "People are screaming at a boxing match.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0096",
+    "premise": "A girl playing a violin along with a group of people",
+    "hypothesis": "A girl is washing a load of laundry.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0097",
+    "premise": "A girl playing a violin along with a group of people",
+    "hypothesis": "A girl is playing an instrument.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0098",
+    "premise": "A girl playing a violin along with a group of people",
+    "hypothesis": "A group of people are playing in a symphony.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0099",
+    "premise": "A woman within an orchestra is playing a violin.",
+    "hypothesis": "A woman is playing a concert.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0100",
+    "premise": "A woman within an orchestra is playing a violin.",
+    "hypothesis": "A woman is playing the violin.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0101",
+    "premise": "A woman within an orchestra is playing a violin.",
+    "hypothesis": "A man is looking in a telescope.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0102",
+    "premise": "Three men, one holding pipes, another holding a large object above his head, and one resting against the pipe bed on the truck, are looking at the camera.",
+    "hypothesis": "three men going to work",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0103",
+    "premise": "Three men, one holding pipes, another holding a large object above his head, and one resting against the pipe bed on the truck, are looking at the camera.",
+    "hypothesis": "three men look at the camera",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0104",
+    "premise": "Three men, one holding pipes, another holding a large object above his head, and one resting against the pipe bed on the truck, are looking at the camera.",
+    "hypothesis": "three men sleeping in a tent",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0105",
+    "premise": "A Ford car is making a right turn as 3 males are walking across the street behind the car.",
+    "hypothesis": "A car making a right turn had three pedestrians cross behind it.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0106",
+    "premise": "A Ford car is making a right turn as 3 males are walking across the street behind the car.",
+    "hypothesis": "A sedan was turning a corner as walkers were crossing.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0107",
+    "premise": "Three boys in white shirts are walking behind an older model Ford car.",
+    "hypothesis": "there are three boys",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0108",
+    "premise": "Three boys in white shirts are walking behind an older model Ford car.",
+    "hypothesis": "There are three girls",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0109",
+    "premise": "Three boys in white shirts are walking behind an older model Ford car.",
+    "hypothesis": "The boys are on the street",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0110",
+    "premise": "Three girls blow out the candles of a cake made of Peeps.",
+    "hypothesis": "Some people are blowing out candles",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0111",
+    "premise": "Three girls blow out the candles of a cake made of Peeps.",
+    "hypothesis": "There are three girls and a cake",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0112",
+    "premise": "Three girls blow out the candles of a cake made of Peeps.",
+    "hypothesis": "There are peeps in the garden.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0113",
+    "premise": "A crowd of people looking up at 3 people on the edge of the roof of a building.",
+    "hypothesis": "The crowd is calling for help for the people on the roof.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0114",
+    "premise": "A crowd of people looking up at 3 people on the edge of the roof of a building.",
+    "hypothesis": "The crowd on the ground is watching 3 people on the roof's edge.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0115",
+    "premise": "A crowd of people looking up at 3 people on the edge of the roof of a building.",
+    "hypothesis": "Three people are climbing down the ladder on the building.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0116",
+    "premise": "A woman working long hours.",
+    "hypothesis": "A woman is working in a factory.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0117",
+    "premise": "A woman working long hours.",
+    "hypothesis": "A woman is working.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0118",
+    "premise": "A woman working long hours.",
+    "hypothesis": "A woman is sleeping.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0119",
+    "premise": "Two teenage girls conversing next to lockers.",
+    "hypothesis": "Girls talking next to the toilet.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0120",
+    "premise": "Two teenage girls conversing next to lockers.",
+    "hypothesis": "People talking next to lockers.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0121",
+    "premise": "Two teenage girls conversing next to lockers.",
+    "hypothesis": "Girls talking about their problems next to lockers.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0122",
+    "premise": "An old woman watches a man look down at some balls on the ground.",
+    "hypothesis": "An elderly female is stalking a male.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0123",
+    "premise": "An old woman watches a man look down at some balls on the ground.",
+    "hypothesis": "Two people are sleeping on the train.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0124",
+    "premise": "Two children, both wearing tan coats, are embracing one another.",
+    "hypothesis": "Two kids are hugging after surviving a horrible car wreck.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0125",
+    "premise": "Two children, both wearing tan coats, are embracing one another.",
+    "hypothesis": "Two kids are hugging.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0126",
+    "premise": "Two children, both wearing tan coats, are embracing one another.",
+    "hypothesis": "Two kids are running down a highway.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0127",
+    "premise": "2 kids who look related are hanging out with 1 of them looking very emotional and hugging the other.",
+    "hypothesis": "A couple of child relatives were hugging because they were happy to see each other.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0128",
+    "premise": "2 kids who look related are hanging out with 1 of them looking very emotional and hugging the other.",
+    "hypothesis": "Two kids were hugging.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0129",
+    "premise": "2 kids who look related are hanging out with 1 of them looking very emotional and hugging the other.",
+    "hypothesis": "Two youths were pushing each other.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0130",
+    "premise": "A large number of people wearing only white and red are walking on a street.",
+    "hypothesis": "A large number of people wearing black walking down the street.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0131",
+    "premise": "A large number of people wearing only white and red are walking on a street.",
+    "hypothesis": "A large number of men walking down the street in red and white.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0132",
+    "premise": "A large number of people wearing only white and red are walking on a street.",
+    "hypothesis": "A large number of people walking on a street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0133",
+    "premise": "A guy riding a motorcycle near junk cars",
+    "hypothesis": "The man is test driving a motorcycle to decide whether or not he will buy it.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0134",
+    "premise": "A guy riding a motorcycle near junk cars",
+    "hypothesis": "A man is riding a motorcycle.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0135",
+    "premise": "A guy riding a motorcycle near junk cars",
+    "hypothesis": "A man is sitting on a parked motorcycle waiting for his friend.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0136",
+    "premise": "Women of India performing with blue streamers, in beautiful blue costumes.",
+    "hypothesis": "indian women perform together in gorgeous costumes",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0137",
+    "premise": "Women of India performing with blue streamers, in beautiful blue costumes.",
+    "hypothesis": "dogs sniff the air",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0138",
+    "premise": "Women of India performing with blue streamers, in beautiful blue costumes.",
+    "hypothesis": "indian women are performing a religious ritual together",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0139",
+    "premise": "A professional swimmer spits water out after surfacing while grabbing the hand of someone helping him back to land.",
+    "hypothesis": "A person is swimming.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0140",
+    "premise": "A professional swimmer spits water out after surfacing while grabbing the hand of someone helping him back to land.",
+    "hypothesis": "The swimmer is eating a toasted marshmallow.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0141",
+    "premise": "A professional swimmer spits water out after surfacing while grabbing the hand of someone helping him back to land.",
+    "hypothesis": "The swimmer almost drowned after being sucked under a fast current.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0142",
+    "premise": "The man in the black wetsuit is walking out of the water.",
+    "hypothesis": "A man in a wetsuit walks out of the water carrying a surfboard.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0143",
+    "premise": "The man in the black wetsuit is walking out of the water.",
+    "hypothesis": "a person is walking out of water.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0144",
+    "premise": "The man in the black wetsuit is walking out of the water.",
+    "hypothesis": "A man is laying on the beach.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0145",
+    "premise": "Five girls and two guys are crossing a overpass.",
+    "hypothesis": "The extended family hike together on their family reunion.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0146",
+    "premise": "Five girls and two guys are crossing a overpass.",
+    "hypothesis": "The three men sit and talk about their lives.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0147",
+    "premise": "Five girls and two guys are crossing a overpass.",
+    "hypothesis": "There are people outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0148",
+    "premise": "A person with a purple shirt is painting an image of a woman on a white wall.",
+    "hypothesis": "A woman paints a portrait of her best friend.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0149",
+    "premise": "A person with a purple shirt is painting an image of a woman on a white wall.",
+    "hypothesis": "A woman paints a portrait of a person.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0150",
+    "premise": "A person with a purple shirt is painting an image of a woman on a white wall.",
+    "hypothesis": "A woman paints a portrait of a monkey.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0151",
+    "premise": "A woman is painting a mural of a woman's face.",
+    "hypothesis": "There is a woman painting.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0152",
+    "premise": "A woman is painting a mural of a woman's face.",
+    "hypothesis": "There is a woman painting for fun.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0153",
+    "premise": "A woman is painting a mural of a woman's face.",
+    "hypothesis": "There is a man tying his shoes.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0154",
+    "premise": "A couple is eating outside at a table and he is pointing at something.",
+    "hypothesis": "A couple is eating inside at a table and he is pointing at something.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0155",
+    "premise": "A couple is eating outside at a table and he is pointing at something.",
+    "hypothesis": "The man is pointing at a purse snatcher.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0156",
+    "premise": "A couple is eating outside at a table and he is pointing at something.",
+    "hypothesis": "People are eating at a table outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0157",
+    "premise": "Two women walk down a sidewalk along a busy street in a downtown area.",
+    "hypothesis": "The women were walking downtown because the buses were on strike",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0158",
+    "premise": "Two women walk down a sidewalk along a busy street in a downtown area.",
+    "hypothesis": "The women were picking berries in the countryside",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0159",
+    "premise": "Two women walk down a sidewalk along a busy street in a downtown area.",
+    "hypothesis": "The women were walking downtown",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0160",
+    "premise": "Many people standing outside of a place talking to each other in front of a building that has a sign that says \"HI-POINTE.\"",
+    "hypothesis": "The people are having a chat before going into the work building.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0161",
+    "premise": "Many people standing outside of a place talking to each other in front of a building that has a sign that says \"HI-POINTE.\"",
+    "hypothesis": "The group of people aren't inide of the building.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0162",
+    "premise": "Many people standing outside of a place talking to each other in front of a building that has a sign that says \"HI-POINTE.\"",
+    "hypothesis": "The people are sitting in the hotel lobby.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0163",
+    "premise": "The flight attendant dressed in yellow demonstrates life vest usage.",
+    "hypothesis": "A flight attendant is standing in front of passengers.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0164",
+    "premise": "The flight attendant dressed in yellow demonstrates life vest usage.",
+    "hypothesis": "A flight attendant is demonstrating safety procedures before takeoff.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0165",
+    "premise": "The flight attendant dressed in yellow demonstrates life vest usage.",
+    "hypothesis": "A woman is preparing drinks on an airplane.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0166",
+    "premise": "The girls walk down the street.",
+    "hypothesis": "Girls walk down the street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0167",
+    "premise": "The girls walk down the street.",
+    "hypothesis": "Girls set down in the street.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0168",
+    "premise": "The girls walk down the street.",
+    "hypothesis": "Girls were going to the park.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0169",
+    "premise": "A man wearing a red uniform and helmet stands on his motorbike.",
+    "hypothesis": "a man sitting in a car.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0170",
+    "premise": "A man wearing a red uniform and helmet stands on his motorbike.",
+    "hypothesis": "a person standing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0171",
+    "premise": "A man wearing a red uniform and helmet stands on his motorbike.",
+    "hypothesis": "a man standing on his motorbike.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0172",
+    "premise": "A man of the cloth puts a black substance on a man's forehead.",
+    "hypothesis": "The man puts something on the other mans head.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0173",
+    "premise": "A man of the cloth puts a black substance on a man's forehead.",
+    "hypothesis": "The women are at the park.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0174",
+    "premise": "A man of the cloth puts a black substance on a man's forehead.",
+    "hypothesis": "The men are at church.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0175",
+    "premise": "A person rolls down a hill riding a wagon as another watches.",
+    "hypothesis": "Two people are outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0176",
+    "premise": "A person rolls down a hill riding a wagon as another watches.",
+    "hypothesis": "A person stares at an empty hill.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0177",
+    "premise": "A person rolls down a hill riding a wagon as another watches.",
+    "hypothesis": "A child in a wagon rolls down a hill.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0178",
+    "premise": "a boy holding onto the wall of an old brick house's raised foundation.",
+    "hypothesis": "a boy holding onto the wall of an old brick house's raised foundation as construction occurs",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0179",
+    "premise": "a boy holding onto the wall of an old brick house's raised foundation.",
+    "hypothesis": "a girl is leaning against the wall",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0180",
+    "premise": "a boy holding onto the wall of an old brick house's raised foundation.",
+    "hypothesis": "a boy is against the wall of a raised foundation",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0181",
+    "premise": "Bruce Springsteen, with one arm outstretched, is singing in the spotlight in a dark concert hall.",
+    "hypothesis": "Bruce Springsteen is from Florida.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0182",
+    "premise": "Bruce Springsteen, with one arm outstretched, is singing in the spotlight in a dark concert hall.",
+    "hypothesis": "Bruce Springsteen is a singer.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0183",
+    "premise": "Bruce Springsteen, with one arm outstretched, is singing in the spotlight in a dark concert hall.",
+    "hypothesis": "Bruce Springsteen is gay",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0184",
+    "premise": "Six dogs swimming in a river.",
+    "hypothesis": "Six dogs swim across the river.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0185",
+    "premise": "Six dogs swimming in a river.",
+    "hypothesis": "Six dogs are outdoors.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0186",
+    "premise": "Six dogs swimming in a river.",
+    "hypothesis": "The puppies are setting on the couch.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0187",
+    "premise": "A man and woman are taking a picture of themselves while a woman in a scarf walks by them.",
+    "hypothesis": "A man and woman have mug shots taken because they have been arrested.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0188",
+    "premise": "A man and woman are taking a picture of themselves while a woman in a scarf walks by them.",
+    "hypothesis": "A man and woman take selfies while a woman walks by and judges them.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0189",
+    "premise": "A man and woman are taking a picture of themselves while a woman in a scarf walks by them.",
+    "hypothesis": "A man and woman take selfies of themselves.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0190",
+    "premise": "a group of people dancing together.",
+    "hypothesis": "People are dancing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0191",
+    "premise": "a group of people dancing together.",
+    "hypothesis": "They are doing the tango.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0192",
+    "premise": "a group of people dancing together.",
+    "hypothesis": "No one is dancing.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0193",
+    "premise": "Men wearing blue uniforms sit on a bus.",
+    "hypothesis": "Men sit on the bus.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0194",
+    "premise": "Men wearing blue uniforms sit on a bus.",
+    "hypothesis": "Men sit on the bus going to work,",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0195",
+    "premise": "Men wearing blue uniforms sit on a bus.",
+    "hypothesis": "Men drive the bus into the ocean.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0196",
+    "premise": "Two men climbing on a wooden scaffold.",
+    "hypothesis": "Two people climbing on a wooden scaffold.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0197",
+    "premise": "Two men climbing on a wooden scaffold.",
+    "hypothesis": "Two women climbing on a wooden scaffold.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0198",
+    "premise": "Two men climbing on a wooden scaffold.",
+    "hypothesis": "Two sad men climbing on a wooden scaffold.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0199",
+    "premise": "A bird is flapping its wings on the water.",
+    "hypothesis": "The bird is flying over the trees.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0200",
+    "premise": "A bird is flapping its wings on the water.",
+    "hypothesis": "The duck is swimming in the lake.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0201",
+    "premise": "A young boy wearing a red shirt and jeans stands in the middle of a field and throws a toy plane in the air.",
+    "hypothesis": "A young boy is playing in a feild.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0202",
+    "premise": "A young boy wearing a red shirt and jeans stands in the middle of a field and throws a toy plane in the air.",
+    "hypothesis": "A young boy is playing in the field because his mother kicked him out of the house.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0203",
+    "premise": "A young boy wearing a red shirt and jeans stands in the middle of a field and throws a toy plane in the air.",
+    "hypothesis": "A young boy is playing video games indoors.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0204",
+    "premise": "Six or seven people are standing on a pier with a table and a pair of glasses in the foreground.",
+    "hypothesis": "They are going fishing.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0205",
+    "premise": "Six or seven people are standing on a pier with a table and a pair of glasses in the foreground.",
+    "hypothesis": "Six or seven people are standing on a pier.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0206",
+    "premise": "Six or seven people are standing on a pier with a table and a pair of glasses in the foreground.",
+    "hypothesis": "They are in a boat.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0207",
+    "premise": "A person in a red shirt and black pants hunched over.",
+    "hypothesis": "A person wears a red shirt.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0208",
+    "premise": "A person in a red shirt and black pants hunched over.",
+    "hypothesis": "The person is a woman.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0209",
+    "premise": "A person in a red shirt and black pants hunched over.",
+    "hypothesis": "The person is wearing a green shirt.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0210",
+    "premise": "This child is on the library steps.",
+    "hypothesis": "The child is on the school steps.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0211",
+    "premise": "This child is on the library steps.",
+    "hypothesis": "The child is on the steps.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0212",
+    "premise": "This child is on the library steps.",
+    "hypothesis": "The child is on the steps inside the library.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0213",
+    "premise": "The tattooed basketball player is about to dunk the ball.",
+    "hypothesis": "The man is playing football..",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0214",
+    "premise": "The tattooed basketball player is about to dunk the ball.",
+    "hypothesis": "The person is playing basketball.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0215",
+    "premise": "The tattooed basketball player is about to dunk the ball.",
+    "hypothesis": "The player has a tattoo that says mother.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0216",
+    "premise": "a boy in a red hooded top is smiling whilst looking away from his reflection.",
+    "hypothesis": "A boy in a red hood is happy.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0217",
+    "premise": "a boy in a red hooded top is smiling whilst looking away from his reflection.",
+    "hypothesis": "The boy doesn't want to see his reflection.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0218",
+    "premise": "a boy in a red hooded top is smiling whilst looking away from his reflection.",
+    "hypothesis": "The boy is upset.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0219",
+    "premise": "A man wearing a gray ball cap walks next to a redheaded woman wearing a long-sleeved blue jean shirt.",
+    "hypothesis": "the man is wearing a gray cap.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0220",
+    "premise": "A man wearing a gray ball cap walks next to a redheaded woman wearing a long-sleeved blue jean shirt.",
+    "hypothesis": "The man is wearing a blue cap.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0221",
+    "premise": "A man wearing a gray ball cap walks next to a redheaded woman wearing a long-sleeved blue jean shirt.",
+    "hypothesis": "The man is cold.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0222",
+    "premise": "An old man in a baseball hat and an old woman in a jean jacket are standing outside, but are covered mostly in shadow.",
+    "hypothesis": "An old woman has a light jean jacket.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0223",
+    "premise": "An old man in a baseball hat and an old woman in a jean jacket are standing outside, but are covered mostly in shadow.",
+    "hypothesis": "An old woman has a jean jacket.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0224",
+    "premise": "An old man in a baseball hat and an old woman in a jean jacket are standing outside, but are covered mostly in shadow.",
+    "hypothesis": "An old woman has no jacket.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0225",
+    "premise": "A newlywed couple laughing and talking amongst themselves.",
+    "hypothesis": "The couple is having fun.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0226",
+    "premise": "A newlywed couple laughing and talking amongst themselves.",
+    "hypothesis": "The couple just got married.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0227",
+    "premise": "A newlywed couple laughing and talking amongst themselves.",
+    "hypothesis": "The couple is divorced.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0228",
+    "premise": "A black man in a long sleeves white collared shirt and a tie is walking to work in a big city.",
+    "hypothesis": "The man is wearing shorts and a t-shirt as he jogs.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0229",
+    "premise": "A black man in a long sleeves white collared shirt and a tie is walking to work in a big city.",
+    "hypothesis": "The man is moving.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0230",
+    "premise": "A black man in a long sleeves white collared shirt and a tie is walking to work in a big city.",
+    "hypothesis": "The man is wearing work attire and is walking to his job.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0231",
+    "premise": "Several younger people sitting in front of a statue.",
+    "hypothesis": "several young people sitting outside",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0232",
+    "premise": "Several younger people sitting in front of a statue.",
+    "hypothesis": "several young people are sitting in an auditorium",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0233",
+    "premise": "Several younger people sitting in front of a statue.",
+    "hypothesis": "several young people sitting in a school courtyard",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0234",
+    "premise": "A group of adults stands in the bathroom looking down a small child in the bath.",
+    "hypothesis": "The childs mom is watching her son with her friends.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0235",
+    "premise": "A group of adults stands in the bathroom looking down a small child in the bath.",
+    "hypothesis": "People are in the house.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0236",
+    "premise": "A group of adults stands in the bathroom looking down a small child in the bath.",
+    "hypothesis": "The child is sleeping.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0237",
+    "premise": "A goofy looking woman is singing on stage.",
+    "hypothesis": "A woman is singing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0238",
+    "premise": "A goofy looking woman is singing on stage.",
+    "hypothesis": "A woman is reciting poetry on the stage.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0239",
+    "premise": "A goofy looking woman is singing on stage.",
+    "hypothesis": "A blonde woman is singing and dancing on the stage.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0240",
+    "premise": "The girl wearing a brown jacket whilst walking in snow.",
+    "hypothesis": "A woman is eating pasta in a restaurant.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0241",
+    "premise": "The girl wearing a brown jacket whilst walking in snow.",
+    "hypothesis": "The lady wearing a jacket is looking for her lost dog.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0242",
+    "premise": "The girl wearing a brown jacket whilst walking in snow.",
+    "hypothesis": "The girl is walking outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0243",
+    "premise": "A man, woman, and child get their picture taken in front of the mountains.",
+    "hypothesis": "A family on vacation is posing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0244",
+    "premise": "A man, woman, and child get their picture taken in front of the mountains.",
+    "hypothesis": "People are outdoors.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0245",
+    "premise": "A man, woman, and child get their picture taken in front of the mountains.",
+    "hypothesis": "A family is in their car.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0246",
+    "premise": "people are standing near water with a boat heading their direction",
+    "hypothesis": "The people are standing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0247",
+    "premise": "people are standing near water with a boat heading their direction",
+    "hypothesis": "People are standing near water with a large blue boat heading their direction.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0248",
+    "premise": "people are standing near water with a boat heading their direction",
+    "hypothesis": "People are waiting in line at the restaurant.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0249",
+    "premise": "Four adults eat while sitting on a tile floor.",
+    "hypothesis": "Two couples eat food on a kitchen floor.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0250",
+    "premise": "Four adults eat while sitting on a tile floor.",
+    "hypothesis": "Two couples play pool in a bar.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0251",
+    "premise": "Four adults eat while sitting on a tile floor.",
+    "hypothesis": "A group of people eat food.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0252",
+    "premise": "A dog standing near snow looking at water.",
+    "hypothesis": "A cat is laying on the couch.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0253",
+    "premise": "A dog standing near snow looking at water.",
+    "hypothesis": "Animal is outdoors.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0254",
+    "premise": "A dog standing near snow looking at water.",
+    "hypothesis": "The dog is thinking about going to for a swim.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0255",
+    "premise": "An older man leans against a pedestal outside of an ornate building.",
+    "hypothesis": "An older man is leaning outside his nursing home",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0256",
+    "premise": "An older man leans against a pedestal outside of an ornate building.",
+    "hypothesis": "A young man is jogging",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0257",
+    "premise": "An older man leans against a pedestal outside of an ornate building.",
+    "hypothesis": "An older man leans outside a building",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0258",
+    "premise": "A person in orange clothing rests above a metro entrance.",
+    "hypothesis": "A person is sitting at a baseball game.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0259",
+    "premise": "A person in orange clothing rests above a metro entrance.",
+    "hypothesis": "Someone is standing near a metro station.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0260",
+    "premise": "A person in orange clothing rests above a metro entrance.",
+    "hypothesis": "A person is waiting for a train.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0261",
+    "premise": "A girl in a blue dress takes off her shoes and eats blue cotton candy.",
+    "hypothesis": "The girl is eating blue cotton candy at a carnival.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0262",
+    "premise": "A girl in a blue dress takes off her shoes and eats blue cotton candy.",
+    "hypothesis": "The girl in a blue dress is a flower girl at a wedding.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0263",
+    "premise": "A girl in a blue dress takes off her shoes and eats blue cotton candy.",
+    "hypothesis": "The girl is eating while barefoot.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0264",
+    "premise": "A black man in a white uniform makes a spectacular reverse slam dunk to the crowd's amazement.",
+    "hypothesis": "the man is asian",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0265",
+    "premise": "A black man in a white uniform makes a spectacular reverse slam dunk to the crowd's amazement.",
+    "hypothesis": "the man is playing",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0266",
+    "premise": "A black man in a white uniform makes a spectacular reverse slam dunk to the crowd's amazement.",
+    "hypothesis": "the man is at home sleeping",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0267",
+    "premise": "A basketball player with green shoes is dunking the ball in the net while the arena crowd looks on.",
+    "hypothesis": "A man is making a sandwich while a crowd gasps in awe.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0268",
+    "premise": "A basketball player with green shoes is dunking the ball in the net while the arena crowd looks on.",
+    "hypothesis": "A crowd is watching someone play basketball.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0269",
+    "premise": "A basketball player with green shoes is dunking the ball in the net while the arena crowd looks on.",
+    "hypothesis": "A famous NBA player is playing street ball in front of a crowd.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0270",
+    "premise": "A frowning old man in a military cap and a civilian suit stands amongst a crowd of people outdoors carrying signs and balloons.",
+    "hypothesis": "A group of people are standing outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0271",
+    "premise": "A frowning old man in a military cap and a civilian suit stands amongst a crowd of people outdoors carrying signs and balloons.",
+    "hypothesis": "An angry military veteran watches as people protest the war.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0272",
+    "premise": "A frowning old man in a military cap and a civilian suit stands amongst a crowd of people outdoors carrying signs and balloons.",
+    "hypothesis": "A man is watching a group of people having a hot dog eating contest.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0273",
+    "premise": "A woman wearing bike shorts and a skirt is riding a bike and carrying a shoulder bag.",
+    "hypothesis": "A woman on a bike.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0274",
+    "premise": "A woman wearing bike shorts and a skirt is riding a bike and carrying a shoulder bag.",
+    "hypothesis": "A woman riding a bike to work.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0275",
+    "premise": "A woman wearing bike shorts and a skirt is riding a bike and carrying a shoulder bag.",
+    "hypothesis": "A woman driving a car.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0276",
+    "premise": "A skateboarding youth does a trick on a rail.",
+    "hypothesis": "A young person on a skateboard.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0277",
+    "premise": "A skateboarding youth does a trick on a rail.",
+    "hypothesis": "A man painting a tree.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0278",
+    "premise": "A skateboarding youth does a trick on a rail.",
+    "hypothesis": "A young boy showing his new skateboard tricks to his friends.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0279",
+    "premise": "A guy wearing jeans and a hat is crouching on a handrail with a concrete embankment located in front of him.",
+    "hypothesis": "He is wearing a button-up shirt.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0280",
+    "premise": "A guy wearing jeans and a hat is crouching on a handrail with a concrete embankment located in front of him.",
+    "hypothesis": "His bald head is exposed.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0281",
+    "premise": "A guy wearing jeans and a hat is crouching on a handrail with a concrete embankment located in front of him.",
+    "hypothesis": "A man is crouching on a handrail.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0282",
+    "premise": "Girl in a red coat, blue head wrap and jeans is making a snow angel.",
+    "hypothesis": "A girl in a red coat makes a snow angel for the first time.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0283",
+    "premise": "Girl in a red coat, blue head wrap and jeans is making a snow angel.",
+    "hypothesis": "Girl in a black coat stays indoors away from the snow.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0284",
+    "premise": "Girl in a red coat, blue head wrap and jeans is making a snow angel.",
+    "hypothesis": "A girl outside plays in the snow.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0285",
+    "premise": "A group of people gathered at night watching an event.",
+    "hypothesis": "The group of friends are asleep.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0286",
+    "premise": "A group of people gathered at night watching an event.",
+    "hypothesis": "A group of humans are looking at the same direction.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0287",
+    "premise": "A group of people gathered at night watching an event.",
+    "hypothesis": "A group of friends are watching the music concert at night.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0288",
+    "premise": "The American footballer in yellow catches the ball whilst under pressure from the payer in white.",
+    "hypothesis": "The football player is under duress.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0289",
+    "premise": "The American footballer in yellow catches the ball whilst under pressure from the payer in white.",
+    "hypothesis": "The American football player in yellow catches the ball while under pressure from the player in white.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0290",
+    "premise": "The American footballer in yellow catches the ball whilst under pressure from the payer in white.",
+    "hypothesis": "The basketball player shoots a three pointer.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0291",
+    "premise": "A person with blue hair, a baseball cap, and a hood on stands outdoors in a crowd.",
+    "hypothesis": "A person is enjoying a sporting event.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0292",
+    "premise": "A person with blue hair, a baseball cap, and a hood on stands outdoors in a crowd.",
+    "hypothesis": "A person is dancing and singing.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0293",
+    "premise": "A person with blue hair, a baseball cap, and a hood on stands outdoors in a crowd.",
+    "hypothesis": "A person is standing outdoors.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0294",
+    "premise": "A girl holding a beverage points at a painting.",
+    "hypothesis": "The girl is in the bathtub",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0295",
+    "premise": "A girl holding a beverage points at a painting.",
+    "hypothesis": "The girl is drinking an alcoholic beverage.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0296",
+    "premise": "A girl holding a beverage points at a painting.",
+    "hypothesis": "The girl has a beverage.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0297",
+    "premise": "A man in a black shirt, in a commercial kitchen, holding up meat he took out of a bag.",
+    "hypothesis": "A man in a black shirt, in a commercial kitchen, holding up the old meat he took out of a bag.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0298",
+    "premise": "A man in a black shirt, in a commercial kitchen, holding up meat he took out of a bag.",
+    "hypothesis": "A woman in a black shirt, in a commercial kitchen, holding up meat he took out of a bag.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0299",
+    "premise": "A man in a black shirt, in a commercial kitchen, holding up meat he took out of a bag.",
+    "hypothesis": "A man in a shirt, in a commercial kitchen, holding up meat he took out of a bag.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0300",
+    "premise": "A person in a red shirt is mowing the grass with a green riding mower.",
+    "hypothesis": "A person in red is swimming in the Olympics.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0301",
+    "premise": "A person in a red shirt is mowing the grass with a green riding mower.",
+    "hypothesis": "A person in red is moving grass on a John Deer motor.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0302",
+    "premise": "A person in a red shirt is mowing the grass with a green riding mower.",
+    "hypothesis": "A person in red is cutting the grass on a riding mower",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0303",
+    "premise": "Group of people wearing black shirts riding in an open top vehicle.",
+    "hypothesis": "A group of people go down the road in a convertible.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0304",
+    "premise": "Group of people wearing black shirts riding in an open top vehicle.",
+    "hypothesis": "The driver was wearing a purple shirt.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0305",
+    "premise": "Group of people wearing black shirts riding in an open top vehicle.",
+    "hypothesis": "Froends ride in an open top vehicle together.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0306",
+    "premise": "Two men prepare a fish at a dock.",
+    "hypothesis": "Two men have just come in from fishing all day",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0307",
+    "premise": "Two men prepare a fish at a dock.",
+    "hypothesis": "Two men are cleaning their fish",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0308",
+    "premise": "Two men prepare a fish at a dock.",
+    "hypothesis": "Two men are sitting in a canoe with their fishing poles",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0309",
+    "premise": "A woman with her face partially covered in silver face paint sits on a plastic tote looking in a mirror.",
+    "hypothesis": "The woman is a model.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0310",
+    "premise": "A woman with her face partially covered in silver face paint sits on a plastic tote looking in a mirror.",
+    "hypothesis": "The woman has something on her face.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0311",
+    "premise": "A woman with her face partially covered in silver face paint sits on a plastic tote looking in a mirror.",
+    "hypothesis": "The woman is blind.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0312",
+    "premise": "A man in an Alaska sweatshirt stands behind a counter.",
+    "hypothesis": "The man is wearing a tank top.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0313",
+    "premise": "A man in an Alaska sweatshirt stands behind a counter.",
+    "hypothesis": "The man is from Alaska.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0314",
+    "premise": "A man in an Alaska sweatshirt stands behind a counter.",
+    "hypothesis": "The person behind the counter is a man.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0315",
+    "premise": "A large group of people walking in a busy city at night.",
+    "hypothesis": "People are eating lunch in a restaurant.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0316",
+    "premise": "A large group of people walking in a busy city at night.",
+    "hypothesis": "People are walking a city.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0317",
+    "premise": "A large group of people walking in a busy city at night.",
+    "hypothesis": "People are outside in a park.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0318",
+    "premise": "A woman, in red and white, and wearing glasses, sits in a room with other people.",
+    "hypothesis": "A woman is sitting in a room with other people.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0319",
+    "premise": "A woman, in red and white, and wearing glasses, sits in a room with other people.",
+    "hypothesis": "A woman is on her phone sitting in a room.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0320",
+    "premise": "A woman, in red and white, and wearing glasses, sits in a room with other people.",
+    "hypothesis": "A man is fixing his car.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0321",
+    "premise": "A softball player throws the ball to her teammate.",
+    "hypothesis": "Teammates are competing in a softballs championship.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0322",
+    "premise": "A softball player throws the ball to her teammate.",
+    "hypothesis": "Two people are playing softball.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0323",
+    "premise": "A softball player throws the ball to her teammate.",
+    "hypothesis": "Two softball players are sitting on a bench.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0324",
+    "premise": "A biker races.",
+    "hypothesis": "A person is riding a bike",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0325",
+    "premise": "A biker races.",
+    "hypothesis": "The biker loses the race",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0326",
+    "premise": "A biker races.",
+    "hypothesis": "The car is yellow",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0327",
+    "premise": "Two little boys are smiling and laughing while one is standing and one is in a bouncy seat.",
+    "hypothesis": "There are two little boys smiling.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0328",
+    "premise": "Two little boys are smiling and laughing while one is standing and one is in a bouncy seat.",
+    "hypothesis": "The little boys are crying.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0329",
+    "premise": "Two little boys are smiling and laughing while one is standing and one is in a bouncy seat.",
+    "hypothesis": "The boys are siblings playing with each other.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0330",
+    "premise": "Island native fishermen reeling in their nets after a long day's work.",
+    "hypothesis": "The men caught many fish.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0331",
+    "premise": "Island native fishermen reeling in their nets after a long day's work.",
+    "hypothesis": "The men did not go to work today but instead played bridge.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0332",
+    "premise": "Island native fishermen reeling in their nets after a long day's work.",
+    "hypothesis": "The men are finishing their day of work.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0333",
+    "premise": "These are young adults who seem to be working together to protect the plants surrounding the white pole.",
+    "hypothesis": "The plants are ferns",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0334",
+    "premise": "These are young adults who seem to be working together to protect the plants surrounding the white pole.",
+    "hypothesis": "The adults are young",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0335",
+    "premise": "These are young adults who seem to be working together to protect the plants surrounding the white pole.",
+    "hypothesis": "The adults are old",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0336",
+    "premise": "Two college football players battle it out outdoors on the field during game day, where one is the quarterback trying to throw the ball, and the other player is in action about to sack the quarterback.",
+    "hypothesis": "Two teams from rival colleges are in the fourth quarter of a game.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0337",
+    "premise": "Two college football players battle it out outdoors on the field during game day, where one is the quarterback trying to throw the ball, and the other player is in action about to sack the quarterback.",
+    "hypothesis": "Some girls playing basketball.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0338",
+    "premise": "Two college football players battle it out outdoors on the field during game day, where one is the quarterback trying to throw the ball, and the other player is in action about to sack the quarterback.",
+    "hypothesis": "A college football game.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0339",
+    "premise": "Two people are playing American Football and one of them is trying to stop the other from throwing the ball.",
+    "hypothesis": "A lineman is trying to tackle the quarterback before he makes the game winning touchdown.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0340",
+    "premise": "Two people are playing American Football and one of them is trying to stop the other from throwing the ball.",
+    "hypothesis": "A pitcher throws the baseball to the batter as he attempts to hit it out of the park.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0341",
+    "premise": "Two people are playing American Football and one of them is trying to stop the other from throwing the ball.",
+    "hypothesis": "A game of football is being played.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0342",
+    "premise": "A man playing billiards at a bar.",
+    "hypothesis": "A man is playing with friends.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0343",
+    "premise": "A man playing billiards at a bar.",
+    "hypothesis": "A man is playing billiards.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0344",
+    "premise": "A man playing billiards at a bar.",
+    "hypothesis": "A man is playing checkers.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0345",
+    "premise": "A golden dog passes a blue ball to another golden dog on the beach.",
+    "hypothesis": "The dogs are friends.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0346",
+    "premise": "A golden dog passes a blue ball to another golden dog on the beach.",
+    "hypothesis": "The dogs are refusing to share.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0347",
+    "premise": "A golden dog passes a blue ball to another golden dog on the beach.",
+    "hypothesis": "The golden dog is playing ball with another dog outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0348",
+    "premise": "People are on an escalator waiting to get to their destination while looking outside of the glass that makes up the wall.",
+    "hypothesis": "The people are going up on the escalator.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0349",
+    "premise": "People are on an escalator waiting to get to their destination while looking outside of the glass that makes up the wall.",
+    "hypothesis": "People are taking the elevator.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0350",
+    "premise": "People are on an escalator waiting to get to their destination while looking outside of the glass that makes up the wall.",
+    "hypothesis": "People are riding on the escalator.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0351",
+    "premise": "A woman is weaving with a comb in her hand.",
+    "hypothesis": "A woman is at work.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0352",
+    "premise": "A woman is weaving with a comb in her hand.",
+    "hypothesis": "A woman is doing something with her hands.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0353",
+    "premise": "A woman is weaving with a comb in her hand.",
+    "hypothesis": "A woman is sitting with empty hands.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0354",
+    "premise": "A boy is riding down the road between two cows.",
+    "hypothesis": "A boy rides a horse by two cows.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0355",
+    "premise": "A boy is riding down the road between two cows.",
+    "hypothesis": "A boy, a road and two cows.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0356",
+    "premise": "A boy is riding down the road between two cows.",
+    "hypothesis": "A single cow is alone.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0357",
+    "premise": "A birthday party for many little people to enjoy.",
+    "hypothesis": "Children enjoying a birthday party.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0358",
+    "premise": "A birthday party for many little people to enjoy.",
+    "hypothesis": "Children are running down the street.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0359",
+    "premise": "A birthday party for many little people to enjoy.",
+    "hypothesis": "Children at a birthday party.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0360",
+    "premise": "There are five singers on a stage, three women and two men.",
+    "hypothesis": "There are more females than males.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0361",
+    "premise": "There are five singers on a stage, three women and two men.",
+    "hypothesis": "The performers are playing bagpipes.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0362",
+    "premise": "There are five singers on a stage, three women and two men.",
+    "hypothesis": "The people performing are part of a chorus.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0363",
+    "premise": "Two men are standing in a boat.",
+    "hypothesis": "Some men are standing on top of a car.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0364",
+    "premise": "Two men are standing in a boat.",
+    "hypothesis": "A few men are fishing on a boat.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0365",
+    "premise": "Two men are standing in a boat.",
+    "hypothesis": "Some people are in a boat.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0366",
+    "premise": "Young woman is putting her clothes in the dryer portion of a double stacked washer and dryer unit.",
+    "hypothesis": "A person drying clothes",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0367",
+    "premise": "Young woman is putting her clothes in the dryer portion of a double stacked washer and dryer unit.",
+    "hypothesis": "Nobody is drying clothes.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0368",
+    "premise": "The sun breaks through the trees as a child rides a swing.",
+    "hypothesis": "The child is riding a swing in the rain.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0369",
+    "premise": "The sun breaks through the trees as a child rides a swing.",
+    "hypothesis": "A child rides a swing in the daytime.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0370",
+    "premise": "The sun breaks through the trees as a child rides a swing.",
+    "hypothesis": "The child on the swing is a girl.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0371",
+    "premise": "Everyone on the street in the city seem to be busy doing their own thing.",
+    "hypothesis": "People are milling about the city street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0372",
+    "premise": "Everyone on the street in the city seem to be busy doing their own thing.",
+    "hypothesis": "The people are watching what is happening.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0373",
+    "premise": "Everyone on the street in the city seem to be busy doing their own thing.",
+    "hypothesis": "People are conducting business in the city.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0374",
+    "premise": "A man in an apron smiles as he pokes a frying donut with a little metal stick.",
+    "hypothesis": "The man is cooking food.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0375",
+    "premise": "A man in an apron smiles as he pokes a frying donut with a little metal stick.",
+    "hypothesis": "The man is in the kitchen of a restaurant.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0376",
+    "premise": "A man in an apron smiles as he pokes a frying donut with a little metal stick.",
+    "hypothesis": "The man is washing his car.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0377",
+    "premise": "A woman in tennis clothes running to hit a ball with her tennis racket.",
+    "hypothesis": "A woman plays tennis.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0378",
+    "premise": "A woman in tennis clothes running to hit a ball with her tennis racket.",
+    "hypothesis": "Serina Williams plays tennis.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0379",
+    "premise": "A woman in tennis clothes running to hit a ball with her tennis racket.",
+    "hypothesis": "Pete Sampras plays tennis.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0380",
+    "premise": "Several women are playing volleyball.",
+    "hypothesis": "They women are hitting a ball with their arms",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0381",
+    "premise": "Several women are playing volleyball.",
+    "hypothesis": "This doesn't look like soccer",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0382",
+    "premise": "Several women are playing volleyball.",
+    "hypothesis": "A bunch of women are playing volleyball",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0383",
+    "premise": "Two women's volleyball teams are competing against each other on a salmon-colored and turquoise court while a referee in black watches.",
+    "hypothesis": "volleyball match is in progress between ladies",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0384",
+    "premise": "Two women's volleyball teams are competing against each other on a salmon-colored and turquoise court while a referee in black watches.",
+    "hypothesis": "12 ladies play volleyball",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0385",
+    "premise": "Two women's volleyball teams are competing against each other on a salmon-colored and turquoise court while a referee in black watches.",
+    "hypothesis": "ten boys play cricket",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0386",
+    "premise": "A little boy with a blue bike helmet and a woman in a green bike helmet are riding bikes down a street with other various bike riders.",
+    "hypothesis": "A mother and her son ride bikes with others down a street.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0387",
+    "premise": "A little boy with a blue bike helmet and a woman in a green bike helmet are riding bikes down a street with other various bike riders.",
+    "hypothesis": "A group of people are changing a bike tire.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0388",
+    "premise": "A little boy with a blue bike helmet and a woman in a green bike helmet are riding bikes down a street with other various bike riders.",
+    "hypothesis": "A group of people ride bikes together down a street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0389",
+    "premise": "People are riding bicycles in the street, and they are all wearing helmets.",
+    "hypothesis": "A group of friends are biking through a street, all wearing their helmets",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0390",
+    "premise": "People are riding bicycles in the street, and they are all wearing helmets.",
+    "hypothesis": "A group of friends are grabbing their bikes, getting ready for the morning bike ride",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0391",
+    "premise": "People are riding bicycles in the street, and they are all wearing helmets.",
+    "hypothesis": "A group of bicyclists are on a street outside",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0392",
+    "premise": "A middle eastern marketplace.",
+    "hypothesis": "A middle easten store.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0393",
+    "premise": "A middle eastern marketplace.",
+    "hypothesis": "An American theater.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0394",
+    "premise": "A middle eastern marketplace.",
+    "hypothesis": "A foreign store.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0395",
+    "premise": "a woman in a black shirt looking at a bicycle.",
+    "hypothesis": "A woman sees a bicycle.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0396",
+    "premise": "a woman in a black shirt looking at a bicycle.",
+    "hypothesis": "A woman dressed in black shops for a bicycle.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0397",
+    "premise": "a woman in a black shirt looking at a bicycle.",
+    "hypothesis": "A woman in green sleeps on a couch.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0398",
+    "premise": "Four men playing drums in very orange lighting while one of them is also drinking something out of a bottle.",
+    "hypothesis": "the men are musicians",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0399",
+    "premise": "Four men playing drums in very orange lighting while one of them is also drinking something out of a bottle.",
+    "hypothesis": "the men are asleep in the motel",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0400",
+    "premise": "Four men playing drums in very orange lighting while one of them is also drinking something out of a bottle.",
+    "hypothesis": "four men play drums",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0401",
+    "premise": "Young boys in green and blue jerseys kick around a soccer ball while other soccer games take place in the background.",
+    "hypothesis": "Young boys throwing a baseball at a baseball field.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0402",
+    "premise": "Young boys in green and blue jerseys kick around a soccer ball while other soccer games take place in the background.",
+    "hypothesis": "Young boys waiting for their soccer game.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0403",
+    "premise": "Young boys in green and blue jerseys kick around a soccer ball while other soccer games take place in the background.",
+    "hypothesis": "Young boys kicking around a soccer ball.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0404",
+    "premise": "A man in a one piece tunic is riding a bike in front of a sandstone wall while touching his nose.",
+    "hypothesis": "The man is testing the bike.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0405",
+    "premise": "A man in a one piece tunic is riding a bike in front of a sandstone wall while touching his nose.",
+    "hypothesis": "The man is driving a truck.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0406",
+    "premise": "A man in a one piece tunic is riding a bike in front of a sandstone wall while touching his nose.",
+    "hypothesis": "The man is riding a bike.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0407",
+    "premise": "A guy and a girl look down a mountain range.",
+    "hypothesis": "The people look at the mountains.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0408",
+    "premise": "A guy and a girl look down a mountain range.",
+    "hypothesis": "The couple is going to climb the mountains.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0409",
+    "premise": "A guy and a girl look down a mountain range.",
+    "hypothesis": "The people look into the sky.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0410",
+    "premise": "A man is sitting in the green chair, talking on the phone, and working on the laptop, and there is construction site next to his building.",
+    "hypothesis": "The man is pacing nervously.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0411",
+    "premise": "A man is sitting in the green chair, talking on the phone, and working on the laptop, and there is construction site next to his building.",
+    "hypothesis": "The man can hear the construction going on.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0412",
+    "premise": "A man is sitting in the green chair, talking on the phone, and working on the laptop, and there is construction site next to his building.",
+    "hypothesis": "A man can is on the phone.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0413",
+    "premise": "A boy hits a tennis ball on a court.",
+    "hypothesis": "A girl is hitting the ball.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0414",
+    "premise": "A boy hits a tennis ball on a court.",
+    "hypothesis": "The boy is good at tennis.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0415",
+    "premise": "A boy hits a tennis ball on a court.",
+    "hypothesis": "A boy is hitting a ball.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0416",
+    "premise": "A golden retriever nurses puppies.",
+    "hypothesis": "A golden retriever nurses some other dogs puppies",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0417",
+    "premise": "A golden retriever nurses puppies.",
+    "hypothesis": "Puppies next to their mother",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0418",
+    "premise": "A golden retriever nurses puppies.",
+    "hypothesis": "A cat nurses puppies",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0419",
+    "premise": "A young man in a heavy brown winter coat stands in front of a blue railing with his arms spread.",
+    "hypothesis": "The young man is at his grandmothers house.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0420",
+    "premise": "A young man in a heavy brown winter coat stands in front of a blue railing with his arms spread.",
+    "hypothesis": "The railing is in front of a frozen lake.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0421",
+    "premise": "A young man in a heavy brown winter coat stands in front of a blue railing with his arms spread.",
+    "hypothesis": "The man spreads his arms while standing in front of a railing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0422",
+    "premise": "A black man wearing a down jacket with his arms spread and holding a pink comb.",
+    "hypothesis": "A man was wearing a jacket in winter.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0423",
+    "premise": "A black man wearing a down jacket with his arms spread and holding a pink comb.",
+    "hypothesis": "Someone wearing a cotton shirt was looking at a green hair comb.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0424",
+    "premise": "A black man wearing a down jacket with his arms spread and holding a pink comb.",
+    "hypothesis": "A man was wearing a jacket while holding a comb.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0425",
+    "premise": "A man in a brown jacket stands with his arms spread.",
+    "hypothesis": "The man pleads for mercy.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0426",
+    "premise": "A man in a brown jacket stands with his arms spread.",
+    "hypothesis": "The man is upright.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0427",
+    "premise": "A man in a brown jacket stands with his arms spread.",
+    "hypothesis": "The man sits crosslegged on the floor.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0428",
+    "premise": "A man wearing a red vest is walking past a black and green fence.",
+    "hypothesis": "The man wearing the vest is walking down the street.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0429",
+    "premise": "A man wearing a red vest is walking past a black and green fence.",
+    "hypothesis": "A man is wearing a vest.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0430",
+    "premise": "A man wearing a red vest is walking past a black and green fence.",
+    "hypothesis": "The man wearing the vest is sitting on the sofa.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0431",
+    "premise": "These girls are having a great time looking for seashells.",
+    "hypothesis": "The girls are happy.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0432",
+    "premise": "These girls are having a great time looking for seashells.",
+    "hypothesis": "The girls are taking a nap.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0433",
+    "premise": "These girls are having a great time looking for seashells.",
+    "hypothesis": "The girls are outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0434",
+    "premise": "A man is playing the saxophone in the street and some people are sitting on the curb next to the street by him.",
+    "hypothesis": "A man is playing an instrument on the street near other people.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0435",
+    "premise": "A man is playing the saxophone in the street and some people are sitting on the curb next to the street by him.",
+    "hypothesis": "A man is trying to earn money by playing for other people on the street.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0436",
+    "premise": "A man is playing the saxophone in the street and some people are sitting on the curb next to the street by him.",
+    "hypothesis": "A woman is flying crosscountry.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0437",
+    "premise": "A standing man talks to a seated woman while on some sort of vehicle.",
+    "hypothesis": "Two people are talking.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0438",
+    "premise": "A standing man talks to a seated woman while on some sort of vehicle.",
+    "hypothesis": "Three people are having a meeting.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0439",
+    "premise": "A standing man talks to a seated woman while on some sort of vehicle.",
+    "hypothesis": "Two people are discussing their relationship.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0440",
+    "premise": "A young boy with close-cropped hair, wearing a red robe, is holding a black kettle as someone is about to pour something in it.",
+    "hypothesis": "a small boy runs through the corn field",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0441",
+    "premise": "A young boy with close-cropped hair, wearing a red robe, is holding a black kettle as someone is about to pour something in it.",
+    "hypothesis": "a small boy holds a kettle that will soon be filled with salsa",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0442",
+    "premise": "A young boy with close-cropped hair, wearing a red robe, is holding a black kettle as someone is about to pour something in it.",
+    "hypothesis": "a small boy is holding a kettle that will soon be filled",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0443",
+    "premise": "Four people and a baby are crossing the street at a crosswalk.",
+    "hypothesis": "People and a baby riding the bus.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0444",
+    "premise": "Four people and a baby are crossing the street at a crosswalk.",
+    "hypothesis": "People and a baby crossing the street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0445",
+    "premise": "Four people and a baby are crossing the street at a crosswalk.",
+    "hypothesis": "People and a baby are crossing the street at a crosswalk to get home.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0446",
+    "premise": "Two woman wearing dresses are standing outside on the grass while one of them is holding a cup and saucer.",
+    "hypothesis": "Two people are standing on the grass.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0447",
+    "premise": "Two woman wearing dresses are standing outside on the grass while one of them is holding a cup and saucer.",
+    "hypothesis": "Two women in dresses are getting ready for the picnic.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0448",
+    "premise": "Two woman wearing dresses are standing outside on the grass while one of them is holding a cup and saucer.",
+    "hypothesis": "The women are having a conversation at the office,",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0449",
+    "premise": "A woman leans over a small fence to take a picture of a yellow flower.",
+    "hypothesis": "The woman is a professional photographer",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0450",
+    "premise": "A woman leans over a small fence to take a picture of a yellow flower.",
+    "hypothesis": "The flower is blue",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0451",
+    "premise": "A woman leans over a small fence to take a picture of a yellow flower.",
+    "hypothesis": "A woman is taking pictures",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0452",
+    "premise": "A group of four children pose on a muddy beach, smiling and making faces.",
+    "hypothesis": "Four kids pose on a beach.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0453",
+    "premise": "A group of four children pose on a muddy beach, smiling and making faces.",
+    "hypothesis": "Four kids pose during summer vacation.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0454",
+    "premise": "A group of four children pose on a muddy beach, smiling and making faces.",
+    "hypothesis": "A man stirs the stew.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0455",
+    "premise": "Several men at a bar watch a sports game on the television.",
+    "hypothesis": "Some men are watching TV at a bar.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0456",
+    "premise": "Several men at a bar watch a sports game on the television.",
+    "hypothesis": "There are men drinking beer at a sports bar.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0457",
+    "premise": "Several men at a bar watch a sports game on the television.",
+    "hypothesis": "The men are at a baseball game.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0458",
+    "premise": "Two roadside workers with lime green safety jackets, white hard hats and gloves on with construction cones in the background",
+    "hypothesis": "Two men are wearing lime green jackets.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0459",
+    "premise": "Two roadside workers with lime green safety jackets, white hard hats and gloves on with construction cones in the background",
+    "hypothesis": "Two men are placing construction cones in preparation of a new pipeline building.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0460",
+    "premise": "Two roadside workers with lime green safety jackets, white hard hats and gloves on with construction cones in the background",
+    "hypothesis": "A woman chastises another.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0461",
+    "premise": "A woman in a black outfit lies face first on a yoga mat; several paintings are hanged on the wall, and the sun shines through a large window near her.",
+    "hypothesis": "An artist relaxes in her studio.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0462",
+    "premise": "A woman in a black outfit lies face first on a yoga mat; several paintings are hanged on the wall, and the sun shines through a large window near her.",
+    "hypothesis": "There is a person in a room.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0463",
+    "premise": "A woman in a black outfit lies face first on a yoga mat; several paintings are hanged on the wall, and the sun shines through a large window near her.",
+    "hypothesis": "A woman is asleep while moonlight filters in the window.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0464",
+    "premise": "Children in yellow sports uniforms climbing a tower.",
+    "hypothesis": "The children are martial arts students.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0465",
+    "premise": "Children in yellow sports uniforms climbing a tower.",
+    "hypothesis": "The kids crawl in sand.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0466",
+    "premise": "Children in yellow sports uniforms climbing a tower.",
+    "hypothesis": "Children in uniforms climb a tower.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0467",
+    "premise": "Some dogs are running on a deserted beach.",
+    "hypothesis": "They are in Hawaii.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0468",
+    "premise": "Some dogs are running on a deserted beach.",
+    "hypothesis": "There is only one dog at the beach.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0469",
+    "premise": "Some dogs are running on a deserted beach.",
+    "hypothesis": "There are multiple dogs present.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0470",
+    "premise": "A crowded city street with lots of pedestrians.",
+    "hypothesis": "There alot of motorcyclists on this road.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0471",
+    "premise": "A crowded city street with lots of pedestrians.",
+    "hypothesis": "There are many pedestrians on the city street.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0472",
+    "premise": "A crowded city street with lots of pedestrians.",
+    "hypothesis": "The pedistrians are waiting for a parade to come through this busy street.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0473",
+    "premise": "A woman wearing a bright orange blouse is weaving.",
+    "hypothesis": "A woman is wearing a bright orange blouse and a green hat.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0474",
+    "premise": "A woman wearing a bright orange blouse is weaving.",
+    "hypothesis": "A woman is ironing red pants.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0475",
+    "premise": "A woman wearing a bright orange blouse is weaving.",
+    "hypothesis": "A woman is weaving.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0476",
+    "premise": "A group of people are in a rowboat in the ocean surrounded by seagulls.",
+    "hypothesis": "A group of people are inside watching a hockey game.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0477",
+    "premise": "A group of people are in a rowboat in the ocean surrounded by seagulls.",
+    "hypothesis": "A bunch of people are in a wooden object on the water.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0478",
+    "premise": "A group of people are in a rowboat in the ocean surrounded by seagulls.",
+    "hypothesis": "A group of people are rowing towards some islands while one of them fishes.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0479",
+    "premise": "A woman in a brown shirt is kneeling in the street.",
+    "hypothesis": "A woman is protesting in the street.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0480",
+    "premise": "A woman in a brown shirt is kneeling in the street.",
+    "hypothesis": "A woman is on the ground outside.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0481",
+    "premise": "A woman in a brown shirt is kneeling in the street.",
+    "hypothesis": "A woman is riding a bicycle.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0482",
+    "premise": "A man holding a baby who is petting a pony.",
+    "hypothesis": "A man who kidnap a baby is petting a pony.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0483",
+    "premise": "A man holding a baby who is petting a pony.",
+    "hypothesis": "A man with a baby is petting a pony.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0484",
+    "premise": "A man holding a baby who is petting a pony.",
+    "hypothesis": "A man and his daughter are petting a pony.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0485",
+    "premise": "Men sitting on the side of a brick road.",
+    "hypothesis": "me are sitting on the side of a road",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0486",
+    "premise": "Men sitting on the side of a brick road.",
+    "hypothesis": "the side of the road is empty.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0487",
+    "premise": "Men sitting on the side of a brick road.",
+    "hypothesis": "men are talking on the side of the road",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0488",
+    "premise": "A black dog with a blue collar is jumping into the water.",
+    "hypothesis": "A dog is going to get wet.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0489",
+    "premise": "A black dog with a blue collar is jumping into the water.",
+    "hypothesis": "A black dog wearing a blue collar is chasing something into the water.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0490",
+    "premise": "A black dog with a blue collar is jumping into the water.",
+    "hypothesis": "A dog is avoiding the water.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0491",
+    "premise": "A young girl in a yellow top and a flowered skirt is standing on a blanket and biting on a toy.",
+    "hypothesis": "A girl is standing.",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0492",
+    "premise": "A young girl in a yellow top and a flowered skirt is standing on a blanket and biting on a toy.",
+    "hypothesis": "A girl is standing outside.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0493",
+    "premise": "A young girl in a yellow top and a flowered skirt is standing on a blanket and biting on a toy.",
+    "hypothesis": "Everyone is sitting.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0494",
+    "premise": "many children play in the water.",
+    "hypothesis": "The children are at camp.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0495",
+    "premise": "many children play in the water.",
+    "hypothesis": "Some kids splash in the water and interact with each other.",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0496",
+    "premise": "many children play in the water.",
+    "hypothesis": "The children are playing mini golf.",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0497",
+    "premise": "A group of kids is splashing in deep water nearby a rock formation.",
+    "hypothesis": "The kids are singing in a choir",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  },
+  {
+    "id": "SNLI-TEST-0498",
+    "premise": "A group of kids is splashing in deep water nearby a rock formation.",
+    "hypothesis": "The kids are in deep water",
+    "ground_truth_label": "ENTAILMENT",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0499",
+    "premise": "A group of kids is splashing in deep water nearby a rock formation.",
+    "hypothesis": "They are wearing lifejackets",
+    "ground_truth_label": "NEUTRAL",
+    "is_contradiction": false
+  },
+  {
+    "id": "SNLI-TEST-0500",
+    "premise": "a climber wearing a red headband is pulling himself up some gray rocks high above some green foliage.",
+    "hypothesis": "A woman climber attempts to pull herself up",
+    "ground_truth_label": "CONTRADICTION",
+    "is_contradiction": true
+  }
+]

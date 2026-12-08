@@ -1,0 +1,6 @@
+variant,total_cases,automation_coverage,manual_review_rate,selective_decision_accuracy,selective_accuracy_95ci,false_approval_rate,false_approval_per_invalid,false_approval_per_approved,false_rejection_rate,policy_violation_rate,evidence_provenance_accuracy,avg_latency_ms,p95_latency_ms
+Complete TrustChain AI,300,0.7767,0.2233,0.9356,"[0.9056, 0.9657]",0.1724,0.1724,0.0239,0.0369,0.0,1.0,11.89,12.51
+w/o Contradiction Detection,300,0.7833,0.2167,0.9362,"[0.9063, 0.966]",0.1724,0.1724,0.0237,0.0369,0.0,1.0,2.05,2.21
+w/o Policy Validation,300,0.7033,0.2967,0.9763,"[0.9573, 0.9953]",0.1724,0.1724,0.0238,0.0,0.0,1.0,11.63,12.19
+w/o Confidence Abstention,300,0.7767,0.2233,0.9356,"[0.9056, 0.9657]",0.1724,0.1724,0.0239,0.0369,0.0,1.0,11.75,12.32
+w/o Independent Self-Audit,300,0.7767,0.2233,0.9356,"[0.9056, 0.9657]",0.1724,0.1724,0.0239,0.0369,0.0,1.0,11.59,12.15

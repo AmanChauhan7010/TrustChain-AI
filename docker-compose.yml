@@ -1,0 +1,30 @@
+services:
+  trustchain-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_PROVISION_NLI: ${BUILD_PROVISION_NLI:-false}
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - AUTH_REQUIRED=true
+      - LOCAL_DEMO_MODE=false
+      - AUTH_SECRET_KEY=${AUTH_SECRET_KEY:?Set AUTH_SECRET_KEY in environment or .env}
+      - ADMIN_BOOTSTRAP_USER=${ADMIN_BOOTSTRAP_USER:-}
+      - ADMIN_BOOTSTRAP_PASSWORD=${ADMIN_BOOTSTRAP_PASSWORD:-}
+      - DATABASE_URL=sqlite:////app/data/trustchain.db
+      - CORS_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+      - ENABLE_NLI_MODEL=true
+      - HF_HOME=/app/.cache/huggingface
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - TOKENIZERS_PARALLELISM=false
+      - OMP_NUM_THREADS=1
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+      - ./configs:/app/configs
+      - ${HF_HOME:-~/.cache/huggingface}:/app/.cache/huggingface
+    restart: unless-stopped

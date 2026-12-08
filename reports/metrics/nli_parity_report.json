@@ -1,0 +1,41 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": false,
+  "dataset_version": "synthetic_enterprise_v2.0",
+  "evaluation_split": "chronological_tail_160",
+  "evaluation_date": "2026-12-08T05:28:30+00:00",
+  "sample_count": 160,
+  "metric_definitions": "Decision disagreements, mean confidence delta, FA count, contradiction count NLI-on vs NLI-off",
+  "inference_mode": "deberta_nli_vs_disabled",
+  "cases_evaluated": 160,
+  "decision_disagreements_between_nli_on_vs_off": 3,
+  "mean_confidence_delta_on_minus_off": -0.0004,
+  "nli_enabled": {
+    "APPROVE": 92,
+    "REJECT": 9,
+    "MANUAL_REVIEW": 59,
+    "manual_review_rate": 0.3688,
+    "false_approvals": 0,
+    "avg_confidence": 0.92,
+    "total_contradictions": 13
+  },
+  "nli_disabled": {
+    "APPROVE": 95,
+    "REJECT": 9,
+    "MANUAL_REVIEW": 56,
+    "manual_review_rate": 0.35,
+    "false_approvals": 0,
+    "avg_confidence": 0.9204,
+    "total_contradictions": 9
+  }
+}

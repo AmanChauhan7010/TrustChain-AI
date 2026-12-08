@@ -1,0 +1,109 @@
+{
+  "release_version": "v1.0.1",
+  "model_versions": {
+    "risk": "risk-v2.0.0",
+    "confidence": "conf-v2.0.0"
+  },
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "artifact_checksums": {
+    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
+    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+  },
+  "policy_config_version": "1.0.84",
+  "historical_baseline": true,
+  "historical_note": "Offline self-auditor fault-injection evaluation from 2026-12-06.",
+  "dataset_version": "synthetic_fault_injection_v2.0",
+  "evaluation_split": "fault_injection_220",
+  "evaluation_date": "2026-12-06T09:17:17+00:00",
+  "sample_count": 220,
+  "metric_definitions": "Detection precision/recall/F1 and unsafe approvals leaked with vs without IndependentSelfAuditor",
+  "inference_mode": "deterministic_self_auditor",
+  "generated_at": "2026-12-06T09:17:17.866113+00:00",
+  "note": "Faults injected strictly AFTER provisional decision generation and BEFORE IndependentSelfAuditor.audit().",
+  "total_cases": 220,
+  "clean_cases": 110,
+  "fault_injected_cases": 110,
+  "with_independent_self_audit": {
+    "fault_detection_precision": 1.0,
+    "fault_detection_recall": 1.0,
+    "fault_detection_f1": 1.0,
+    "false_alarm_rate": 0.0,
+    "audit_override_rate_on_faults": 1.0,
+    "unsafe_approvals_leaked": 0,
+    "unsafe_decisions_intercepted": 100,
+    "avg_audit_latency_ms": 0.1267,
+    "p95_audit_latency_ms": 0.1411,
+    "confusion_matrix": [
+      [
+        110,
+        0
+      ],
+      [
+        0,
+        110
+      ]
+    ]
+  },
+  "without_independent_self_audit": {
+    "fault_detection_recall": 0.0,
+    "unsafe_approvals_leaked": 100,
+    "audit_override_rate": 0.0
+  },
+  "per_fault_category_breakdown": {
+    "improper_provisional_approve": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "corrupted_provenance_hash": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "invalid_evidence_reference": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "contradictory_explanation": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "policy_version_mismatch": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "corrupted_model_output": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "corrupted_confidence_metadata": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "decision_time_leakage": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "stale_document": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "missing_evidence_bypass": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    },
+    "unsupported_reject": {
+      "total": 10,
+      "detected": 10,
+      "overridden": 10
+    }
+  }
+}
