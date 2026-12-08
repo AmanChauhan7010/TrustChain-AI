@@ -41,6 +41,12 @@ def verify_ml_artifacts() -> dict[str, object]:
         return {"ok": False, "error": str(exc)}
 
 
+def _snapshot_ready() -> bool:
+    hf_hub = Path(os.environ.get("HF_HOME", str(Path.home() / ".cache" / "huggingface"))) / "hub"
+    snap = hf_hub / "models--cross-encoder--nli-deberta-v3-xsmall" / "snapshots" / NLI_REVISION
+    return snap.exists() and (snap / "config.json").exists() and (snap / "model.safetensors").exists()
+
+
 def verify_offline_cache() -> dict[str, object]:
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -111,9 +117,8 @@ def main() -> int:
     if not args.offline_verify_only:
         os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
         os.environ.setdefault("OMP_NUM_THREADS", "1")
-        # Check if offline NLI cache is already ready before hitting network
-        pre = verify_offline_cache()
-        if not pre["nli_model"]["offline_cache_ready"]:
+        # Check disk snapshot BEFORE importing transformers offline so HF_HUB_OFFLINE isn't frozen in-process
+        if not _snapshot_ready():
             os.environ.pop("HF_HUB_OFFLINE", None)
             os.environ.pop("TRANSFORMERS_OFFLINE", None)
             from transformers import AutoModelForSequenceClassification, AutoTokenizer

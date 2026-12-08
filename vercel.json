@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd frontend && npm ci && npm run build",
+  "installCommand": "if [ -d frontend ]; then npm --prefix frontend ci; else npm ci; fi",
+  "buildCommand": "if [ -d frontend ]; then npm --prefix frontend run build; else npm run build; fi",
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.py": {
