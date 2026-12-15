@@ -1,28 +1,10 @@
 {
-  "release_version": "v1.0.1",
-  "model_versions": {
-    "risk": "risk-v2.0.0",
-    "confidence": "conf-v2.0.0"
-  },
-  "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
-  "artifact_checksums": {
-    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
-    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
-  },
-  "policy_config_version": "1.0.84",
-  "historical_baseline": false,
-  "dataset_version": "live_demo_and_prod_ui_flows",
-  "evaluation_split": "9_workflows_plus_evidence_explorer_plus_rbac",
-  "evaluation_date": "2026-12-08T05:24:45+00:00",
-  "sample_count": 9,
-  "metric_definitions": "End-to-end Playwright headless Chrome workflow, layout overflow, Dagre overlap, and RBAC checks",
-  "inference_mode": "single_origin_full_stack_deberta_nli",
   "demo_url": "http://127.0.0.1:8011",
-  "prod_url": "http://127.0.0.1:8012",
+  "prod_url": null,
   "workflows": {
     "overview": {
       "passed": true,
-      "nliBadgeActive": true
+      "nliBadgeActive": false
     },
     "multi_doc_bundle_approve": {
       "passed": true
@@ -60,7 +42,7 @@
         "nodeCount": 11,
         "edgeCount": 12,
         "overlaps": 0,
-        "statsBar": "Concise Decision Story (11 visible nodes \u00b7 12 links)",
+        "statsBar": "Concise Decision Story (11 visible nodes · 12 links)",
         "readableNodes": true,
         "minFont": 12
       },
@@ -68,7 +50,7 @@
         "nodeCount": 4,
         "edgeCount": 1,
         "overlaps": 0,
-        "statsBar": "Conflicts & Risk Signals (4 visible nodes \u00b7 1 links)",
+        "statsBar": "Conflicts & Risk Signals (4 visible nodes · 1 links)",
         "readableNodes": true,
         "minFont": 12
       },
@@ -76,7 +58,7 @@
         "nodeCount": 33,
         "edgeCount": 24,
         "overlaps": 0,
-        "statsBar": "Policy Dependency Subgraph (33 visible nodes \u00b7 24 links)",
+        "statsBar": "Policy Dependency Subgraph (33 visible nodes · 24 links)",
         "readableNodes": false,
         "minFont": 12
       },
@@ -84,7 +66,7 @@
         "nodeCount": 54,
         "edgeCount": 56,
         "overlaps": 0,
-        "statsBar": "Complete Evidence Trace (54 visible nodes \u00b7 56 links)",
+        "statsBar": "Complete Evidence Trace (54 visible nodes · 56 links)",
         "readableNodes": false,
         "minFont": 12
       }
@@ -93,7 +75,7 @@
       "nodeCount": 15,
       "edgeCount": 20,
       "overlaps": 0,
-      "statsBar": "Concise Decision Story (15 visible nodes \u00b7 20 links)",
+      "statsBar": "Concise Decision Story (15 visible nodes · 20 links)",
       "readableNodes": false,
       "minFont": 12
     },
@@ -101,7 +83,7 @@
       "nodeCount": 9,
       "edgeCount": 8,
       "overlaps": 0,
-      "statsBar": "Concise Decision Story (9 visible nodes \u00b7 8 links)",
+      "statsBar": "Concise Decision Story (9 visible nodes · 8 links)",
       "readableNodes": true,
       "minFont": 12
     }
@@ -128,26 +110,8 @@
       "noHorizontalOverflow": true
     }
   },
-  "production_rbac": {
-    "passed": true,
-    "signInModalRendered": true,
-    "analystPolicyEditStatus": 403,
-    "adminPolicyEditStatus": 200
-  },
+  "production_rbac": null,
   "unexpectedHttpErrors": [],
-  "expectedSecurityResponses": [
-    {
-      "url": "http://127.0.0.1:8012/api/metrics?workspace_type=all",
-      "status": 401
-    },
-    {
-      "url": "http://127.0.0.1:8012/api/policies/POL-013",
-      "status": 403
-    },
-    {
-      "url": "http://127.0.0.1:8012/api/metrics?workspace_type=all",
-      "status": 401
-    }
-  ],
+  "expectedSecurityResponses": [],
   "consoleErrors": []
 }

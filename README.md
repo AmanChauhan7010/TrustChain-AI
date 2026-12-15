@@ -15,12 +15,15 @@ The platform ships with a full-stack **FastAPI + SQLite WAL** backend and an **8
 
 ## ✨ Key Features
 
+*   **📦 Real-World Procurement Intelligence (`BPI Challenge 2019`)**:
+    *   Trained and evaluated on **251,734 SAP ERP purchase-order traces** (**1,595,923** events across **1,975** vendors) under strictly leak-free Purchasing-Document-grouped chronological splits.
+    *   Separates environments cleanly into **Real-World BPI 2019**, **Synthetic Testing Sandbox**, and **User-Submitted Live Data**.
 *   **🔐 Field-Level ERP Verification & Anti-Bypass**:
     *   Strips client-supplied verification flags and authenticates Vendor, PO, Delivery, and Approval fields individually via `TrustedERPLedger`.
     *   Missing evidence remains `UNVERIFIED` / `UNKNOWN` and routes cleanly to `MANUAL_REVIEW`.
 *   **🧠 Hybrid Contradiction Detection (`Rules + NLI`)**: Combines deterministic cross-document checks with `cross-encoder/nli-deberta-v3-xsmall` (pinned commit `a150876415327c80daeff35ca6f68f5ed8cf5c24`) to flag semantic discrepancies in delivery and inspection notes.
 *   **📊 Calibrated ML + Independent Self-Auditor**:
-    *   `risk-v2.0.0` (28-feature calibrated classifier + SHAP) paired with `conf-v2.0.0` meta-confidence calibration and SHA-256 `.joblib` integrity checks (`503` on tamper).
+    *   `risk-v3.0.0-bpi2019` (39-feature **XGBoost + Isotonic Calibration + SHAP**) paired with `conf-v3.0.0-bpi2019` meta-confidence calibration and SHA-256 `.joblib` integrity checks (`503` on tamper).
     *   12-check `IndependentSelfAuditor` inspects provenance hashes, conflicts, and policy blocks before finalizing any automated approval.
 *   **💎 Enterprise SaaS UI (`8` Pages)**:
     *   Interactive **Dagre Evidence Explorer** (`Decision Path`, `Conflicts & Risks`, `Policy Dependencies`, `Full Graph`).
@@ -82,17 +85,35 @@ TrustChain-AI/
 
 ---
 
-## 📊 Data & Benchmark Statistics
+## 📊 Real-World Dataset & Benchmark Statistics
+
+**Primary Real-World Dataset:** **BPI Challenge 2019** (Boudewijn van Dongen, Eindhoven University of Technology · DOI: [`10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1`](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1) · License: **CC BY 4.0**). Target models **post-invoice-receipt SAP procurement non-compliance / reconciliation risk** (no synthetic fraud labels claimed).
 
 | Metric | Value | Details |
 | :--- | :--- | :--- |
-| **Synthetic Catalog** | **10,000** | Invoices across **400** vendors & **9,895** POs (`synthetic_enterprise_v2.0`) |
-| **Policy Rules** | **16** | Declarative compliance checks (`POL-001`..`POL-016`) in `policies.yaml` |
-| **Automation Coverage** | **78.50%** | `94.69%` selective accuracy · `0.0%` policy violations (`seed=202612`) |
-| **False Approval Rate** | **12.50%** | Per invalid invoice (`1.90%` per approved) vs. `21.88%` ML-Only baseline |
+| **BPI 2019 Corpus** | **251,734 Traces** | **1,595,923** SAP events · **76,349** POs · **1,975** vendors (`211,379` invoiced) |
+| **Untouched Test Split** | **20,044 Cases** | Chronological `2018-09` tail across **6,055** non-overlapping POs |
+| **Selected Risk Model** | `XGBoost + Isotonic` | `PR-AUC 0.6525` · `ROC-AUC 0.8642` · `Brier 0.0236` · `ECE 0.0027` |
+| **Selective Accuracy** | **98.18%** | `89.77%` automation coverage · `0.11%` false reject (`29.62%` vs `44.42%` ML-only FA) |
+| **Confidence Calibration** | `conf-v3.0.0-bpi2019` | Test `Brier 0.0172` · `ECE 0.0029` (validation-selected `tau_conf=0.86`) |
 | **Self-Auditor Recall** | **100%** | `0` unsafe approvals leaked across `220` fault-injection cases |
 | **NLI Model** | `DeBERTa-v3-xsmall` | Pinned offline HuggingFace revision (`a1508764...`) |
-| **Backend Verification** | **72 / 72** | All automated `pytest` tests passing · `0` prod `npm audit` vulnerabilities |
+| **Backend Verification** | **78 / 78** | All automated `pytest` tests passing · `0` leaked POs across splits |
+
+### Reproducing Real-World Data & Training Pipeline
+```bash
+# 1. Download official BPI Challenge 2019 XES (~695 MB, CC BY 4.0) with retry/resume & MD5 check
+python scripts/download_bpi2019.py
+
+# 2. Stream XES -> compressed Parquet tables & run EDA (~14s)
+python scripts/process_bpi2019.py
+
+# 3. Engineer leak-free pre-IR features & Purchasing-Document-grouped chronological splits (~4s)
+python scripts/build_bpi2019_features.py
+
+# 4. Retrain Logistic Regression / Random Forest / XGBoost + Confidence Calibrator (~8s)
+python backend/app/ml/train_bpi2019_models.py
+```
 
 ---
 

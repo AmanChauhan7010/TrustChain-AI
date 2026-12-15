@@ -170,20 +170,40 @@ class AuditRepository:
         workspace_type: Optional[str] = None,
         demo_db: Optional[Session] = None,
     ) -> list[DecisionSummary]:
-        rows: list[DecisionRecordORM] = []
-        if workspace_type in {None, "all", "live"}:
-            q = db.query(DecisionRecordORM)
+        ws = "demo" if workspace_type == "synthetic_testing" else workspace_type
+        cols = (
+            DecisionRecordORM.decision_id,
+            DecisionRecordORM.case_id,
+            DecisionRecordORM.invoice_id,
+            DecisionRecordORM.vendor_id,
+            DecisionRecordORM.invoice_amount,
+            DecisionRecordORM.timestamp,
+            DecisionRecordORM.provisional_decision,
+            DecisionRecordORM.final_decision,
+            DecisionRecordORM.risk_probability,
+            DecisionRecordORM.decision_confidence,
+            DecisionRecordORM.evidence_completeness,
+            DecisionRecordORM.contradiction_count,
+            DecisionRecordORM.policy_fail_count,
+            DecisionRecordORM.outcome_status,
+            DecisionRecordORM.inference_latency_ms,
+            DecisionRecordORM.workspace_type,
+            DecisionRecordORM.record_hash,
+        )
+        rows = []
+        if ws in {None, "all", "live"}:
+            q = db.query(*cols)
             if decision_filter:
                 q = q.filter(DecisionRecordORM.final_decision == decision_filter)
-            if workspace_type == "live":
+            if ws == "live":
                 q = q.filter(DecisionRecordORM.workspace_type == "live")
             rows.extend(q.order_by(desc(DecisionRecordORM.id)).limit(limit).all())
-        if demo_db is not None and workspace_type in {None, "all", "demo", "simulation", "fault_injection"}:
-            qd = demo_db.query(DecisionRecordORM)
+        if demo_db is not None and ws in {None, "all", "real_world", "demo", "simulation", "fault_injection"}:
+            qd = demo_db.query(*cols)
             if decision_filter:
                 qd = qd.filter(DecisionRecordORM.final_decision == decision_filter)
-            if workspace_type in {"demo", "simulation", "fault_injection"}:
-                qd = qd.filter(DecisionRecordORM.workspace_type == workspace_type)
+            if ws in {"real_world", "demo", "simulation", "fault_injection"}:
+                qd = qd.filter(DecisionRecordORM.workspace_type == ws)
             rows.extend(qd.order_by(desc(DecisionRecordORM.id)).limit(limit).all())
 
         rows.sort(key=lambda r: r.timestamp, reverse=True)
@@ -438,30 +458,45 @@ class AuditRepository:
         workspace_type: Optional[str] = None,
         demo_db: Optional[Session] = None,
     ) -> MetricsOverview:
-        rows: list[DecisionRecordORM] = []
-        fb_rows: list[FeedbackRecordORM] = []
-        if workspace_type in {None, "all", "live"}:
-            q = db.query(DecisionRecordORM)
-            if workspace_type == "live":
+        ws = "demo" if workspace_type == "synthetic_testing" else workspace_type
+        cols = (
+            DecisionRecordORM.decision_id,
+            DecisionRecordORM.case_id,
+            DecisionRecordORM.final_decision,
+            DecisionRecordORM.risk_probability,
+            DecisionRecordORM.decision_confidence,
+            DecisionRecordORM.contradiction_count,
+            DecisionRecordORM.policy_fail_count,
+            DecisionRecordORM.outcome_status,
+        )
+        rows = []
+        fb_rows: list[bool] = []
+        if ws in {None, "all", "live"}:
+            q = db.query(*cols)
+            if ws == "live":
                 q = q.filter(DecisionRecordORM.workspace_type == "live")
-            live_rows = q.order_by(desc(DecisionRecordORM.id)).all()
+            live_rows = q.all()
             rows.extend(live_rows)
             if live_rows:
+                dec_ids = [r.decision_id for r in live_rows]
                 fb_rows.extend(
-                    db.query(FeedbackRecordORM)
-                    .filter(FeedbackRecordORM.decision_id.in_([r.decision_id for r in live_rows]))
+                    bool(r[0])
+                    for r in db.query(FeedbackRecordORM.decision_was_correct)
+                    .filter(FeedbackRecordORM.decision_id.in_(dec_ids))
                     .all()
                 )
-        if demo_db is not None and workspace_type in {None, "all", "demo", "simulation", "fault_injection"}:
-            qd = demo_db.query(DecisionRecordORM)
-            if workspace_type in {"demo", "simulation", "fault_injection"}:
-                qd = qd.filter(DecisionRecordORM.workspace_type == workspace_type)
-            d_rows = qd.order_by(desc(DecisionRecordORM.id)).all()
+        if demo_db is not None and ws in {None, "all", "real_world", "demo", "simulation", "fault_injection"}:
+            qd = demo_db.query(*cols)
+            if ws in {"real_world", "demo", "simulation", "fault_injection"}:
+                qd = qd.filter(DecisionRecordORM.workspace_type == ws)
+            d_rows = qd.all()
             rows.extend(d_rows)
             if d_rows:
+                dec_ids = [r.decision_id for r in d_rows]
                 fb_rows.extend(
-                    demo_db.query(FeedbackRecordORM)
-                    .filter(FeedbackRecordORM.decision_id.in_([r.decision_id for r in d_rows]))
+                    bool(r[0])
+                    for r in demo_db.query(FeedbackRecordORM.decision_was_correct)
+                    .filter(FeedbackRecordORM.decision_id.in_(dec_ids))
                     .all()
                 )
 
@@ -489,12 +524,8 @@ class AuditRepository:
         approved = sum(1 for r in rows if r.final_decision == DecisionType.APPROVE.value)
         rejected = sum(1 for r in rows if r.final_decision == DecisionType.REJECT.value)
         manual = sum(1 for r in rows if r.final_decision == DecisionType.MANUAL_REVIEW.value)
-        verified_rows = [r for r in rows if r.outcome_status == "VERIFIED"]
-        acc_verified = (
-            round(sum(1 for f in fb_rows if f.decision_was_correct) / len(fb_rows), 4)
-            if fb_rows
-            else None
-        )
+        verified_count = sum(1 for r in rows if r.outcome_status == "VERIFIED")
+        acc_verified = round(sum(1 for ok in fb_rows if ok) / len(fb_rows), 4) if fb_rows else None
 
         risk_bins = [
             {"bucket": "0-20%", "count": sum(1 for r in rows if r.risk_probability < 0.2)},
@@ -520,11 +551,11 @@ class AuditRepository:
             avg_risk_probability=round(sum(r.risk_probability for r in rows) / total, 4),
             total_contradictions_detected=sum(r.contradiction_count for r in rows),
             total_policy_violations=sum(r.policy_fail_count for r in rows),
-            verified_outcomes_count=len(verified_rows),
-            outcome_verification_rate=round(len(verified_rows) / total, 4),
+            verified_outcomes_count=verified_count,
+            outcome_verification_rate=round(verified_count / total, 4),
             decision_accuracy_on_verified=acc_verified,
             audit_integrity_valid=integrity.chain_valid,
-            recent_decisions=self.list_decisions(db, limit=12, workspace_type=workspace_type, demo_db=demo_db),
+            recent_decisions=self.list_decisions(db, limit=12, workspace_type=ws, demo_db=demo_db),
             decision_distribution=[
                 {"name": "APPROVE", "value": approved},
                 {"name": "REJECT", "value": rejected},

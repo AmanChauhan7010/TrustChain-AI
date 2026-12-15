@@ -33,19 +33,30 @@ logger = get_logger(__name__)
 
 
 def _seed_initial_demo_decisions() -> None:
-    """Evaluate demo scenarios into the isolated demo database without touching live audit logs."""
+    """Evaluate representative real BPI 2019 & demo cases into the isolated demo database."""
     db = DemoSessionLocal()
     try:
         count = db.query(DecisionRecordORM).count()
         if count > 0:
             return
-        for cid in ["DEMO-001", "DEMO-002", "DEMO-003", "DEMO-004", "DEMO-005", "DEMO-006"]:
+        # Seed 4 diverse real BPI Challenge 2019 cases first, then 6 sandbox demo scenarios
+        bpi_summaries = case_loader.list_cases(limit=80, include_synthetic=False, environment="real_world")
+        picked_bpi: list[str] = []
+        seen_cats: set[str] = set()
+        for s in bpi_summaries:
+            tag_key = f"{s.item_category}:{s.expected_decision}"
+            if tag_key not in seen_cats:
+                picked_bpi.append(s.case_id)
+                seen_cats.add(tag_key)
+            if len(picked_bpi) >= 4:
+                break
+        for cid in picked_bpi + ["DEMO-001", "DEMO-002", "DEMO-003", "DEMO-004", "DEMO-005", "DEMO-006"]:
             case = case_loader.get_case(cid)
             if case is None:
                 continue
             rec = orchestrator.evaluate(case=case, previous_record_hash="EPHEMERAL")
             repo.persist_chained_decision(db, rec)
-        logger.info("Seeded initial 6 live-evaluated demonstration decisions into isolated demo DB.")
+        logger.info("Seeded %d initial real BPI 2019 + demo decisions into isolated non-live DB.", len(picked_bpi) + 6)
     except Exception as exc:
         logger.warning(f"Initial demo seeding warning: {exc}")
     finally:

@@ -53,8 +53,9 @@ export const NewDecisionPage: React.FC<{
   onOpenIntelligence: (id: string) => void;
 }> = ({ preselectCaseId, onEvaluated, onOpenIntelligence }) => {
   const [sourceTab, setSourceTab] = useState<"upload" | "benchmark">(preselectCaseId ? "benchmark" : "upload");
+  const [caseEnv, setCaseEnv] = useState<"real_world" | "synthetic_testing">("real_world");
   const [cases, setCases] = useState<CaseSummary[]>([]);
-  const [selectedCaseId, setSelectedCaseId] = useState<string>(preselectCaseId || "DEMO-001");
+  const [selectedCaseId, setSelectedCaseId] = useState<string>(preselectCaseId || "");
   const [selectedFiles, setSelectedFiles] = useState<Record<string, File | null>>({});
   const [uploadResult, setUploadResult] = useState<DocumentBundleUploadResponse | null>(null);
   const [faultMode, setFaultMode] = useState("");
@@ -72,11 +73,24 @@ export const NewDecisionPage: React.FC<{
   const [ovMgrApproval, setOvMgrApproval] = useState<boolean>(false);
 
   useEffect(() => {
-    api.getCases(30).then(setCases).catch(() => {});
-  }, []);
+    api
+      .getCases(60, caseEnv)
+      .then((list) => {
+        setCases(list);
+        if (list.length > 0 && (!selectedCaseId || !list.some((c) => c.case_id === selectedCaseId))) {
+          setSelectedCaseId(list[0].case_id);
+        }
+      })
+      .catch(() => {});
+  }, [caseEnv]);
 
   useEffect(() => {
     if (preselectCaseId) {
+      if (preselectCaseId.startsWith("DEMO-") || preselectCaseId.startsWith("SYN-")) {
+        setCaseEnv("synthetic_testing");
+      } else if (preselectCaseId.startsWith("BPI-")) {
+        setCaseEnv("real_world");
+      }
       setSelectedCaseId(preselectCaseId);
       setSourceTab("benchmark");
     }
@@ -325,7 +339,7 @@ export const NewDecisionPage: React.FC<{
             sourceTab === "benchmark" ? "bg-white text-[#0F172A] shadow-2xs" : "text-[#64748B] hover:text-[#0F172A]"
           }`}
         >
-          2. Select Benchmark / Demo Scenario
+          2. Real BPI 2019 & Sandbox Scenarios
         </button>
       </div>
 
@@ -475,8 +489,34 @@ export const NewDecisionPage: React.FC<{
             </SectionCard>
           ) : (
             <SectionCard
-              title="Curated Enterprise Scenarios"
-              subtitle="Pre-loaded audit scenarios demonstrating policy enforcement, NLI contradictions, and missing evidence"
+              title={caseEnv === "real_world" ? "Real-World BPI Challenge 2019 Procurement Traces" : "Synthetic Testing Sandbox"}
+              subtitle={
+                caseEnv === "real_world"
+                  ? "Held-out SAP procurement cases (EUR, 3-way/2-way/Consignment, non-fabricated fields)"
+                  : "Controlled edge cases for fault injection, NLI contradiction, and missing evidence regression"
+              }
+              rightAction={
+                <div className="inline-flex bg-[#F1F5F9] p-0.5 rounded-lg border border-[#E2E8F0] text-[11px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setCaseEnv("real_world")}
+                    className={`px-2.5 py-1 rounded-md transition-colors ${
+                      caseEnv === "real_world" ? "bg-white text-[#2563EB] shadow-2xs" : "text-[#64748B]"
+                    }`}
+                  >
+                    Real BPI 2019
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCaseEnv("synthetic_testing")}
+                    className={`px-2.5 py-1 rounded-md transition-colors ${
+                      caseEnv === "synthetic_testing" ? "bg-white text-[#0F172A] shadow-2xs" : "text-[#64748B]"
+                    }`}
+                  >
+                    Synthetic Sandbox
+                  </button>
+                </div>
+              }
             >
               <div className="space-y-3">
                 <select
@@ -492,13 +532,26 @@ export const NewDecisionPage: React.FC<{
                 </select>
 
                 {caseDetail && (
-                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs space-y-1.5">
-                    <div className="font-semibold text-[#0F172A]">{caseDetail.title}</div>
+                  <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-[#0F172A]">{caseDetail.title}</span>
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
+                          caseDetail.data_origin === "real_bpi2019"
+                            ? "bg-blue-50 text-[#2563EB] border-blue-200"
+                            : "bg-slate-100 text-[#475569] border-slate-200"
+                        }`}
+                      >
+                        {caseDetail.data_origin === "real_bpi2019" ? "Real Data · BPI 2019" : "Synthetic Sandbox"}
+                      </span>
+                    </div>
                     <p className="text-[#475569]">{caseDetail.description}</p>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px]">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px]">
                       <div>
                         <span className="text-[#64748B]">Invoice:</span>{" "}
-                        <span className="font-semibold">{caseDetail.invoice.invoice_amount.toLocaleString()}</span>
+                        <span className="font-semibold">
+                          {caseDetail.invoice.currency || "EUR"} {caseDetail.invoice.invoice_amount.toLocaleString()}
+                        </span>
                       </div>
                       <div>
                         <span className="text-[#64748B]">PO Cap:</span>{" "}
@@ -520,6 +573,26 @@ export const NewDecisionPage: React.FC<{
                         </span>
                       </div>
                     </div>
+                    {Array.isArray(caseDetail.process_context?.pre_cutoff_timeline) &&
+                      (caseDetail.process_context.pre_cutoff_timeline as Record<string, unknown>[]).length > 0 && (
+                        <div className="pt-2 border-t border-[#E2E8F0]">
+                          <div className="text-[11px] font-semibold text-[#475569] mb-1">
+                            Pre-Cutoff SAP Process Events (Zero Future Leakage)
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {(caseDetail.process_context.pre_cutoff_timeline as Record<string, unknown>[]).map(
+                              (ev, i) => (
+                                <span
+                                  key={i}
+                                  className="px-1.5 py-0.5 rounded bg-white border border-[#E2E8F0] text-[10px] text-[#334155]"
+                                >
+                                  #{String(ev.seq)} {String(ev.activity)}
+                                </span>
+                              )
+                            )}
+                          </div>
+                        </div>
+                      )}
                   </div>
                 )}
 

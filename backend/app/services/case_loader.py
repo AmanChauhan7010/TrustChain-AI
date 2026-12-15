@@ -22,46 +22,72 @@ from backend.app.schemas import (
 
 
 class CaseLoader:
-    """Loads demonstration scenarios and synthetic relational cases on demand."""
+    """Loads real BPI Challenge 2019 cases alongside isolated synthetic/demo scenarios."""
 
     def __init__(self) -> None:
         self.settings = get_settings()
 
-    def list_cases(self, limit: int = 50, include_synthetic: bool = True) -> list[CaseSummary]:
+    @staticmethod
+    def _to_summary(c: CaseBundle) -> CaseSummary:
+        pc = c.process_context or {}
+        return CaseSummary(
+            case_id=c.case_id,
+            title=c.title,
+            scenario_tag=c.scenario_tag,
+            data_origin=c.data_origin,
+            workspace_type=c.workspace_type,
+            invoice_id=c.invoice.invoice_id,
+            vendor_id=c.invoice.vendor_id,
+            invoice_amount=c.invoice.invoice_amount,
+            currency=c.invoice.currency or "EUR",
+            expected_decision=c.expected_decision,
+            item_category=pc.get("item_category"),
+            spend_area=pc.get("spend_area"),
+            description=c.description,
+        )
+
+    def list_cases(
+        self,
+        limit: int = 80,
+        include_synthetic: bool = True,
+        environment: str | None = None,
+    ) -> list[CaseSummary]:
+        env = (environment or "all").strip().lower()
         summaries: list[CaseSummary] = []
-        for c in self._load_demo_cases():
-            summaries.append(
-                CaseSummary(
-                    case_id=c.case_id,
-                    title=c.title,
-                    scenario_tag=c.scenario_tag,
-                    invoice_id=c.invoice.invoice_id,
-                    vendor_id=c.invoice.vendor_id,
-                    invoice_amount=c.invoice.invoice_amount,
-                    currency=c.invoice.currency,
-                    expected_decision=c.expected_decision,
-                    description=c.description,
-                )
-            )
+
+        if env == "real_world":
+            # Strictly real BPI Challenge 2019 cases; never silently fall back to synthetic data.
+            for c in self._load_bpi2019_cases()[:limit]:
+                summaries.append(self._to_summary(c))
+            return summaries
+
+        if env in {"synthetic_testing", "demo", "synthetic"}:
+            for c in self._load_demo_cases():
+                summaries.append(self._to_summary(c))
+            if include_synthetic and len(summaries) < limit:
+                for c in self._load_synthetic_sample(limit=limit - len(summaries)):
+                    summaries.append(self._to_summary(c))
+            return summaries[:limit]
+
+        # Default "all": Real BPI 2019 primary procurement cases + interactive demo scenarios
+        bpi_cases = self._load_bpi2019_cases()
+        demo_cases = self._load_demo_cases()
+        bpi_quota = max(0, limit - len(demo_cases))
+        for c in bpi_cases[:bpi_quota]:
+            summaries.append(self._to_summary(c))
+        for c in demo_cases:
+            summaries.append(self._to_summary(c))
         if include_synthetic and len(summaries) < limit:
-            remaining = limit - len(summaries)
-            for c in self._load_synthetic_sample(limit=remaining):
-                summaries.append(
-                    CaseSummary(
-                        case_id=c.case_id,
-                        title=c.title,
-                        scenario_tag=c.scenario_tag,
-                        invoice_id=c.invoice.invoice_id,
-                        vendor_id=c.invoice.vendor_id,
-                        invoice_amount=c.invoice.invoice_amount,
-                        currency=c.invoice.currency,
-                        expected_decision=c.expected_decision,
-                        description=c.description,
-                    )
-                )
+            for c in self._load_synthetic_sample(limit=limit - len(summaries)):
+                summaries.append(self._to_summary(c))
         return summaries[:limit]
 
     def get_case(self, case_id: str) -> Optional[CaseBundle]:
+        if case_id.startswith("BPI-"):
+            for c in self._load_bpi2019_cases():
+                if c.case_id == case_id:
+                    return c
+            return None
         for c in self._load_demo_cases():
             if c.case_id == case_id:
                 return c
@@ -69,6 +95,45 @@ class CaseLoader:
             inv_id = case_id.replace("SYN-", "", 1)
             return self._load_synthetic_by_invoice_id(inv_id)
         return self._load_synthetic_by_invoice_id(case_id)
+
+    @lru_cache(maxsize=2)
+    def _load_bpi2019_cases_cached(self, path_str: str) -> list[CaseBundle]:
+        from pathlib import Path
+
+        bpi_file = Path(path_str)
+        if not bpi_file.exists():
+            return []
+        raw = json.loads(bpi_file.read_text(encoding="utf-8"))
+        bundles: list[CaseBundle] = []
+        for item in raw:
+            b = CaseBundle(**item)
+            b.is_synthetic = False
+            b.data_origin = "real_bpi2019"
+            b.workspace_type = "real_world"
+            if b.vendor:
+                b.vendor.is_independently_verified = True
+                b.vendor.source_document_id = b.vendor.source_document_id or f"BPI2019-VND-{b.vendor.vendor_id}"
+            if b.purchase_order:
+                b.purchase_order.is_independently_verified = True
+                b.purchase_order.source_document_id = b.purchase_order.source_document_id or f"BPI2019-{b.purchase_order.purchase_order_id}"
+            if b.delivery_receipt:
+                b.delivery_receipt.is_independently_verified = True
+                b.delivery_receipt.source_document_id = b.delivery_receipt.source_document_id or f"BPI2019-{b.delivery_receipt.delivery_id}"
+            if b.manager_approval and b.manager_approval.manager_approval_present:
+                b.manager_approval.is_independently_verified = True
+                b.manager_approval.source_document_id = b.manager_approval.source_document_id or f"BPI2019-{b.manager_approval.approval_id}"
+            bundles.append(b)
+        return bundles
+
+    def _load_bpi2019_cases(self) -> list[CaseBundle]:
+        bpi_file = self.settings.DATA_DIR / "bpi_2019" / "bpi2019_cases.json"
+        return [c.model_copy(deep=True) for c in self._load_bpi2019_cases_cached(str(bpi_file))]
+
+    def get_bpi_dataset_summary(self) -> dict:
+        summary_file = self.settings.DATA_DIR / "bpi_2019" / "bpi2019_dataset_summary.json"
+        if not summary_file.exists():
+            return {}
+        return json.loads(summary_file.read_text(encoding="utf-8"))
 
     def _load_demo_cases(self) -> list[CaseBundle]:
         demo_file = self.settings.DEMO_CASES_DIR / "demo_cases.json"
@@ -78,6 +143,8 @@ class CaseLoader:
         bundles = []
         for item in raw:
             b = CaseBundle(**item)
+            b.is_synthetic = True
+            b.data_origin = "synthetic_sandbox"
             b.workspace_type = "demo"
             if b.vendor:
                 b.vendor.is_independently_verified = True

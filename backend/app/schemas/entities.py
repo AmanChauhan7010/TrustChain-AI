@@ -120,6 +120,7 @@ class CaseBundle(BaseModel):
     scenario_tag: str = "standard"
     description: str = ""
     is_synthetic: bool = True
+    data_origin: str = "synthetic_sandbox"  # "real_bpi2019" | "synthetic_sandbox" | "user_uploaded"
     workspace_type: str = "demo"  # "demo" | "live" | "external"
     invoice: InvoiceRecord
     vendor: Optional[VendorRecord] = None
@@ -127,6 +128,7 @@ class CaseBundle(BaseModel):
     delivery_receipt: Optional[DeliveryReceiptRecord] = None
     manager_approval: Optional[ManagerApprovalRecord] = None
     historical_payments_count: int = 0
+    process_context: dict[str, Any] = Field(default_factory=dict)
     unstructured_documents: list[dict[str, Any]] = Field(default_factory=list)
     document_conflicts: list[dict[str, Any]] = Field(default_factory=list)
     expected_decision: Optional[str] = None
@@ -138,11 +140,15 @@ class CaseSummary(BaseModel):
     case_id: str
     title: str
     scenario_tag: str
+    data_origin: str = "synthetic_sandbox"
+    workspace_type: str = "demo"
     invoice_id: str
     vendor_id: str
     invoice_amount: float
     currency: str
     expected_decision: Optional[str] = None
+    item_category: Optional[str] = None
+    spend_area: Optional[str] = None
     description: str = ""
 
 

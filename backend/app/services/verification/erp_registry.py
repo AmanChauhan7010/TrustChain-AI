@@ -95,6 +95,20 @@ class TrustedERPLedger:
         if apr_path.exists():
             for row in pd.read_csv(apr_path).to_dict(orient="records"):
                 self._approvals[str(row["invoice_id"])] = row
+        bpi_master = self.settings.DATA_DIR / "bpi_2019" / "bpi2019_vendor_master.json"
+        if bpi_master.exists():
+            try:
+                raw = json.loads(bpi_master.read_text(encoding="utf-8"))
+                for vid, row in (raw.get("vendors") or {}).items():
+                    self._vendors.setdefault(str(vid), dict(row))
+                for poid, row in (raw.get("purchase_orders") or {}).items():
+                    self._pos.setdefault(str(poid), dict(row))
+                for _, row in (raw.get("delivery_receipts") or {}).items():
+                    did = str(row.get("delivery_id") or "")
+                    if did:
+                        self._deliveries.setdefault(did, dict(row))
+            except Exception:
+                pass
         self._loaded = True
 
     def sanitize_and_authenticate_client_bundle(self, case: CaseBundle) -> tuple[CaseBundle, dict[str, Any]]:
@@ -271,15 +285,27 @@ class TrustedERPLedger:
                 ("vendor_risk_indicators", "vendor_risk_indicators", "risk_list"),
             ]
             no_mismatch, _ = _verify_record_fields(v, v.vendor_id, erp_v, "ERP_VENDOR_MASTER", v_specs)
+            is_bpi_vendor = v.vendor_id.startswith("vendorID_") or cloned.data_origin == "real_bpi2019"
             required_v = (
-                "registration_status",
-                "verified_bank_account",
-                "registered_bank_account",
-                "vendor_age_days",
-                "historical_transaction_count",
-                "historical_dispute_rate",
-                "historical_invalid_invoice_rate",
-                "average_invoice_amount",
+                (
+                    "registration_status",
+                    "vendor_age_days",
+                    "historical_transaction_count",
+                    "historical_dispute_rate",
+                    "historical_invalid_invoice_rate",
+                    "average_invoice_amount",
+                )
+                if is_bpi_vendor and _is_missing(erp_v.get("verified_bank_account"))
+                else (
+                    "registration_status",
+                    "verified_bank_account",
+                    "registered_bank_account",
+                    "vendor_age_days",
+                    "historical_transaction_count",
+                    "historical_dispute_rate",
+                    "historical_invalid_invoice_rate",
+                    "average_invoice_amount",
+                )
             )
             if no_mismatch and all(v.verified_fields.get(k) is True for k in required_v):
                 v.is_independently_verified = True

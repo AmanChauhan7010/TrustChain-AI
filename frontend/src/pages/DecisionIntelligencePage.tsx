@@ -146,6 +146,23 @@ export const DecisionIntelligencePage: React.FC<{
               <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-[#475569] font-medium">
                 Schema v{record.hash_schema_version || "2.0"}
               </span>
+              <span
+                className={`text-xs px-2 py-0.5 rounded font-semibold border ${
+                  record.workspace_type === "real_world"
+                    ? "bg-blue-50 text-[#2563EB] border-blue-200"
+                    : record.workspace_type === "live"
+                    ? "bg-emerald-50 text-[#15803D] border-emerald-200"
+                    : "bg-slate-100 text-[#475569] border-slate-200"
+                }`}
+              >
+                {record.workspace_type === "real_world"
+                  ? "Real BPI Challenge 2019"
+                  : record.workspace_type === "live"
+                  ? "User-Submitted Live"
+                  : record.workspace_type === "simulation"
+                  ? "Simulation Sandbox"
+                  : "Synthetic Testing Sandbox"}
+              </span>
             </div>
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <DecisionBadge decision={record.final_decision} size="lg" />

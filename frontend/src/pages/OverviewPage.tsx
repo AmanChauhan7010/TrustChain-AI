@@ -21,6 +21,7 @@ export const OverviewPage: React.FC<{
   onNavigateNew: () => void;
 }> = ({ workspaceFilter, refreshTick = 0, onSelectDecision, onNavigateNew }) => {
   const [metrics, setMetrics] = useState<MetricsOverview | null>(null);
+  const [datasetMeta, setDatasetMeta] = useState<Record<string, any> | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<"ALL" | DecisionType>("ALL");
@@ -28,10 +29,13 @@ export const OverviewPage: React.FC<{
 
   useEffect(() => {
     setLoading(true);
-    api
-      .getMetrics(workspaceFilter)
-      .then((d) => {
+    Promise.all([
+      api.getMetrics(workspaceFilter),
+      api.getDatasetSummary().catch(() => null),
+    ])
+      .then(([d, ds]) => {
         setMetrics(d);
+        if (ds) setDatasetMeta(ds);
         setErr(null);
       })
       .catch((e) => setErr(e.message))
@@ -80,8 +84,39 @@ export const OverviewPage: React.FC<{
   const autoRate =
     metrics.total_decisions > 0 ? ((1 - metrics.manual_review_rate) * 100).toFixed(1) : "0.0";
 
+  const bpiSummary = (datasetMeta?.summary || {}) as Record<string, any>;
+
   return (
     <div className="space-y-6">
+      {/* Real-World Dataset Provenance Banner */}
+      {bpiSummary.total_traces && (
+        <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#2563EB] border border-blue-200 font-semibold">
+              BPI Challenge 2019 (CC BY 4.0)
+            </span>
+            <span className="text-[#475569]">
+              Primary training & evaluation corpus:{" "}
+              <strong className="text-[#0F172A] tabular-nums">
+                {Number(bpiSummary.total_traces).toLocaleString()}
+              </strong>{" "}
+              SAP PO line items ·{" "}
+              <strong className="text-[#0F172A] tabular-nums">
+                {Number(bpiSummary.total_events).toLocaleString()}
+              </strong>{" "}
+              events ·{" "}
+              <strong className="text-[#0F172A] tabular-nums">
+                {Number(bpiSummary.unique_vendors).toLocaleString()}
+              </strong>{" "}
+              vendors
+            </span>
+          </div>
+          <span className="font-mono-code text-[11px] text-[#64748B]">
+            DOI: 10.4121/uuid:d06aff4b · Active Model: XGBoost-Isotonic
+          </span>
+        </div>
+      )}
+
       {/* 4 Primary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
@@ -277,7 +312,26 @@ export const OverviewPage: React.FC<{
                       {d.decision_id}
                     </td>
                     <td className="py-3 pr-4">
-                      <div className="font-semibold text-[#0F172A]">{d.invoice_id}</div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-semibold text-[#0F172A]">{d.invoice_id}</span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+                            d.workspace_type === "real_world"
+                              ? "bg-blue-50 text-[#2563EB] border-blue-200"
+                              : d.workspace_type === "live"
+                              ? "bg-emerald-50 text-[#15803D] border-emerald-200"
+                              : "bg-slate-100 text-[#475569] border-slate-200"
+                          }`}
+                        >
+                          {d.workspace_type === "real_world"
+                            ? "BPI 2019"
+                            : d.workspace_type === "live"
+                            ? "Live"
+                            : d.workspace_type === "simulation"
+                            ? "What-If"
+                            : "Sandbox"}
+                        </span>
+                      </div>
                       <div className="text-[11px] text-[#64748B]">{d.case_id}</div>
                     </td>
                     <td className="py-3 pr-4 text-[#475569]">{d.vendor_id}</td>

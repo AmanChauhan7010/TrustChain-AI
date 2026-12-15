@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import relationship
 
 from backend.app.database.session import Base
@@ -46,6 +46,11 @@ class DecisionRecordORM(Base):
     previous_record_hash = Column(String(128), nullable=False)
     record_json = Column(Text, nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
+
+    __table_args__ = (
+        Index("ix_dec_ws_id", "workspace_type", "id"),
+        Index("ix_dec_ws_final", "workspace_type", "final_decision"),
+    )
 
     feedback_items = relationship("FeedbackRecordORM", back_populates="decision", cascade="all, delete-orphan")
 

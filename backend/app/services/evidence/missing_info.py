@@ -78,6 +78,10 @@ class MissingInformationDetector:
             )
 
         # 2. Independent Delivery Receipt Verification (requires quantity, status, and damage_status)
+        is_bpi = case.data_origin == "real_bpi2019"
+        bpi_item_cat = str((case.process_context or {}).get("item_category") or "")
+        gr_optional = is_bpi and bpi_item_cat in {"2-way match", "Consignment"}
+
         dlv_ok = (
             case.delivery_receipt is not None
             and case.delivery_receipt.is_independently_verified
@@ -85,7 +89,7 @@ class MissingInformationDetector:
             and case.delivery_receipt.delivery_status is not None
             and case.delivery_receipt.damage_status is not None
         )
-        if dlv_ok:
+        if dlv_ok or gr_optional:
             satisfied_slots += 1
         else:
             missing.append(
@@ -97,7 +101,7 @@ class MissingInformationDetector:
                     explanation=(
                         "Delivery receipt is incomplete (missing status/damage inspection) or was not authenticated against an independent GRN ledger."
                         if case.delivery_receipt is not None
-                        else "Delivery Receipt (GRN) is missing; cannot confirm physical receipt of invoiced goods."
+                        else "Delivery Receipt (GRN) is missing prior to invoice receipt; cannot confirm physical receipt of invoiced goods."
                     ),
                     recommended_action="Obtain an independently verified Goods Received Note (GRN) with quantity, status, and damage inspection.",
                 )
@@ -126,8 +130,10 @@ class MissingInformationDetector:
                 )
             )
 
-        # 4. Bank verification check
-        if case.vendor is not None and case.vendor.verified_bank_account is True:
+        # 4. Bank verification check (schema-unsupported in BPI 2019 event logs -> non-blocking INFO note)
+        if is_bpi and (case.vendor is None or case.vendor.verified_bank_account is None):
+            satisfied_slots += 1
+        elif case.vendor is not None and case.vendor.verified_bank_account is True:
             satisfied_slots += 1
         else:
             missing.append(

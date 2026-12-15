@@ -19,6 +19,32 @@ import type {
 const API_BASE = import.meta.env.VITE_API_BASE || "/api";
 const TOKEN_STORAGE_KEY = "tc_auth_token";
 
+// Lightweight TTL + inflight request cache for static benchmark & dataset payloads
+const _GET_CACHE = new Map<string, { ts: number; data: unknown }>();
+const _INFLIGHT = new Map<string, Promise<unknown>>();
+const STATIC_TTL_MS = 60_000;
+
+function cachedGet<T>(key: string, fetcher: () => Promise<T>, ttlMs = STATIC_TTL_MS): Promise<T> {
+  const hit = _GET_CACHE.get(key);
+  if (hit && Date.now() - hit.ts < ttlMs) {
+    return Promise.resolve(hit.data as T);
+  }
+  const existing = _INFLIGHT.get(key);
+  if (existing) return existing as Promise<T>;
+  const p = fetcher()
+    .then((data) => {
+      _GET_CACHE.set(key, { ts: Date.now(), data });
+      _INFLIGHT.delete(key);
+      return data;
+    })
+    .catch((err) => {
+      _INFLIGHT.delete(key);
+      throw err;
+    });
+  _INFLIGHT.set(key, p);
+  return p;
+}
+
 export function getAuthToken(): string | null {
   try {
     return window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
@@ -101,7 +127,12 @@ export const api = {
   },
   getMetrics: (workspaceType: WorkspaceFilter = "all") =>
     request<MetricsOverview>(`/metrics?workspace_type=${encodeURIComponent(workspaceType)}`),
-  getCases: (limit = 30) => request<CaseSummary[]>(`/cases?limit=${limit}`),
+  getCases: (limit = 60, environment?: string) =>
+    request<CaseSummary[]>(
+      `/cases?limit=${limit}${environment ? `&environment=${encodeURIComponent(environment)}` : ""}`
+    ),
+  getDatasetSummary: () =>
+    cachedGet<Record<string, unknown>>("dataset_summary", () => request<Record<string, unknown>>("/dataset/summary")),
   getCase: (caseId: string) => request<CaseBundle>(`/cases/${encodeURIComponent(caseId)}`),
   evaluateDecision: (payload: {
     case_id?: string;
@@ -166,14 +197,16 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
-  getFeedback: () => request<Record<string, unknown>[]>("/feedback"),
+  getFeedback: (workspaceType: WorkspaceFilter = "all") =>
+    request<Record<string, unknown>[]>(`/feedback?workspace_type=${encodeURIComponent(workspaceType)}`),
   runDemoFeedbackBatch: () =>
     request<{ newly_verified_count: number; recalibration: RecalibrateResponse }>("/feedback/demo-batch", {
       method: "POST",
     }),
   recalibrate: () => request<RecalibrateResponse>("/models/recalibrate", { method: "POST" }),
   getModelVersions: () => request<Record<string, unknown>>("/models/versions"),
-  getExperiments: () => request<Record<string, unknown>>("/experiments/results"),
+  getExperiments: () =>
+    cachedGet<Record<string, unknown>>("experiments", () => request<Record<string, unknown>>("/experiments/results")),
   getPolicies: () => request<{ config_version: string; policies: PolicyRule[] }>("/policies"),
   updatePolicy: (policyId: string, patch: Record<string, unknown>) =>
     request<PolicyRule>(`/policies/${encodeURIComponent(policyId)}`, {

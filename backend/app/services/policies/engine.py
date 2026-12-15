@@ -118,6 +118,9 @@ class PolicyValidationEngine:
                 for rule in self.get_active_policies()
             ]
 
+        is_bpi = case.data_origin == "real_bpi2019"
+        bpi_item_cat = str((case.process_context or {}).get("item_category") or "")
+
         results: list[PolicyEvaluationResult] = []
         for rule in self.get_active_policies():
             ev_ids: list[str] = []
@@ -127,6 +130,40 @@ class PolicyValidationEngine:
                     ev_ids.extend(ev_ids_by_field[req])
                 if fields.get(req) is None:
                     missing.append(req)
+
+            if is_bpi and rule.policy_id in {"POL-007", "POL-013"}:
+                results.append(
+                    PolicyEvaluationResult(
+                        policy_id=rule.policy_id,
+                        policy_name=rule.policy_name,
+                        version=rule.version,
+                        status=PolicyStatus.NOT_APPLICABLE,
+                        severity=rule.severity,
+                        is_hard_block=False,
+                        recommended_action="PROCEED",
+                        explanation=f"{rule.explanation} [Not applicable: field unavailable in BPI Challenge 2019 SAP event log schema — not fabricated.]",
+                        evidence_ids=list(dict.fromkeys(ev_ids)),
+                        missing_fields=[],
+                    )
+                )
+                continue
+
+            if is_bpi and rule.policy_id in {"POL-006", "POL-011"} and bpi_item_cat in {"2-way match", "Consignment"}:
+                results.append(
+                    PolicyEvaluationResult(
+                        policy_id=rule.policy_id,
+                        policy_name=rule.policy_name,
+                        version=rule.version,
+                        status=PolicyStatus.NOT_APPLICABLE,
+                        severity=rule.severity,
+                        is_hard_block=False,
+                        recommended_action="PROCEED",
+                        explanation=f"{rule.explanation} [Not applicable for SAP category '{bpi_item_cat}' — Goods Receipt not mandatory before IR.]",
+                        evidence_ids=list(dict.fromkeys(ev_ids)),
+                        missing_fields=[],
+                    )
+                )
+                continue
 
             status, detail = self._evaluate_condition(rule.condition, fields, missing)
             # Independent-verification gate: a self-asserted PO ID without verified PO evidence

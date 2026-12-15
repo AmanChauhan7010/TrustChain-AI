@@ -20,6 +20,11 @@ frontend/dist/
 .env
 backend/uploads/
 data/uploads/
+data/raw/
+data/processed/
+*.xes
+*.xes.gz
+*.parquet
 backups/
 *.zip
 

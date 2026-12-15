@@ -3,12 +3,13 @@ import { AlertCircle, CheckCircle2, Play, RefreshCw, ShieldCheck, XCircle } from
 import { Bar, BarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api";
 import { DecisionBadge, SectionCard } from "../components/Badges";
-import type { DecisionSummary, DecisionType, RecalibrateResponse } from "../types";
+import type { DecisionSummary, DecisionType, RecalibrateResponse, WorkspaceFilter } from "../types";
 
 export const OutcomeFeedbackPage: React.FC<{
   selectedDecisionId: string | null;
+  workspaceFilter: WorkspaceFilter;
   onSelectDecision: (id: string) => void;
-}> = ({ selectedDecisionId, onSelectDecision }) => {
+}> = ({ selectedDecisionId, workspaceFilter, onSelectDecision }) => {
   const [decisions, setDecisions] = useState<DecisionSummary[]>([]);
   const [feedbackList, setFeedbackList] = useState<Record<string, unknown>[]>([]);
   const [targetId, setTargetId] = useState<string>(selectedDecisionId || "");
@@ -22,15 +23,17 @@ export const OutcomeFeedbackPage: React.FC<{
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    const [decs, fbs] = await Promise.all([api.getDecisions(100, "all"), api.getFeedback()]);
+    const [decs, fbs] = await Promise.all([api.getDecisions(100, workspaceFilter), api.getFeedback(workspaceFilter)]);
     setDecisions(decs);
     setFeedbackList(fbs);
-    if (!targetId && decs.length > 0) setTargetId(decs[0].decision_id);
+    if ((!targetId || !decs.some((d) => d.decision_id === targetId)) && decs.length > 0) {
+      setTargetId(decs[0].decision_id);
+    }
   };
 
   useEffect(() => {
     load();
-  }, []);
+  }, [workspaceFilter]);
 
   useEffect(() => {
     if (selectedDecisionId) setTargetId(selectedDecisionId);

@@ -1,16 +1,20 @@
 export type DecisionType = "APPROVE" | "REJECT" | "MANUAL_REVIEW";
 export type PolicyStatus = "PASS" | "FAIL" | "UNKNOWN" | "NOT_APPLICABLE";
-export type WorkspaceFilter = "all" | "demo" | "live";
+export type WorkspaceFilter = "all" | "real_world" | "demo" | "live";
 
 export interface CaseSummary {
   case_id: string;
   title: string;
   scenario_tag: string;
+  data_origin?: string;
+  workspace_type?: string;
   invoice_id: string;
   vendor_id: string;
   invoice_amount: number;
   currency: string;
   expected_decision?: string | null;
+  item_category?: string | null;
+  spend_area?: string | null;
   description: string;
 }
 
@@ -20,7 +24,9 @@ export interface CaseBundle {
   scenario_tag: string;
   description: string;
   is_synthetic: boolean;
+  data_origin?: string;
   workspace_type?: string;
+  process_context?: Record<string, unknown>;
   invoice: {
     invoice_id: string;
     vendor_id: string;

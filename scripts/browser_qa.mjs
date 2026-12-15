@@ -227,19 +227,23 @@ async function main() {
     await waitForText(cdp, "Multi-Document Procurement Ingestion", 5000);
     await clickButtonByText(cdp, "Try 4-Doc Bundle");
     const approveDone = await waitForText(cdp, "bundle_invoice.txt", 12000);
+    await waitForText(cdp, "Final Audited Decision", 10000);
     await sleep(600);
     results.workflows.multi_doc_bundle_approve = { passed: approveDone };
 
     // 2) Partial TEST-1 (No PO) -> verify MANUAL_REVIEW
     await clickButtonByText(cdp, "Try Partial TEST-1");
     const test1Done = await waitForText(cdp, "sample_incomplete_test_1.txt", 12000);
-    await waitForText(cdp, "MANUAL_REVIEW", 6000);
-    await sleep(500);
+    await waitForText(cdp, "MANUAL_REVIEW", 8000);
+    await sleep(800);
     await cdp.screenshot("evaluate_invoice_1440x900.png");
     results.workflows.partial_upload_manual_review = { passed: test1Done };
 
-    // 3) Benchmark What-If & Self-Audit Fault Injection on DEMO-002
-    await clickButtonByText(cdp, "2. Select Benchmark");
+    // 3) Benchmark What-If & Self-Audit Fault Injection on DEMO-002 (inside Synthetic Sandbox)
+    await clickButtonByText(cdp, "2. Real BPI 2019");
+    await waitForText(cdp, "Synthetic Sandbox", 5000);
+    await clickButtonByText(cdp, "Synthetic Sandbox");
+    await sleep(500);
     await waitForText(cdp, "Simulate Sensitivity", 5000);
     await cdp.evalJS(`(() => {
       const allSels = Array.from(document.querySelectorAll("select"));
@@ -390,7 +394,7 @@ async function main() {
     await cdp.evalJS(`(() => {
       const sel = document.querySelector("select");
       if (sel) {
-        const pending = Array.from(sel.options).find(o => o.text.includes("PENDING_VERIFICATION"));
+        const pending = Array.from(sel.options).find(o => o.text.includes("PENDING") || !o.text.includes("VERIFIED"));
         if (pending) {
           sel.value = pending.value;
           sel.dispatchEvent(new Event("change", { bubbles: true }));

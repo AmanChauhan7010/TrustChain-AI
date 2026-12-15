@@ -1,8 +1,8 @@
 {
-  "tau_approve": 0.06,
-  "tau_reject": 0.6,
-  "tau_conf": 0.8,
-  "selected_on": "validation_split",
+  "tau_approve": 0.14,
+  "tau_reject": 0.55,
+  "tau_conf": 0.86,
+  "selected_on": "bpi2019_validation_split_2018_07",
   "cost_matrix": {
     "approve_invalid": 10.0,
     "reject_valid": 4.0,

@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 30,
-      "includeFiles": "{backend/**,configs/**,models/**,data/demo_cases/**,data/synthetic/**,data/external/dataset_registry.json,reports/metrics/**,reports/figures/**}"
+      "includeFiles": "{backend/**,configs/**,models/**,data/bpi_2019/**,data/demo_cases/**,data/synthetic/**,data/external/dataset_registry.json,reports/metrics/**,reports/figures/**}"
     }
   },
   "rewrites": [

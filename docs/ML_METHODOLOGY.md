@@ -1,14 +1,26 @@
-# TrustChain AI — Machine Learning & Experimental Methodology
+# TrustChain AI — Machine Learning & Experimental Methodology (`BPI Challenge 2019`)
 
-> **Synthetic Data Disclaimer:** Internal training and locked final evaluations use seeded synthetic procurement simulations (`seed=42` development, `seed=202612` locked final eval). External benchmarks (`DevLCodes/three-way-matching-dataset` and `stanfordnlp/snli`) are reported strictly separately.
+> **Real-World Data Provenance:** Primary training, validation, probability calibration, untouched testing, and chronological feedback verification use **BPI Challenge 2019** (DOI: `10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1`, CC BY 4.0). Target models post-invoice-receipt **procurement non-compliance / reconciliation risk** rather than fabricated fraud labels. Archived historical synthetic results remain separated under `historical_synthetic_benchmark`.
 
-## 1. Dataset Engineering & Anti-Leakage
-- **Development Set (`data/synthetic/`, `seed=42`):** 400 vendors, 10,000 invoices, 9,895 POs, 9,896 deliveries, 6,875 approvals, 13,702 payments, 10,000 outcomes (`8.62%` invalid rate, `1.35%` fraud rate), 1,200 NLI text pairs.
-- **Locked Final Evaluation Set (`data/locked_final_eval/`, `seed=202612`):** Generated once *after* all feature engineering, model weights, and validation thresholds were frozen (`4,000` records, final `600` chronological tail evaluated).
-- **Anti-Leakage:** Chronological timestamps (`2024-01-01` to `2026-06-20`), pre-invoice vendor running stats, hidden latent factors discarded before CSV serialization.
+## 1. Real-World Data Engineering & Anti-Leakage
+- **Full Corpus (`BPI_Challenge_2019.xes`):** `251,734` traces, `1,595,923` events across `76,349` Purchasing Documents and `1,975` vendors (`211,379` traces contain `Record Invoice Receipt`).
+- **Temporal Decision Cutoff:** Prediction features are extracted strictly up to (`seq <= cutoff_seq`) the first `Record Invoice Receipt`. Future cancellations, payment blocks, price/quantity amendments, and clearings (`seq > cutoff_seq`) define the non-circular outcome target.
+- **30-Day Lagged Vendor History & PO-Grouped Splits:** Vendor transaction count/average amount use strictly prior arrivals (`ir_ts < now`); prior vendor dispute/non-compliance/rework rates use only outcomes >=30 days old (`ir_ts <= now - 30d`). Splits (`train: 86,706`, `validation: 19,160`, `calibration: 19,582`, `test: 20,044`, `feedback_stream: 18,146`) are grouped strictly by `purchasing_document` (`0` overlapping POs).
 
-## 2. Feature Engineering & Cost-Sensitive Model Selection
-28 deterministic shared features ([features.py](../backend/app/ml/features.py)), including interaction terms (`amount_x_dispute_interaction`, `new_vendor_spike`, `elevated_vendor_mild_overbill`, `unverified_bank_x_amount`, `vendor_risk_composite`).
+## 2. Model Selection, Calibration & Untouched Test Results (`n=20,044`)
+39 unified shared features ([features.py](../backend/app/ml/features.py)) trained via `train_bpi2019_models.py`:
+- **Logistic Regression (Val-tuned):** PR-AUC `0.6339`, ROC-AUC `0.8590`, F1 `0.4050`, Brier `0.1038`, ECE `0.2374`.
+- **Random Forest (Val-tuned):** PR-AUC `0.6601`, ROC-AUC `0.8770`, F1 `0.6527`, Brier `0.0526`, ECE `0.1515`.
+- **Selected Primary (`XGBoost + Isotonic`):** PR-AUC `0.6525` (`0.6679` uncalibrated), ROC-AUC `0.8642`, **Precision `0.9703`**, Recall `0.5337`, F1 `0.6886`, **Brier `0.0236`**, **ECE `0.0027`**, Latency `0.00053 ms/sample`.
+- **Confidence Meta-Calibrator (`conf-v3.0.0-bpi2019`):** Out-of-fold PO-grouped calibration (`tau_approve=0.14`, `tau_reject=0.55`, `tau_conf=0.86`), test **Brier `0.0172`**, **ECE `0.0029`**.
+- **Operational Test Comparison (`n=20,044`):**
+  - `ML-Only Baseline`: Coverage `99.67%`, Sel. Acc `97.61%`, **FA/Bad `44.42%` (`462`)**
+  - `Rule-Only Baseline`: Coverage `89.95%`, Sel. Acc `98.17%`, FA/Bad `30.00%` (`312`)
+  - **TrustChain Full BPI 2019:** Coverage `89.77%`, **Sel. Acc `98.18%`**, **FA/Bad `29.62%` (`308`)**, False Reject **`0.11%`**
+
+---
+
+## Historical Pre-Migration Synthetic Reference (`seed=42` / `seed=202612`)
 
 ### Validation & Dev-Test Comparison (`seed=42`, `n=1,500` per split)
 - **Validation Selection (PR-AUC):** Logistic Regression (`0.6100`) > XGBoost (`0.5746`) > Random Forest (`0.5502`).

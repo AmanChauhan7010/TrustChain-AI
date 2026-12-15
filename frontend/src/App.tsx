@@ -327,23 +327,30 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Workspace Filter (All / Demo / Live) */}
+            {/* Workspace Filter (All / BPI 2019 / Sandbox / Live) */}
             <div
               className="hidden sm:inline-flex items-center bg-[#F1F5F9] p-0.5 rounded-lg border border-[#E2E8F0] text-xs"
-              title="Filter records by workspace origin"
+              title="Filter records by dataset & workspace environment"
             >
-              {(["all", "demo", "live"] as WorkspaceFilter[]).map((w) => (
+              {(
+                [
+                  { id: "all", label: "All" },
+                  { id: "real_world", label: "BPI 2019" },
+                  { id: "demo", label: "Sandbox" },
+                  { id: "live", label: "Live" },
+                ] as { id: WorkspaceFilter; label: string }[]
+              ).map((w) => (
                 <button
-                  key={w}
+                  key={w.id}
                   type="button"
-                  onClick={() => setWorkspaceFilter(w)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium capitalize transition-colors ${
-                    workspaceFilter === w
+                  onClick={() => setWorkspaceFilter(w.id)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+                    workspaceFilter === w.id
                       ? "bg-white text-[#0F172A] shadow-2xs"
                       : "text-[#64748B] hover:text-[#0F172A]"
                   }`}
                 >
-                  {w}
+                  {w.label}
                 </button>
               ))}
             </div>
@@ -461,6 +468,7 @@ export default function App() {
           {page === "feedback" && (
             <OutcomeFeedbackPage
               selectedDecisionId={selectedDecisionId}
+              workspaceFilter={workspaceFilter}
               onSelectDecision={setSelectedDecisionId}
             />
           )}

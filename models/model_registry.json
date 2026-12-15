@@ -1,10 +1,11 @@
 {
   "active_risk_model": "risk_model_v1.joblib",
   "active_confidence_model": "confidence_model_v1.joblib",
-  "dataset_version": "synthetic_enterprise_v2.0",
+  "dataset_version": "bpi_challenge_2019_v1.0",
+  "target_definition": "Post-Invoice-Receipt Procurement Non-Compliance / Reconciliation Risk",
   "artifact_checksums": {
-    "risk_model_v1.joblib": "8add02f46e105bf6e9d13ab3337da160c1a036046698e352a7c4b2563e7da58b",
-    "confidence_model_v1.joblib": "16c5a49d668642a25aac125d23fecfdd0d639d061352a95ece441608867faeca"
+    "risk_model_v1.joblib": "9ad5c6147beafa359d61a824997a540faf12cb5c59cb1f7eaacd72580086456a",
+    "confidence_model_v1.joblib": "9296d2949c4cd9a1ad8857232385195d93830998ce651759a9e3d5bc2b22e47a"
   },
   "feature_schemas": {
     "risk_features": [
@@ -35,7 +36,18 @@
       "new_vendor_spike",
       "elevated_vendor_mild_overbill",
       "unverified_bank_x_amount",
-      "vendor_risk_composite"
+      "vendor_risk_composite",
+      "is_three_way_after_gr",
+      "is_three_way_before_gr",
+      "gr_based_inv_verif_flag",
+      "pre_price_change_count",
+      "pre_qty_change_count",
+      "pre_po_to_ir_days",
+      "pre_gr_to_ir_days",
+      "pre_event_count",
+      "has_srm_approval",
+      "has_debit_memo",
+      "vendor_prior_rework_rate"
     ],
     "confidence_features": [
       "base_risk_prob",
@@ -57,10 +69,90 @@
   },
   "history": [
     {
+      "version": "risk-v3.0.0-bpi2019",
+      "type": "risk_prediction",
+      "dataset": "BPI Challenge 2019 (145,492 settled PO items)",
+      "algorithm": "xgboost + isotonic",
+      "status": "ACTIVE",
+      "metrics": {
+        "precision": 0.9703,
+        "recall": 0.5337,
+        "f1": 0.6886,
+        "roc_auc": 0.8642,
+        "pr_auc": 0.6525,
+        "brier_score": 0.0236,
+        "ece": 0.0027,
+        "avg_inference_ms_per_sample": 0.00053,
+        "confusion_matrix": [
+          [
+            18987,
+            17
+          ],
+          [
+            485,
+            555
+          ]
+        ]
+      },
+      "trained_at": "2026-12-15T06:45:08.440541+00:00"
+    },
+    {
+      "version": "conf-v3.0.0-bpi2019",
+      "type": "confidence_calibration",
+      "dataset": "BPI Challenge 2019",
+      "algorithm": "logistic_regression_meta_calibrator",
+      "status": "ACTIVE",
+      "metrics": {
+        "brier_score": 0.0172,
+        "ece": 0.0029
+      },
+      "trained_at": "2026-12-15T06:45:08.440541+00:00"
+    },
+    {
+      "version": "risk-v3.0.0-bpi2019",
+      "type": "risk_prediction",
+      "dataset": "BPI Challenge 2019 (145,492 settled PO items)",
+      "algorithm": "xgboost + isotonic",
+      "status": "ARCHIVED_SYNTHETIC_V2",
+      "metrics": {
+        "precision": 0.9703,
+        "recall": 0.5337,
+        "f1": 0.6886,
+        "roc_auc": 0.8642,
+        "pr_auc": 0.6525,
+        "brier_score": 0.0236,
+        "ece": 0.0027,
+        "avg_inference_ms_per_sample": 0.00053,
+        "confusion_matrix": [
+          [
+            18987,
+            17
+          ],
+          [
+            485,
+            555
+          ]
+        ]
+      },
+      "trained_at": "2026-12-15T06:44:34.168790+00:00"
+    },
+    {
+      "version": "conf-v3.0.0-bpi2019",
+      "type": "confidence_calibration",
+      "dataset": "BPI Challenge 2019",
+      "algorithm": "logistic_regression_meta_calibrator",
+      "status": "ARCHIVED_SYNTHETIC_V2",
+      "metrics": {
+        "brier_score": 0.0188,
+        "ece": 0.0041
+      },
+      "trained_at": "2026-12-15T06:44:34.168790+00:00"
+    },
+    {
       "version": "risk-v2.0.0",
       "type": "risk_prediction",
       "algorithm": "logistic_regression + sigmoid",
-      "status": "ACTIVE",
+      "status": "ARCHIVED_SYNTHETIC_V2",
       "metrics": {
         "precision": 0.8235,
         "recall": 0.4828,
@@ -87,7 +179,7 @@
       "version": "conf-v2.0.0",
       "type": "confidence_calibration",
       "algorithm": "logistic_regression_meta_calibrator",
-      "status": "ACTIVE",
+      "status": "ARCHIVED_SYNTHETIC_V2",
       "metrics": {
         "brier_score": 0.0325,
         "ece": 0.0189

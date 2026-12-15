@@ -1,0 +1,90 @@
+{
+  "dataset": "BPI Challenge 2019",
+  "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "license": "CC BY 4.0",
+  "authors": "Boudewijn van Dongen (Eindhoven University of Technology)",
+  "total_traces": 251734,
+  "total_events": 1595923,
+  "invoiced_po_items": 211379,
+  "uninvoiced_po_items": 40355,
+  "unique_vendors": 1975,
+  "unique_purchasing_documents": 76349,
+  "curated_runtime_cases": 177,
+  "target_definition": "Post-Invoice-Receipt SAP Procurement Non-Compliance / Reconciliation Anomaly (post-IR cancellation of invoice/GR, post-IR PO price/qty rework, post-IR payment block/PO deletion, post-IR net-worth drift >5%, or 3-way clearing without GR). No confirmed fraud labels exist in BPI 2019.",
+  "split_summary": {
+    "calibration": {
+      "rows": 19582,
+      "unique_purchasing_documents": 5117,
+      "unique_vendors": 742,
+      "non_compliance_count": 848,
+      "non_compliance_rate": 0.0433,
+      "clear_rate": 0.9867,
+      "min_ir_ts": "2018-02-02T08:08:00.000Z",
+      "max_ir_ts": "2018-08-31T16:14:00.000Z"
+    },
+    "feedback_stream": {
+      "rows": 18146,
+      "unique_purchasing_documents": 5239,
+      "unique_vendors": 814,
+      "non_compliance_count": 731,
+      "non_compliance_rate": 0.0403,
+      "clear_rate": 0.876,
+      "min_ir_ts": "2018-01-04T16:07:00.000Z",
+      "max_ir_ts": "2018-10-31T16:53:00.000Z"
+    },
+    "right_censored_tail": {
+      "rows": 47741,
+      "unique_purchasing_documents": 13095,
+      "unique_vendors": 1183,
+      "non_compliance_count": 1550,
+      "non_compliance_rate": 0.0325,
+      "clear_rate": 0.4794,
+      "min_ir_ts": "2018-01-05T12:34:00.000Z",
+      "max_ir_ts": "2019-01-18T13:34:00.000Z"
+    },
+    "test": {
+      "rows": 20044,
+      "unique_purchasing_documents": 6055,
+      "unique_vendors": 848,
+      "non_compliance_count": 1040,
+      "non_compliance_rate": 0.0519,
+      "clear_rate": 0.9856,
+      "min_ir_ts": "2018-01-18T11:39:00.000Z",
+      "max_ir_ts": "2018-09-28T15:50:00.000Z"
+    },
+    "train": {
+      "rows": 86706,
+      "unique_purchasing_documents": 26052,
+      "unique_vendors": 1467,
+      "non_compliance_count": 5434,
+      "non_compliance_rate": 0.0627,
+      "clear_rate": 0.997,
+      "min_ir_ts": "2018-01-03T09:36:00.000Z",
+      "max_ir_ts": "2018-06-30T12:52:00.000Z"
+    },
+    "validation": {
+      "rows": 19160,
+      "unique_purchasing_documents": 5516,
+      "unique_vendors": 899,
+      "non_compliance_count": 1078,
+      "non_compliance_rate": 0.0563,
+      "clear_rate": 0.9904,
+      "min_ir_ts": "2018-01-04T09:04:00.000Z",
+      "max_ir_ts": "2018-07-31T15:46:00.000Z"
+    }
+  },
+  "item_category_distribution": {
+    "3-way match, invoice before GR": 221010,
+    "3-way match, invoice after GR": 15182,
+    "Consignment": 14498,
+    "2-way match": 1044
+  },
+  "outcome_distribution_invoiced": {
+    "COMPLIANT_SETTLED": 200698,
+    "POST_IR_REVERSAL_CANCELLATION": 6203,
+    "POST_IR_PRICE_QTY_REWORK": 2869,
+    "POST_IR_VALUE_DRIFT": 1341,
+    "POST_IR_BLOCK_OR_DELETION": 204,
+    "CLEARED_WITHOUT_GR": 64
+  }
+}

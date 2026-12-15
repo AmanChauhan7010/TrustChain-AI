@@ -43,9 +43,34 @@ export const ModelPerformancePage: React.FC = () => {
   const fi = data.fault_injection_benchmark || {};
   const ext = data.external_and_nli_benchmarks || {};
   const fb = data.feedback_learning_report || {};
+  const bpiSummary = data.bpi2019_dataset_summary || {};
+  const sysCompEntries = Object.entries(ev.system_comparison || {});
+  const histSynRows = Array.isArray(ev.historical_synthetic_benchmark)
+    ? ev.historical_synthetic_benchmark
+    : ev.historical_synthetic_benchmark?.baseline_comparison || [];
 
   return (
     <div className="space-y-6">
+      <div className="bg-white border border-[#E2E8F0] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div>
+          <span className="font-semibold text-[#0F172A]">Primary Benchmark Corpus: </span>
+          <span className="text-[#2563EB] font-semibold">
+            {ev.dataset || tr.dataset || "BPI Challenge 2019"}
+          </span>
+          {bpiSummary.total_traces && (
+            <span className="text-[#64748B]">
+              {" "}
+              · {Number(bpiSummary.total_traces).toLocaleString()} total traces ·{" "}
+              {Number(bpiSummary.total_events).toLocaleString()} events ·{" "}
+              {bpiSummary.license || "CC BY 4.0"}
+            </span>
+          )}
+        </div>
+        <span className="text-[11px] text-[#64748B]">
+          Target: Procurement Non-Compliance / Reconciliation Risk (Grouped by Purchasing Document)
+        </span>
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
         {TABS.map((t) => (
           <button
@@ -67,13 +92,15 @@ export const ModelPerformancePage: React.FC = () => {
         <div className="space-y-6">
           <SectionCard
             title={`Held-Out Test Model Comparison (Selected: ${tr.selected_model || "-"} + ${tr.calibration_method || "-"})`}
-            subtitle="Strictly split chronological Train / Validation / Calibration / Dev-Test"
+            subtitle={`Chronological & PO-grouped splits on BPI Challenge 2019 (Train ${tr.split_sizes?.train?.toLocaleString() || "-"}, Val ${tr.split_sizes?.validation?.toLocaleString() || "-"}, Cal ${tr.split_sizes?.calibration?.toLocaleString() || "-"}, Test ${tr.split_sizes?.test?.toLocaleString() || "-"})`}
           >
             <div className="overflow-x-auto -mx-5 px-5">
               <table className="w-full text-left text-xs border-collapse tabular-nums">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] text-[#64748B] uppercase text-[11px]">
                     <th className="py-2 pr-4">Model Variant</th>
+                    <th className="py-2 pr-4">Precision</th>
+                    <th className="py-2 pr-4">Recall</th>
                     <th className="py-2 pr-4">PR-AUC</th>
                     <th className="py-2 pr-4">ROC-AUC</th>
                     <th className="py-2 pr-4">F1</th>
@@ -86,7 +113,9 @@ export const ModelPerformancePage: React.FC = () => {
                   {Object.entries(tr.test_model_comparison || {}).map(([name, m]: [string, any]) => (
                     <tr key={name} className="hover:bg-[#F8FAFC]">
                       <td className="py-2.5 pr-4 font-semibold text-[#0F172A]">{name}</td>
-                      <td className="py-2.5 pr-4">{m.pr_auc}</td>
+                      <td className="py-2.5 pr-4">{m.precision}</td>
+                      <td className="py-2.5 pr-4">{m.recall}</td>
+                      <td className="py-2.5 pr-4 font-semibold text-[#2563EB]">{m.pr_auc}</td>
                       <td className="py-2.5 pr-4">{m.roc_auc}</td>
                       <td className="py-2.5 pr-4">{m.f1}</td>
                       <td className="py-2.5 pr-4">{m.brier_score}</td>
@@ -100,17 +129,17 @@ export const ModelPerformancePage: React.FC = () => {
           </SectionCard>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <SectionCard title="ROC & Precision-Recall Curves">
+            <SectionCard title="Global SHAP Feature Importance (BPI 2019 Test)">
               <img
-                src={`${api.baseUrl}/experiments/figures/roc_pr_curves.png`}
-                alt="ROC and PR curves"
+                src={`${api.baseUrl}/experiments/figures/bpi2019_shap_importance.png`}
+                alt="BPI 2019 SHAP importance"
                 className="w-full rounded-lg border border-[#E2E8F0]"
               />
             </SectionCard>
-            <SectionCard title="Risk-Coverage & Global SHAP Importance">
+            <SectionCard title="Untouched Test Confusion Matrix">
               <img
-                src={`${api.baseUrl}/experiments/figures/risk_coverage_shap.png`}
-                alt="Risk Coverage and SHAP"
+                src={`${api.baseUrl}/experiments/figures/bpi2019_confusion_matrix.png`}
+                alt="BPI 2019 Confusion Matrix"
                 className="w-full rounded-lg border border-[#E2E8F0]"
               />
             </SectionCard>
@@ -119,71 +148,106 @@ export const ModelPerformancePage: React.FC = () => {
       )}
 
       {tab === "baselines" && (
-        <SectionCard
-          title="Locked Final Evaluation (Independent Seed = 202612)"
-          subtitle="Includes matched automation coverage comparison and dual False Approval denominators"
-        >
-          <div className="overflow-x-auto -mx-5 px-5">
-            <table className="w-full text-left text-xs border-collapse tabular-nums">
-              <thead>
-                <tr className="border-b border-[#E2E8F0] text-[#64748B] uppercase text-[11px]">
-                  <th className="py-2 pr-4">System</th>
-                  <th className="py-2 pr-4">Coverage</th>
-                  <th className="py-2 pr-4">Sel. Acc (95% CI)</th>
-                  <th className="py-2 pr-4">FA / Invalid</th>
-                  <th className="py-2 pr-4">FA / Approved</th>
-                  <th className="py-2 pr-4">Policy Violation</th>
-                  <th className="py-2">Latency p95</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
-                {(ev.baseline_comparison || []).map((b: any) => (
-                  <tr key={b.system} className="hover:bg-[#F8FAFC]">
-                    <td className="py-2.5 pr-4 font-semibold text-[#0F172A]">{b.system}</td>
-                    <td className="py-2.5 pr-4">{(b.automation_coverage * 100).toFixed(1)}%</td>
-                    <td className="py-2.5 pr-4">
-                      {(b.selective_decision_accuracy * 100).toFixed(2)}%{" "}
-                      <span className="text-[11px] text-[#64748B]">
-                        [{(b.selective_accuracy_95ci?.[0] * 100).toFixed(1)}–{(b.selective_accuracy_95ci?.[1] * 100).toFixed(1)}%]
-                      </span>
-                    </td>
-                    <td className="py-2.5 pr-4 font-semibold">{(b.false_approval_per_invalid * 100).toFixed(2)}%</td>
-                    <td className="py-2.5 pr-4">{(b.false_approval_per_approved * 100).toFixed(2)}%</td>
-                    <td className="py-2.5 pr-4">{(b.policy_violation_rate * 100).toFixed(2)}%</td>
-                    <td className="py-2.5">{b.p95_latency_ms} ms</td>
+        <div className="space-y-6">
+          <SectionCard
+            title="Real-World Operational System Comparison (BPI Challenge 2019 Test Split)"
+            subtitle={`Validation-selected operating point: tau_approve=${ev.operating_thresholds?.tau_approve ?? "-"}, tau_reject=${ev.operating_thresholds?.tau_reject ?? "-"}, tau_conf=${ev.operating_thresholds?.tau_conf ?? "-"}`}
+          >
+            <div className="overflow-x-auto -mx-5 px-5">
+              <table className="w-full text-left text-xs border-collapse tabular-nums">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] text-[#64748B] uppercase text-[11px]">
+                    <th className="py-2 pr-4">System Mode</th>
+                    <th className="py-2 pr-4">Coverage</th>
+                    <th className="py-2 pr-4">Sel. Accuracy</th>
+                    <th className="py-2 pr-4">FA / Non-Compliant</th>
+                    <th className="py-2 pr-4">FA / Approved</th>
+                    <th className="py-2 pr-4">False Reject</th>
+                    <th className="py-2">Exp. Cost</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </SectionCard>
+                </thead>
+                <tbody className="divide-y divide-[#F1F5F9]">
+                  {sysCompEntries.map(([name, b]: [string, any]) => (
+                    <tr key={name} className="hover:bg-[#F8FAFC]">
+                      <td className="py-2.5 pr-4 font-semibold text-[#0F172A]">
+                        {name.replace(/_/g, " ")}
+                      </td>
+                      <td className="py-2.5 pr-4">{((b.automation_coverage ?? 0) * 100).toFixed(2)}%</td>
+                      <td className="py-2.5 pr-4 font-semibold text-[#15803D]">
+                        {((b.selective_accuracy ?? 0) * 100).toFixed(2)}%
+                      </td>
+                      <td className="py-2.5 pr-4 font-semibold">
+                        {((b.false_approval_rate_of_bad ?? 0) * 100).toFixed(2)}% ({b.false_approval_count ?? 0})
+                      </td>
+                      <td className="py-2.5 pr-4">{((b.false_approval_rate_of_approved ?? 0) * 100).toFixed(2)}%</td>
+                      <td className="py-2.5 pr-4">{((b.false_rejection_rate_of_good ?? 0) * 100).toFixed(2)}%</td>
+                      <td className="py-2.5">{b.expected_cost_per_case}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </SectionCard>
+
+          {histSynRows.length > 0 && (
+            <SectionCard
+              title="Historical Synthetic Benchmark Reference (Archived Pre-Migration Baseline)"
+              subtitle="Reported separately from BPI Challenge 2019 real-world results to preserve scientific fairness"
+            >
+              <div className="overflow-x-auto -mx-5 px-5">
+                <table className="w-full text-left text-xs border-collapse tabular-nums">
+                  <thead>
+                    <tr className="border-b border-[#E2E8F0] text-[#64748B] uppercase text-[11px]">
+                      <th className="py-2 pr-4">System</th>
+                      <th className="py-2 pr-4">Coverage</th>
+                      <th className="py-2 pr-4">Sel. Acc</th>
+                      <th className="py-2 pr-4">FA / Invalid</th>
+                      <th className="py-2">Latency p95</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F1F5F9]">
+                    {histSynRows.map((b: any) => (
+                      <tr key={b.system}>
+                        <td className="py-2 pr-4 font-medium">{b.system}</td>
+                        <td className="py-2 pr-4">{((b.automation_coverage ?? 0) * 100).toFixed(1)}%</td>
+                        <td className="py-2 pr-4">{((b.selective_decision_accuracy ?? 0) * 100).toFixed(2)}%</td>
+                        <td className="py-2 pr-4">{((b.false_approval_per_invalid ?? 0) * 100).toFixed(2)}%</td>
+                        <td className="py-2">{b.p95_latency_ms} ms</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </SectionCard>
+          )}
+        </div>
       )}
 
       {tab === "calibration" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <SectionCard
-            title={`Calibrated Decision Confidence (${tr.confidence_model_evaluation?.version || "conf-v2.0.0"})`}
-            subtitle={`Brier: ${tr.confidence_model_evaluation?.brier_score} · ECE: ${tr.confidence_model_evaluation?.ece} (automated decisions, out-of-fold)`}
+            title="Calibrated Decision Confidence (conf-v3.0.0-bpi2019)"
+            subtitle={`Test Brier: ${tr.confidence_calibration?.brier_score ?? ev.confidence_calibration?.brier_score ?? "-"} · ECE: ${tr.confidence_calibration?.ece ?? ev.confidence_calibration?.ece ?? "-"}`}
           >
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={tr.confidence_model_evaluation?.risk_coverage_curve || []}>
+                <LineChart data={ev.risk_coverage_curve || tr.risk_coverage_curve || []}>
                   <XAxis
                     dataKey="coverage"
                     tickFormatter={(v) => `${Math.round(v * 100)}%`}
                     tick={{ fill: "#475569", fontSize: 11 }}
                   />
-                  <YAxis domain={[0.85, 1.0]} tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} tick={{ fill: "#64748B", fontSize: 11 }} />
+                  <YAxis domain={[0.9, 1.0]} tickFormatter={(v) => `${(v * 100).toFixed(1)}%`} tick={{ fill: "#64748B", fontSize: 11 }} />
                   <Tooltip formatter={(val: any) => `${(Number(val) * 100).toFixed(2)}%`} />
                   <Line type="monotone" dataKey="selective_accuracy" stroke="#2563EB" strokeWidth={2.5} dot={{ r: 4 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </SectionCard>
-          <SectionCard title="Reliability Calibration Diagrams">
+          <SectionCard title="BPI 2019 Reliability Calibration Curve">
             <img
-              src={`${api.baseUrl}/experiments/figures/calibration_curves.png`}
-              alt="Calibration curves"
+              src={`${api.baseUrl}/experiments/figures/bpi2019_calibration_curve.png`}
+              alt="BPI 2019 Calibration curve"
               className="w-full rounded-lg border border-[#E2E8F0]"
             />
           </SectionCard>
@@ -370,8 +434,41 @@ export const ModelPerformancePage: React.FC = () => {
       )}
 
       {tab === "feedback" && (
-        <SectionCard title="Validation-Gated Feedback Learning Report">
+        <SectionCard
+          title="Chronological BPI 2019 Feedback Stream & Validation Gates"
+          subtitle={fb.dataset || "Chronological post-deployment recalibration verification"}
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            {fb.chronological_evaluation && (
+              <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2 md:col-span-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#0F172A]">
+                    BPI Challenge 2019 (Oct 2018 Feedback Batch: {fb.chronological_evaluation.feedback_batch_cases?.toLocaleString()} cases → Future Eval: {fb.chronological_evaluation.future_eval_cases?.toLocaleString()} cases)
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#ECFDF5] text-[#15803D] font-bold border border-[#BBF7D0]">
+                    {fb.chronological_evaluation.safety_gate_decision}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                  <div>
+                    <span className="text-[#64748B]">Brier Score:</span>{" "}
+                    <strong>{fb.chronological_evaluation.before_update?.brier_score} → {fb.chronological_evaluation.after_update?.brier_score}</strong>
+                  </div>
+                  <div>
+                    <span className="text-[#64748B]">Selective Acc:</span>{" "}
+                    <strong>{((fb.chronological_evaluation.after_update?.selective_accuracy ?? 0) * 100).toFixed(2)}%</strong>
+                  </div>
+                  <div>
+                    <span className="text-[#64748B]">FA / Bad:</span>{" "}
+                    <strong>{((fb.chronological_evaluation.after_update?.false_approval_rate_of_bad ?? 0) * 100).toFixed(2)}%</strong>
+                  </div>
+                  <div>
+                    <span className="text-[#64748B]">Coverage:</span>{" "}
+                    <strong>{((fb.chronological_evaluation.after_update?.automation_coverage ?? 0) * 100).toFixed(2)}%</strong>
+                  </div>
+                </div>
+              </div>
+            )}
             {[fb.stationary_feedback_evaluation, fb.miscalibrated_recovery_evaluation]
               .filter(Boolean)
               .map((stage: any) => (

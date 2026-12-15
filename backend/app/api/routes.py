@@ -390,9 +390,26 @@ async def upload_document_bundle(
 def list_cases(
     limit: int = Query(default=40, ge=1, le=200),
     include_synthetic: bool = Query(default=True),
+    environment: Optional[str] = Query(default=None),
     _user: AuthUser = Depends(require_roles("analyst", "auditor", "admin")),
 ) -> list[CaseSummary]:
-    return case_loader.list_cases(limit=limit, include_synthetic=include_synthetic)
+    return case_loader.list_cases(limit=limit, include_synthetic=include_synthetic, environment=environment)
+
+
+@router.get("/dataset/summary")
+def get_dataset_summary(
+    _user: AuthUser = Depends(require_roles("analyst", "auditor", "admin")),
+) -> dict[str, Any]:
+    """Return authoritative BPI Challenge 2019 dataset provenance, split counts, and EDA stats."""
+    settings = get_settings()
+    summary = case_loader.get_bpi_dataset_summary()
+    eda_path = settings.REPORTS_DIR / "metrics" / "bpi2019_eda.json"
+    eda = json.loads(eda_path.read_text(encoding="utf-8")) if eda_path.exists() else {}
+    return {
+        "primary_dataset": "BPI Challenge 2019",
+        "summary": summary,
+        "eda": eda,
+    }
 
 
 @router.get("/cases/{case_id}", response_model=CaseBundle)
@@ -434,7 +451,8 @@ def evaluate_decision(
             detail="Provide either a valid 'case_id' or a complete 'case_bundle'.",
         )
 
-    is_synthetic_or_demo = bool(case.is_synthetic or case.case_id.upper().startswith("DEMO-"))
+    is_synthetic_or_demo = bool(case.is_synthetic or case.case_id.upper().startswith("DEMO-") or case.case_id.upper().startswith("SYN-"))
+    is_real_bpi = bool(case.data_origin == "real_bpi2019" or case.case_id.upper().startswith("BPI-"))
     if request.workspace_type == "live" and is_synthetic_or_demo:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -444,10 +462,16 @@ def evaluate_decision(
     # Server-side authoritative workspace routing (never trust client labels for live/demo isolation)
     if is_synthetic_or_demo:
         base_workspace = "demo"
+    elif is_real_bpi:
+        base_workspace = "real_world"
     elif is_client_bundle:
         base_workspace = "live" if request.workspace_type not in {"demo", "external"} else request.workspace_type
     else:
-        base_workspace = case.workspace_type if case.workspace_type in {"demo", "live", "external"} else "demo"
+        base_workspace = (
+            case.workspace_type
+            if case.workspace_type in {"demo", "live", "external", "real_world"}
+            else "demo"
+        )
 
     if request.inject_fault_mode:
         authoritative_workspace = "fault_injection"
@@ -623,13 +647,14 @@ def list_feedback(
     db: Session = Depends(get_db),
     demo_db: Session = Depends(get_demo_db),
 ) -> list[dict[str, Any]]:
+    ws = "demo" if workspace_type == "synthetic_testing" else workspace_type
     combined: list[dict[str, Any]] = []
-    if workspace_type in {None, "all", "live"}:
+    if ws in {None, "all", "live"}:
         combined.extend(repo.list_feedback(db, limit=limit))
-    if workspace_type in {None, "all", "demo", "simulation", "fault_injection"}:
+    if ws in {None, "all", "real_world", "demo", "simulation", "fault_injection"}:
         d_fb = repo.list_feedback(demo_db, limit=limit)
-        if workspace_type in {"demo", "simulation", "fault_injection"}:
-            d_fb = [f for f in d_fb if f.get("workspace_type") == workspace_type]
+        if ws in {"real_world", "demo", "simulation", "fault_injection"}:
+            d_fb = [f for f in d_fb if f.get("workspace_type") == ws]
         combined.extend(d_fb)
     combined.sort(key=lambda x: str(x.get("submitted_at", "")), reverse=True)
     return combined[:limit]
@@ -751,7 +776,10 @@ def reset_demo_workspace(
     demo_db.commit()
 
     seeded = 0
-    for summary in case_loader.list_cases(limit=8, include_synthetic=False):
+    # Seed 4 representative real BPI 2019 procurement cases + synthetic demo scenarios
+    bpi_list = case_loader.list_cases(limit=40, include_synthetic=False, environment="real_world")
+    demo_list = case_loader.list_cases(limit=6, include_synthetic=False, environment="synthetic_testing")
+    for summary in (bpi_list[:4] + demo_list[:6]):
         case = case_loader.get_case(summary.case_id)
         if case is None:
             continue
@@ -767,29 +795,47 @@ def reset_demo_workspace(
     }
 
 
+_EXPERIMENTS_CACHE: dict[str, Any] = {"mtime_key": None, "payload": None}
+
+
 @router.get("/experiments/results")
 def get_experiment_results(
     _user: AuthUser = Depends(require_roles("analyst", "auditor", "admin")),
 ) -> dict[str, Any]:
     settings = get_settings()
     metrics_dir = settings.REPORTS_DIR / "metrics"
-    out: dict[str, Any] = {}
-    for fname, key in [
+    file_specs = [
         ("training_report.json", "training_report"),
         ("evaluation_report.json", "evaluation_report"),
         ("fault_injection_benchmark.json", "fault_injection_benchmark"),
         ("external_and_nli_benchmarks.json", "external_and_nli_benchmarks"),
         ("feedback_learning_report.json", "feedback_learning_report"),
-    ]:
+        ("bpi2019_eda.json", "bpi2019_eda"),
+        ("bpi2019_feature_audit.json", "bpi2019_feature_audit"),
+    ]
+    mtime_sig = tuple(
+        (metrics_dir / fname).stat().st_mtime if (metrics_dir / fname).exists() else 0.0
+        for fname, _ in file_specs
+    )
+    if _EXPERIMENTS_CACHE["mtime_key"] == mtime_sig and _EXPERIMENTS_CACHE["payload"] is not None:
+        return _EXPERIMENTS_CACHE["payload"]
+
+    out: dict[str, Any] = {}
+    for fname, key in file_specs:
         p = metrics_dir / fname
         if p.exists():
             out[key] = json.loads(p.read_text(encoding="utf-8"))
+    bpi_sum = case_loader.get_bpi_dataset_summary()
+    if bpi_sum:
+        out["bpi2019_dataset_summary"] = bpi_sum
     reg_ext = settings.DATA_DIR / "external" / "dataset_registry.json"
     if reg_ext.exists():
         out["dataset_registry"] = json.loads(reg_ext.read_text(encoding="utf-8"))
     figures_dir = settings.REPORTS_DIR / "figures"
     if figures_dir.exists():
         out["figures"] = sorted([f.name for f in figures_dir.glob("*.png")])
+    _EXPERIMENTS_CACHE["mtime_key"] = mtime_sig
+    _EXPERIMENTS_CACHE["payload"] = out
     return out
 
 

@@ -1,0 +1,271 @@
+{
+  "dataset": "BPI Challenge 2019 (Untouched Test Split: 2018-09, n=20,044 PO items across 6,055 POs)",
+  "dataset_doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "evaluation_mode": "real_world_procurement_non_compliance",
+  "operating_thresholds": {
+    "tau_approve": 0.14,
+    "tau_reject": 0.55,
+    "tau_conf": 0.86,
+    "expected_cost": 0.3353,
+    "coverage": 0.8914,
+    "selective_accuracy": 0.9804,
+    "fa_per_non_compliant": 0.3043,
+    "fa_per_approved": 0.0194,
+    "fr_per_compliant": 0.0003
+  },
+  "system_comparison": {
+    "rule_only_baseline": {
+      "n_cases": 20044,
+      "approved_count": 17810,
+      "rejected_count": 219,
+      "manual_review_count": 2015,
+      "automation_coverage": 0.8995,
+      "manual_review_rate": 0.1005,
+      "selective_accuracy": 0.9817,
+      "false_approval_count": 312,
+      "false_approval_rate_of_bad": 0.3,
+      "false_approval_rate_of_approved": 0.0175,
+      "false_rejection_count": 18,
+      "false_rejection_rate_of_good": 0.0009,
+      "expected_cost_per_case": 0.31
+    },
+    "ml_only_baseline": {
+      "n_cases": 20044,
+      "approved_count": 19407,
+      "rejected_count": 571,
+      "manual_review_count": 66,
+      "automation_coverage": 0.9967,
+      "manual_review_rate": 0.0033,
+      "selective_accuracy": 0.9761,
+      "false_approval_count": 462,
+      "false_approval_rate_of_bad": 0.4442,
+      "false_approval_rate_of_approved": 0.0238,
+      "false_rejection_count": 16,
+      "false_rejection_rate_of_good": 0.0008,
+      "expected_cost_per_case": 0.2386
+    },
+    "trustchain_no_conf_abstention": {
+      "n_cases": 20044,
+      "approved_count": 17784,
+      "rejected_count": 221,
+      "manual_review_count": 2039,
+      "automation_coverage": 0.8983,
+      "manual_review_rate": 0.1017,
+      "selective_accuracy": 0.9818,
+      "false_approval_count": 308,
+      "false_approval_rate_of_bad": 0.2962,
+      "false_approval_rate_of_approved": 0.0173,
+      "false_rejection_count": 20,
+      "false_rejection_rate_of_good": 0.0011,
+      "expected_cost_per_case": 0.3102
+    },
+    "trustchain_full_bpi2019": {
+      "n_cases": 20044,
+      "approved_count": 17773,
+      "rejected_count": 221,
+      "manual_review_count": 2050,
+      "automation_coverage": 0.8977,
+      "manual_review_rate": 0.1023,
+      "selective_accuracy": 0.9818,
+      "false_approval_count": 308,
+      "false_approval_rate_of_bad": 0.2962,
+      "false_approval_rate_of_approved": 0.0173,
+      "false_rejection_count": 20,
+      "false_rejection_rate_of_good": 0.0011,
+      "expected_cost_per_case": 0.3111
+    }
+  },
+  "model_comparison": {
+    "logistic_regression": {
+      "precision": 0.2907,
+      "recall": 0.6673,
+      "f1": 0.405,
+      "roc_auc": 0.859,
+      "pr_auc": 0.6339,
+      "brier_score": 0.1038,
+      "ece": 0.2374,
+      "avg_inference_ms_per_sample": 7e-05,
+      "confusion_matrix": [
+        [
+          17311,
+          1693
+        ],
+        [
+          346,
+          694
+        ]
+      ]
+    },
+    "random_forest": {
+      "precision": 0.7649,
+      "recall": 0.5692,
+      "f1": 0.6527,
+      "roc_auc": 0.877,
+      "pr_auc": 0.6601,
+      "brier_score": 0.0526,
+      "ece": 0.1515,
+      "avg_inference_ms_per_sample": 0.00207,
+      "confusion_matrix": [
+        [
+          18822,
+          182
+        ],
+        [
+          448,
+          592
+        ]
+      ]
+    },
+    "xgboost": {
+      "precision": 0.7058,
+      "recall": 0.5837,
+      "f1": 0.6389,
+      "roc_auc": 0.8675,
+      "pr_auc": 0.6679,
+      "brier_score": 0.0327,
+      "ece": 0.0486,
+      "avg_inference_ms_per_sample": 0.0005,
+      "confusion_matrix": [
+        [
+          18751,
+          253
+        ],
+        [
+          433,
+          607
+        ]
+      ]
+    },
+    "xgboost_calibrated_isotonic": {
+      "precision": 0.9703,
+      "recall": 0.5337,
+      "f1": 0.6886,
+      "roc_auc": 0.8642,
+      "pr_auc": 0.6525,
+      "brier_score": 0.0236,
+      "ece": 0.0027,
+      "avg_inference_ms_per_sample": 0.00053,
+      "confusion_matrix": [
+        [
+          18987,
+          17
+        ],
+        [
+          485,
+          555
+        ]
+      ]
+    }
+  },
+  "confidence_calibration": {
+    "brier_score": 0.0172,
+    "ece": 0.0029
+  },
+  "risk_coverage_curve": [
+    {
+      "coverage": 0.2,
+      "selective_accuracy": 0.9942,
+      "selective_error_rate": 0.0058,
+      "min_confidence_at_coverage": 0.9903
+    },
+    {
+      "coverage": 0.4,
+      "selective_accuracy": 0.9935,
+      "selective_error_rate": 0.0065,
+      "min_confidence_at_coverage": 0.9895
+    },
+    {
+      "coverage": 0.6,
+      "selective_accuracy": 0.9919,
+      "selective_error_rate": 0.0081,
+      "min_confidence_at_coverage": 0.9871
+    },
+    {
+      "coverage": 0.7,
+      "selective_accuracy": 0.9913,
+      "selective_error_rate": 0.0087,
+      "min_confidence_at_coverage": 0.9852
+    },
+    {
+      "coverage": 0.8,
+      "selective_accuracy": 0.989,
+      "selective_error_rate": 0.011,
+      "min_confidence_at_coverage": 0.9831
+    },
+    {
+      "coverage": 0.9,
+      "selective_accuracy": 0.9865,
+      "selective_error_rate": 0.0135,
+      "min_confidence_at_coverage": 0.9759
+    },
+    {
+      "coverage": 1.0,
+      "selective_accuracy": 0.9818,
+      "selective_error_rate": 0.0182,
+      "min_confidence_at_coverage": 0.0004
+    }
+  ],
+  "historical_synthetic_benchmark": {
+    "rule_only_baseline": {
+      "n_cases": 20044,
+      "approved_count": 17810,
+      "rejected_count": 634,
+      "manual_review_count": 1600,
+      "automation_coverage": 0.9202,
+      "manual_review_rate": 0.0798,
+      "selective_accuracy": 0.9638,
+      "false_approval_count": 312,
+      "false_approval_rate_of_bad": 0.3,
+      "false_approval_rate_of_approved": 0.0175,
+      "false_rejection_count": 355,
+      "false_rejection_rate_of_good": 0.0187,
+      "expected_cost_per_case": 0.3462
+    },
+    "ml_only_baseline": {
+      "n_cases": 20044,
+      "approved_count": 19407,
+      "rejected_count": 563,
+      "manual_review_count": 74,
+      "automation_coverage": 0.9963,
+      "manual_review_rate": 0.0037,
+      "selective_accuracy": 0.9763,
+      "false_approval_count": 462,
+      "false_approval_rate_of_bad": 0.4442,
+      "false_approval_rate_of_approved": 0.0238,
+      "false_rejection_count": 12,
+      "false_rejection_rate_of_good": 0.0006,
+      "expected_cost_per_case": 0.2384
+    },
+    "trustchain_no_conf_abstention": {
+      "n_cases": 20044,
+      "approved_count": 17784,
+      "rejected_count": 635,
+      "manual_review_count": 1625,
+      "automation_coverage": 0.9189,
+      "manual_review_rate": 0.0811,
+      "selective_accuracy": 0.964,
+      "false_approval_count": 308,
+      "false_approval_rate_of_bad": 0.2962,
+      "false_approval_rate_of_approved": 0.0173,
+      "false_rejection_count": 356,
+      "false_rejection_rate_of_good": 0.0187,
+      "expected_cost_per_case": 0.3463
+    },
+    "trustchain_full_bpi2019": {
+      "n_cases": 20044,
+      "approved_count": 17784,
+      "rejected_count": 635,
+      "manual_review_count": 1625,
+      "automation_coverage": 0.9189,
+      "manual_review_rate": 0.0811,
+      "selective_accuracy": 0.964,
+      "false_approval_count": 308,
+      "false_approval_rate_of_bad": 0.2962,
+      "false_approval_rate_of_approved": 0.0173,
+      "false_rejection_count": 356,
+      "false_rejection_rate_of_good": 0.0187,
+      "expected_cost_per_case": 0.3463
+    }
+  },
+  "generated_at": "2026-12-15T06:45:08.440541+00:00"
+}

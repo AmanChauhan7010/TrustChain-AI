@@ -38,12 +38,24 @@ FEATURE_COLUMNS: list[str] = [
     "po_is_expired_or_cancelled",
     "high_value_no_mgr_approval",
     "damage_flag",
-    # Interaction & anomaly features (Priority 1)
+    # Interaction & anomaly features
     "amount_x_dispute_interaction",
     "new_vendor_spike",
     "elevated_vendor_mild_overbill",
     "unverified_bank_x_amount",
     "vendor_risk_composite",
+    # Real-world BPI 2019 SAP procurement process intelligence features
+    "is_three_way_after_gr",
+    "is_three_way_before_gr",
+    "gr_based_inv_verif_flag",
+    "pre_price_change_count",
+    "pre_qty_change_count",
+    "pre_po_to_ir_days",
+    "pre_gr_to_ir_days",
+    "pre_event_count",
+    "has_srm_approval",
+    "has_debit_memo",
+    "vendor_prior_rework_rate",
 ]
 
 
@@ -108,6 +120,8 @@ def extract_features_from_case(case: CaseBundle) -> dict[str, float]:
 
     new_v_spike = 1.0 if (v_age < 120.0 and amt_vs_avg > 1.8) else 0.0
     elevated_mild = 1.0 if (hist_disp > 0.22 and rel_diff > 0.015) else 0.0
+    pc = case.process_context or {}
+    item_cat = str(pc.get("item_category") or "")
 
     return {
         "log_invoice_amount": log_amt,
@@ -138,6 +152,18 @@ def extract_features_from_case(case: CaseBundle) -> dict[str, float]:
         "elevated_vendor_mild_overbill": elevated_mild,
         "unverified_bank_x_amount": (1.0 - verified_bank) * log_amt,
         "vendor_risk_composite": 0.5 * hist_disp + 0.5 * hist_inv_rate,
+        # Real BPI 2019 SAP procurement process intelligence features
+        "is_three_way_after_gr": float(pc.get("is_three_way_after_gr", 1.0 if item_cat == "3-way match, invoice after GR" else 0.0)),
+        "is_three_way_before_gr": float(pc.get("is_three_way_before_gr", 1.0 if item_cat == "3-way match, invoice before GR" else 0.0)),
+        "gr_based_inv_verif_flag": float(pc.get("gr_based_inv_verif_flag", 1.0 if pc.get("gr_based_inv_verif") else 0.0)),
+        "pre_price_change_count": float(pc.get("pre_price_change_count", 0.0)),
+        "pre_qty_change_count": float(pc.get("pre_qty_change_count", 0.0)),
+        "pre_po_to_ir_days": float(pc.get("pre_po_to_ir_days", 0.0)),
+        "pre_gr_to_ir_days": float(pc.get("pre_gr_to_ir_days", -1.0)),
+        "pre_event_count": float(pc.get("pre_event_count", 0.0)),
+        "has_srm_approval": float(pc.get("has_srm_approval", 1.0 if mgr_present else 0.0)),
+        "has_debit_memo": float(pc.get("has_debit_memo", 0.0)),
+        "vendor_prior_rework_rate": float(pc.get("vendor_prior_rework_rate", 0.0)),
     }
 
 
@@ -229,6 +255,17 @@ def build_feature_dataframe(
             "elevated_vendor_mild_overbill": ((hist_disp > 0.22) & (rel_diff > 0.015)).astype(float),
             "unverified_bank_x_amount": (1.0 - verified_bank) * log_amt,
             "vendor_risk_composite": 0.5 * hist_disp + 0.5 * hist_inv,
+            "is_three_way_after_gr": 0.0,
+            "is_three_way_before_gr": 0.0,
+            "gr_based_inv_verif_flag": 0.0,
+            "pre_price_change_count": 0.0,
+            "pre_qty_change_count": 0.0,
+            "pre_po_to_ir_days": 0.0,
+            "pre_gr_to_ir_days": -1.0,
+            "pre_event_count": 0.0,
+            "has_srm_approval": mgr_ok.astype(float),
+            "has_debit_memo": 0.0,
+            "vendor_prior_rework_rate": 0.0,
         }
     )
     return feat[FEATURE_COLUMNS]
