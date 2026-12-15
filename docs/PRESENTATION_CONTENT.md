@@ -1,7 +1,7 @@
 # TrustChain AI — 12-Slide Presentation Content
 
 ### Slide 1: Title & Vision
-- **TrustChain AI: Self-Auditing Enterprise Decision Intelligence Platform** (SpectoV SNH-AI-05)
+- **TrustChain AI — Self-Auditing Decision Intelligence Platform**
 - Evidence-grounded, contradiction-aware, self-auditing AI with calibrated confidence and closed-loop feedback.
 
 ### Slide 2: Real-World Enterprise Problem

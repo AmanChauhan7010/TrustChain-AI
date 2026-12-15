@@ -1,6 +1,6 @@
-# TrustChain AI — Judges & Technical Reviewer Guide
+# TrustChain AI — Self-Auditing Decision Intelligence Platform: Technical Architecture Guide
 
-## 1. Problem Statement (SpectoV SNH-AI-05)
+## 1. Problem Statement & Product Vision
 Enterprise AI systems often emit bare recommendations (`Decision: APPROVE`) without revealing evidence provenance, conflicting claims, missing inputs, calibrated uncertainty, policy constraints, or post-decision error attribution. TrustChain AI solves this by embedding an auditable, self-verifying decision architecture around invoice verification and fraud-risk assessment.
 
 ## 2. Proposed Solution & Unique Innovation
@@ -30,7 +30,7 @@ Document/Case -> Ingestion & Injection Guard -> Evidence & SHA-256 Provenance
 - **Known Limitations:** Synthetic internal datasets, Kaggle 404 blocker, local SQLite hash-chaining (not blockchain), and policy/schema mismatch on external USD datasets (`43.4%` manual review).
 
 ## 5. Requirement-to-Feature-to-Test Mapping
-| SpectoV Requirement | Implemented Feature | Verified Automated Test |
+| Functional Capability | Implemented Feature | Verified Automated Test |
 |---|---|---|
 | Evidence & Provenance | `EvidenceExtractionEngine` + SHA-256 `provenance_hash` | `test_error_attribution_and_provenance_hash` |
 | Contradiction Detection | Layer 1 rules + Layer 2 `DeBERTa-v3-xsmall` NLI | `test_nli_vs_offline_fallback_modes` |

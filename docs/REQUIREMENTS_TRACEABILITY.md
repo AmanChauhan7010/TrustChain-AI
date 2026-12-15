@@ -1,6 +1,6 @@
-# SpectoV Requirements Traceability Matrix (SNH-AI-05)
+# TrustChain AI — Functional Traceability Matrix
 
-| # | SpectoV Requirement | Implementation Module | API Endpoint | UI Feature | Automated Test | Demo Scenario |
+| # | Functional Capability | Implementation Module | API Endpoint | UI Feature | Automated Test | Demo Scenario |
 |---|---|---|---|---|---|---|
 | 1 | Identify evidence used | `backend/app/services/evidence/extractor.py` | `GET /decisions/{id}/evidence` | Decision Intelligence & Evidence Explorer | `test_core_engines.py` | DEMO-001..007 |
 | 2 | Track source provenance | `EvidenceObject.provenance_hash`, `extractor.py` | `GET /decisions/{id}/evidence` | Node & Source Provenance Inspector | `test_error_attribution_and_provenance_hash` | DEMO-001..007 |

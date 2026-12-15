@@ -287,7 +287,7 @@ export default function App() {
             NLI: {health.nli_status === "DEGRADED_HEURISTIC_FALLBACK" ? "Fallback Heuristic Active" : "DeBERTa NLI Ready"}
           </div>
         )}
-        <div className="text-[10px] text-[#94A3B8]">SpectoV SNH-AI-05 · Decision Support</div>
+        <div className="text-[10px] text-[#94A3B8]">TrustChain AI · Decision Support</div>
       </div>
     </div>
   );

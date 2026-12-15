@@ -62,6 +62,6 @@
 
 ## 3. Design Trade-offs
 1. **CPU-Friendly DeBERTa-v3-xsmall + Single-Threaded Torch on Apple Silicon**: Avoids heavy multi-GB LLMs and prevents macOS OpenMP thread collisions while delivering real transformer NLI inference in ~13 ms per case after warm-up.
-2. **Local SQLite + SHA-256 Hash Chaining**: Lightweight zero-infrastructure persistence suitable for a local hackathon prototype; explicitly documented as local tamper-evidence rather than distributed blockchain immutability.
+2. **Local SQLite + SHA-256 Hash Chaining**: Lightweight zero-infrastructure persistence suitable for single-node enterprise deployments and self-contained evaluation; explicitly documented as local tamper-evidence rather than distributed blockchain immutability.
 3. **Separate Risk Model vs Confidence Meta-Model**: Prevents treating risk probability `P(invalid)` as decision correctness confidence `P(decision == truth)`.
 4. **Offline-First Design**: External Gemini API extraction is strictly optional and bounded; all core decisioning, NLI, policies, auditing, and feedback work 100% offline.

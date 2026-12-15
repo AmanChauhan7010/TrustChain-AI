@@ -8,7 +8,7 @@
 - **Anti-Leakage:** Chronological timestamps (`2024-01-01` to `2026-06-20`), pre-invoice vendor running stats, hidden latent factors discarded before CSV serialization.
 
 ## 2. Feature Engineering & Cost-Sensitive Model Selection
-28 deterministic shared features ([features.py](file:///Users/amanchauhan/spectoV/backend/app/ml/features.py)), including interaction terms (`amount_x_dispute_interaction`, `new_vendor_spike`, `elevated_vendor_mild_overbill`, `unverified_bank_x_amount`, `vendor_risk_composite`).
+28 deterministic shared features ([features.py](../backend/app/ml/features.py)), including interaction terms (`amount_x_dispute_interaction`, `new_vendor_spike`, `elevated_vendor_mild_overbill`, `unverified_bank_x_amount`, `vendor_risk_composite`).
 
 ### Validation & Dev-Test Comparison (`seed=42`, `n=1,500` per split)
 - **Validation Selection (PR-AUC):** Logistic Regression (`0.6100`) > XGBoost (`0.5746`) > Random Forest (`0.5502`).

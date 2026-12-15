@@ -1,9 +1,9 @@
 {
-  "release_name": "TrustChain AI",
+  "release_name": "TrustChain AI \u2014 Self-Auditing Decision Intelligence Platform",
   "version": "1.0.1",
-  "generated_at": "2026-12-08T06:18:38.026819+00:00",
+  "generated_at": "2026-12-15T05:44:42.791141+00:00",
   "archive": "TrustChain_AI_Production_Release_v1.0.1.zip",
-  "file_count": 196,
+  "file_count": 177,
   "policy_config_version": "1.0.84",
   "nli_model": "cross-encoder/nli-deberta-v3-xsmall@a150876415327c80daeff35ca6f68f5ed8cf5c24",
   "models": {
@@ -18,28 +18,33 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size_bytes": 1056,
-      "sha256": "ef47acdf85ed35264ec5ecc1a78fbbc413a84a37a5091aa351381fae17e737e0"
+      "size_bytes": 1285,
+      "sha256": "8b82fe449aa7b70c57cc43d2b0ac399565bc81d7cee2d04797d51f30c0095504"
     },
     {
       "path": ".gitignore",
-      "size_bytes": 233,
-      "sha256": "a92f3fa67213684fc46da26e7e07e1a3bdb0fe0fb7ebc2bed400453c1bc5e088"
+      "size_bytes": 280,
+      "sha256": "6eebe3af8498e3941f36af5bc661aa80879bdef61a1d406c47d0510cc7d54714"
     },
     {
       "path": "Dockerfile",
-      "size_bytes": 1531,
-      "sha256": "9dd6eca298ae07583c89a125f1c9954fe82a7e9820b29e840052f97b5a15544e"
+      "size_bytes": 1558,
+      "sha256": "96ba100dbfbdcd57605184afdcae2edc0d3d5c4e5a73738fb71dc2abc3b95fca"
     },
     {
       "path": "Makefile",
-      "size_bytes": 642,
-      "sha256": "34ef9718e7f5e4102d2ca927d0b935409f5154605bb3b0870649b975c0335ac9"
+      "size_bytes": 647,
+      "sha256": "c87d6c8c14dde67493b2f13f170381098f5b30e3e851495c394e22e19673bb59"
     },
     {
       "path": "README.md",
-      "size_bytes": 8187,
-      "sha256": "2ebf43492df7566e6ad032a37f566500bc068b9ec851b6b89f31a65bf5c1f806"
+      "size_bytes": 8171,
+      "sha256": "30d8cec9845fc5d1e252da9884fab8d49a48d24c62bbe02c4e6776407b056826"
+    },
+    {
+      "path": "api/index.py",
+      "size_bytes": 1623,
+      "sha256": "66eaf29a79ac4cb531d17e89d02d549ebe1343faf9e5b0d108ab53cb5ac41b63"
     },
     {
       "path": "backend/app/__init__.py",
@@ -68,8 +73,8 @@
     },
     {
       "path": "backend/app/core/config.py",
-      "size_bytes": 3348,
-      "sha256": "bb8014a90ca9b9354b239803034bd993444ddbadb502bd3f94b697b0d396be67"
+      "size_bytes": 4243,
+      "sha256": "9618d1acb54d24665c8b06b99e7b990516b3562d061ff8165459ce3ea3ee0e87"
     },
     {
       "path": "backend/app/core/exceptions.py",
@@ -93,13 +98,13 @@
     },
     {
       "path": "backend/app/database/session.py",
-      "size_bytes": 1958,
-      "sha256": "ed3b7d75f57dae1624fccebe01127df0abc211c52f673f5739285795d9885721"
+      "size_bytes": 1966,
+      "sha256": "0e017a682b99f9a4887962cd16289ac67bd2e4de5bf421686d836f6df3ec0ab2"
     },
     {
       "path": "backend/app/main.py",
-      "size_bytes": 7661,
-      "sha256": "4228dbf93188962a208098fcc8dbfd3e3eb9790682cd0d72e7f3a4cb9c5a0a99"
+      "size_bytes": 8266,
+      "sha256": "aeb6804663fc3172c80ffdb20b6673a0da28604b65167081638a801fb18359a8"
     },
     {
       "path": "backend/app/ml/__init__.py",
@@ -108,8 +113,8 @@
     },
     {
       "path": "backend/app/ml/confidence_features.py",
-      "size_bytes": 18041,
-      "sha256": "52ba7ed7b219750c88c3f5b7d27be200c23ef7abbc69826d094c8def6358ca11"
+      "size_bytes": 18831,
+      "sha256": "647d4e59e7c68cfffb70cc468e81ec2ff0e91885387a3aeb35c35f89e6f17aa9"
     },
     {
       "path": "backend/app/ml/features.py",
@@ -118,8 +123,8 @@
     },
     {
       "path": "backend/app/ml/train_models.py",
-      "size_bytes": 24426,
-      "sha256": "0100cba09fc59dae9944e9537c8081b55bbc4507e2fe1b72ec15fafc807087ae"
+      "size_bytes": 23678,
+      "sha256": "fa7f446af3b547e42108c32ac00d11e9a8d9a6213afa070b443e6c2097656428"
     },
     {
       "path": "backend/app/schemas/__init__.py",
@@ -158,8 +163,8 @@
     },
     {
       "path": "backend/app/services/contradiction/detector.py",
-      "size_bytes": 24181,
-      "sha256": "3f934cd085ab1261a219c57f801ca32ea680f13e0e37a8682b5a7aacca00ab3c"
+      "size_bytes": 24855,
+      "sha256": "883d4dd475fc1179621b2adbb019a01969311fe1376067e921488b117ca8704b"
     },
     {
       "path": "backend/app/services/decision/orchestrator.py",
@@ -168,8 +173,8 @@
     },
     {
       "path": "backend/app/services/decision/risk_engine.py",
-      "size_bytes": 7921,
-      "sha256": "597cc4de6e0f8d6b407041d19423d6869fa84a8b3bc0d626210201af5d758360"
+      "size_bytes": 7934,
+      "sha256": "3ba89bddcd3bdf4285a31e7479105491dab4d3f6165e5445d92119564d86876d"
     },
     {
       "path": "backend/app/services/evidence/extractor.py",
@@ -188,8 +193,8 @@
     },
     {
       "path": "backend/app/services/feedback/engine.py",
-      "size_bytes": 23242,
-      "sha256": "9c6270dc9da6eb780a9322740e958428d93005e4a83fa2dfd528a27a281d98ce"
+      "size_bytes": 23198,
+      "sha256": "98725208cfaa69576889748eb48e6ac0ec4a94585ef6f978d2cc9ce427eac184"
     },
     {
       "path": "backend/app/services/graph/builder.py",
@@ -203,8 +208,8 @@
     },
     {
       "path": "backend/app/services/policies/engine.py",
-      "size_bytes": 15795,
-      "sha256": "2ff4355e71d49ad36dcb2de7994e6b9e36587ed34ad5753863144796645d867b"
+      "size_bytes": 16125,
+      "sha256": "6193d1b368dd4e15b21d2042da2e5a80ee344d1f681909d8a85a6882f2cd67a6"
     },
     {
       "path": "backend/app/services/procurement/__init__.py",
@@ -233,8 +238,8 @@
     },
     {
       "path": "backend/tests/conftest.py",
-      "size_bytes": 1190,
-      "sha256": "a75721ac37c2f95e4c1780975fc437fb4b8d1f03cd0c4b3aaf3ff257b90f3378"
+      "size_bytes": 1576,
+      "sha256": "b1ae81ec4b682107f4767232dc3aadb97f6106b592925926aeb4d5d0cac55b37"
     },
     {
       "path": "backend/tests/test_api_and_e2e.py",
@@ -273,8 +278,8 @@
     },
     {
       "path": "backend/tests/test_phase2_comprehensive.py",
-      "size_bytes": 12986,
-      "sha256": "2964ce2f3c253a943aa300a99d907de0f18cbfcf99eb253fc10247d91845e079"
+      "size_bytes": 18309,
+      "sha256": "f1728a7c8f33afd76353ded5084360da64135c557091e3a3f48c15441bbae639"
     },
     {
       "path": "backend/tests/test_security_rbac.py",
@@ -448,8 +453,8 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "size_bytes": 6158,
-      "sha256": "a0cd34a7cd4e66ce1679101d49383cd1ae3fb5292b79645e8b633d68345e7a6f"
+      "size_bytes": 6195,
+      "sha256": "358fe518e283c2459ca757199e8f135da95f589a32570547c95104c41e5b9722"
     },
     {
       "path": "docs/DATASET_DOCUMENTATION.md",
@@ -458,8 +463,8 @@
     },
     {
       "path": "docs/DEMO_SCRIPT.md",
-      "size_bytes": 2968,
-      "sha256": "734f60dc436fc11146e810bc1335e47fa5efbb0d7f7ae102719ee1b8ebce1491"
+      "size_bytes": 2984,
+      "sha256": "2a7f5d98649f5b2013f1c1b151e4f57e027a5b1529720db75855462c13564ce3"
     },
     {
       "path": "docs/DEPLOYMENT_GUIDE.md",
@@ -472,19 +477,14 @@
       "sha256": "b0be9fb32116bed06ba362d90dd12b0a28160c0a2c842b47d9c0e971f0184c80"
     },
     {
-      "path": "docs/JUDGES_GUIDE.md",
-      "size_bytes": 5515,
-      "sha256": "0287afc9aa71358721009979f0a40c020007cad0852bcdc712fe17c6f47de8f0"
-    },
-    {
       "path": "docs/KNOWN_LIMITATIONS.md",
       "size_bytes": 2898,
       "sha256": "d3d97a3a72e166d125b632707c4d0ada93ca2a3f5a2353a70ff3839ddabdcc3b"
     },
     {
       "path": "docs/ML_METHODOLOGY.md",
-      "size_bytes": 4632,
-      "sha256": "3c3d14702c5e7c440ed85d65484c7cd030f308f8e988acc58338a4b93a61a12a"
+      "size_bytes": 4601,
+      "sha256": "242dba8c53969411f07bbcce4a060793082159b55b6b0fb731f4cfbc789256f3"
     },
     {
       "path": "docs/OPERATIONS_GUIDE.md",
@@ -493,8 +493,8 @@
     },
     {
       "path": "docs/PRESENTATION_CONTENT.md",
-      "size_bytes": 3807,
-      "sha256": "199aeb659245b6f63a0230d52cf89e427a02e177d54a00ad0f6fd08813d66e83"
+      "size_bytes": 3779,
+      "sha256": "e1ff3e3e2a6362c5c5ecc712b2f4aa6dcaacac108c08006847da7e5da410d2ae"
     },
     {
       "path": "docs/QUICK_START.md",
@@ -503,8 +503,8 @@
     },
     {
       "path": "docs/REQUIREMENTS_TRACEABILITY.md",
-      "size_bytes": 3701,
-      "sha256": "0dc40deff38313175c0433e0805c5250ecbfeee579d70e8acb10fb057a703dd9"
+      "size_bytes": 3699,
+      "sha256": "75080817ff315879ef933365a2f6bbc2615fa443fe119272f7cfdc80642f724e"
     },
     {
       "path": "docs/SECURITY_MODEL.md",
@@ -512,14 +512,19 @@
       "sha256": "1a40a96bc9ba508a750cd67d40c2de6105ac1727ed9f339d433d9a7756799c24"
     },
     {
+      "path": "docs/TECHNICAL_FAQ.md",
+      "size_bytes": 11684,
+      "sha256": "bb5c385742bedfec6ee25a6326b8c060124ff26ed2e98327fc14f2755d93723d"
+    },
+    {
+      "path": "docs/TECHNICAL_GUIDE.md",
+      "size_bytes": 5555,
+      "sha256": "f811bb922a9e1153ed27d3f2cebff87c6909669794e68520f2acc05c2fd185b9"
+    },
+    {
       "path": "docs/UI_UX_ARCHITECTURE.md",
       "size_bytes": 3038,
       "sha256": "4de36e73e0bc1fee7ef9109c9eb09a2af02a84c63e0e821106925dcaf788ae5f"
-    },
-    {
-      "path": "docs/VIVA_PREPARATION.md",
-      "size_bytes": 11663,
-      "sha256": "9ea3089653b6a4681047ba96d0e84c49e44b97f58c962216d4f228c117d0c547"
     },
     {
       "path": "experiments/run_auditor_and_confidence_challenge.py",
@@ -552,24 +557,9 @@
       "sha256": "422a8874b3a5daf1bd312eb7e3f4415fb736f386a03d38214771a6da557ee703"
     },
     {
-      "path": "frontend/dist/assets/index-7rNsHvI6.css",
-      "size_bytes": 49537,
-      "sha256": "ee8d45d74880fab9a0cece110ad1e1b7f11f222e5e36a6bb19bfafbb229d8752"
-    },
-    {
-      "path": "frontend/dist/assets/index-COaF0t3q.js",
-      "size_bytes": 919579,
-      "sha256": "6ded359b34db1c37e038575cfeb9f9dfeff1b54a83da90dc9bea27f165e8e59a"
-    },
-    {
-      "path": "frontend/dist/index.html",
-      "size_bytes": 532,
-      "sha256": "6c5018d1159a74ede8165e7cd2c6c0bd6083361ef7d9b97d6ea5de98aa0b3734"
-    },
-    {
       "path": "frontend/index.html",
-      "size_bytes": 434,
-      "sha256": "652b3dff097a8af012c10ad18d729a1934077c8277fec00798b494449d8d5fb9"
+      "size_bytes": 443,
+      "sha256": "634941489aad8b5992c87ba3592e314caefbc75b7ed3108cc678c637b3a726f6"
     },
     {
       "path": "frontend/package-lock.json",
@@ -588,8 +578,8 @@
     },
     {
       "path": "frontend/src/App.tsx",
-      "size_bytes": 20634,
-      "sha256": "58998ed3b0b75c25941cb515f7db0edbab5abc83c7c75bc70c18bb9b32a578cb"
+      "size_bytes": 20630,
+      "sha256": "40d904aa28595f4cd74573f18d7115cc41d23ce80b0a497bff4d4d92b8d16b06"
     },
     {
       "path": "frontend/src/api.ts",
@@ -703,48 +693,8 @@
     },
     {
       "path": "pytest.ini",
-      "size_bytes": 50,
-      "sha256": "e317b4ea9380c31b982e3e43cd60ba7103515d0bcf4f21c57d005ca8fd0f8bb3"
-    },
-    {
-      "path": "reports/BROWSER_TEST_REPORT.md",
-      "size_bytes": 3208,
-      "sha256": "e340476cabd3c700ff0ed2a1a5f33422dc21cd6cdc113e370cd6b2297088051a"
-    },
-    {
-      "path": "reports/DEPLOYMENT_VERIFICATION.md",
-      "size_bytes": 2667,
-      "sha256": "2d5b4d649e3e9e591872ed3d51c46e2d93b5842f007b1d50e067055ceff99fe5"
-    },
-    {
-      "path": "reports/FINAL_TEST_RESULTS.md",
-      "size_bytes": 3323,
-      "sha256": "788f9a9f24bc1b288ae6056899670231ce2e9453d8b6c62b7b80772118510f36"
-    },
-    {
-      "path": "reports/PERFORMANCE_REPORT.md",
-      "size_bytes": 1962,
-      "sha256": "d2b4d1fb97b1a6d08de570d3d373b9768b3f83b90d1f7ac9b1e7a69ff03a241a"
-    },
-    {
-      "path": "reports/PRODUCTION_READINESS_REPORT.md",
-      "size_bytes": 6259,
-      "sha256": "157be01f6c9745ba8652fd2f3782f23b5ee305716c58d29e79625004fb15ffb6"
-    },
-    {
-      "path": "reports/RELEASE_ACCEPTANCE_MATRIX.md",
-      "size_bytes": 2755,
-      "sha256": "a120f5a8209233ec4f2f763b62a01bd4d4d31f5042bb6245e4cda71633cbb421"
-    },
-    {
-      "path": "reports/SECURITY_AUDIT.md",
-      "size_bytes": 2875,
-      "sha256": "e7343602ba5ac7dfb8725cb8be2a1c4ee7e6dc96d71a1c2117be9f3bfcb11887"
-    },
-    {
-      "path": "reports/UNSEEN_CHALLENGE_REPORT.md",
-      "size_bytes": 3384,
-      "sha256": "33c286bf18693ee5340388443677d45218d81a067c3cd34fc23d6ae09e8faeba"
+      "size_bytes": 177,
+      "sha256": "9deae218307477cece1715a90585118c59b81897ee49ef6a6912629b0e20a7f8"
     },
     {
       "path": "reports/figures/ablation_comparison.png",
@@ -852,64 +802,14 @@
       "sha256": "2df04a06f112e4020f73694f9e4917fd6405e1f0379bac9e38e7481bc66f7fda"
     },
     {
-      "path": "reports/ui_screenshots/audit_center_1440x900.png",
-      "size_bytes": 189506,
-      "sha256": "eac071299490923060def8e76c2f0455695de8316e6008f6bd2bd1dd3327c9a3"
-    },
-    {
-      "path": "reports/ui_screenshots/decision_intelligence_1440x900.png",
-      "size_bytes": 208666,
-      "sha256": "0a50481dc64c0a9634f9c1d4d2a01c1bd9bc8cc062606c7bc433d60284c3f85f"
-    },
-    {
-      "path": "reports/ui_screenshots/evaluate_invoice_1440x900.png",
-      "size_bytes": 225521,
-      "sha256": "1dc0ffbd6c14f7fa877de49384f50d2114ac8f4e46b1cdfcc839ecfea866a789"
-    },
-    {
-      "path": "reports/ui_screenshots/evidence_demo001.png",
-      "size_bytes": 159003,
-      "sha256": "060202f44985b1f74942143aa97585dfca99ebd7e1613b86793b361098a0c4bd"
-    },
-    {
-      "path": "reports/ui_screenshots/evidence_demo002.png",
-      "size_bytes": 173286,
-      "sha256": "9452710856989f3cef0e9c08ca98897b051f3a4e585ffc9d100315e96d6086af"
-    },
-    {
-      "path": "reports/ui_screenshots/evidence_test1.png",
-      "size_bytes": 143636,
-      "sha256": "a84441dddcdbd8bcfa0a65ea6417df21e1c93ebf09b15a66f3ae4ede62761afe"
-    },
-    {
-      "path": "reports/ui_screenshots/feedback_1440x900.png",
-      "size_bytes": 168374,
-      "sha256": "d708e041787c05ec583cda3b54cee9fae9fd9c37acf523e1504626d0092e36fe"
-    },
-    {
-      "path": "reports/ui_screenshots/mobile_overview_390x844.png",
-      "size_bytes": 50898,
-      "sha256": "c5d5680c0178e5ef6d2163f484db2a33abc078ab6be2c1843c058b6be0f2b11a"
-    },
-    {
-      "path": "reports/ui_screenshots/model_performance_1440x900.png",
-      "size_bytes": 119630,
-      "sha256": "33cb4e4994e98f22a3b014a15b39e94b55c2d7a86b666735ef610398c640a3bb"
-    },
-    {
-      "path": "reports/ui_screenshots/overview_1440x900.png",
-      "size_bytes": 151247,
-      "sha256": "bec0a6c7cd652537aa5f13e1b8785c54c0ba6ea226ed85ef56e7d477ff8145d4"
-    },
-    {
-      "path": "reports/ui_screenshots/policies_1440x900.png",
-      "size_bytes": 195643,
-      "sha256": "bc22c672f351f30af7a30f80b09a3c5cb656787639aa82401cbea9caadee8632"
+      "path": "requirements-full.txt",
+      "size_bytes": 249,
+      "sha256": "ad85152f262559e14d82f92c29096e38db6dec913dea6033f964706aab1ff959"
     },
     {
       "path": "requirements.txt",
-      "size_bytes": 647,
-      "sha256": "09601bf69ce8869e8cb2360186acebb84764664529ee3e518f1a563fe239e160"
+      "size_bytes": 349,
+      "sha256": "381e3a38465733c5c3c6b0d36884d0f97ec4359eb537e37f721b06db0b0620af"
     },
     {
       "path": "scripts/acquire_public_datasets.py",
@@ -943,8 +843,8 @@
     },
     {
       "path": "scripts/download_models_and_datasets.py",
-      "size_bytes": 5187,
-      "sha256": "260949733c139edd2bc2a8bf0bbc1241154db76c924ba3bf42bc3ff18f54d2cf"
+      "size_bytes": 5537,
+      "sha256": "80b647664d501427f65b679e2cbe93256101df9893921845b39bc4ee9209d55a"
     },
     {
       "path": "scripts/evaluate_nli_parity.py",
@@ -973,8 +873,8 @@
     },
     {
       "path": "scripts/setup.sh",
-      "size_bytes": 2275,
-      "sha256": "71849d1c119c0cb8bc2cbb51ba300b5d33ec2ae7679d4edb05349b3cc62e8e19"
+      "size_bytes": 2285,
+      "sha256": "88973a6712e1243f8a4a465194db9f8fa9f01c1d1116be2a48c971c353478f52"
     },
     {
       "path": "scripts/start_demo.sh",
@@ -990,6 +890,11 @@
       "path": "scripts/start_production.sh",
       "size_bytes": 1045,
       "sha256": "5f74c13ce52b6b7f698490d4f2d360906f74a19146da20e0ffaf7279d298f408"
+    },
+    {
+      "path": "vercel.json",
+      "size_bytes": 711,
+      "sha256": "15181e6afb39d08e27107837834ecc02972d8b16c7d00984c9bcb3f23f5a88e9"
     }
   ]
 }

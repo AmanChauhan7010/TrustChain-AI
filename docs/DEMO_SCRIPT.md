@@ -1,4 +1,4 @@
-# TrustChain AI — 4.5-Minute Live Hackathon Demonstration Script
+# TrustChain AI — Self-Auditing Decision Intelligence Platform: Live Walkthrough
 
 ## 0:00 – 0:30 | Why Normal AI Decisions Are Insufficient
 - **Speaker:** "Conventional invoice automation outputs a bare `APPROVE` or opaque risk score. It misses semantic contradictions, violates mandatory compliance rules, and cannot verify whether its own provisional decision is trustworthy."

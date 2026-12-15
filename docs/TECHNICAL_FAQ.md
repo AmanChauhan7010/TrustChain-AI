@@ -1,4 +1,4 @@
-# TrustChain AI — Technical Viva Preparation (42 Questions & Answers)
+# TrustChain AI — Technical Architecture & Engineering FAQ (42 Questions & Answers)
 
 ### Machine Learning, Cost Optimization & Feature Engineering
 1. **Why did your pipeline select Logistic Regression over XGBoost?**  
@@ -21,7 +21,7 @@
    On 110 clean + 110 fault-injected cases: `1.000` precision, `1.000` recall, `1.000` F1, `0.0%` false alarm rate, `100` unsafe approvals intercepted (`100` leaked without auditor), at `0.112 ms` average latency.
 9. **Why not ask an LLM to audit its own decision?**  
    Self-critique with the same LLM shares identical hallucinations and prompt-injection exposure. Deterministic invariant checking guarantees predictable governance.
-10. **How can judges see the self-auditor intercept a decision live?**  
+10. **How can reviewers observe the self-auditor intercept a decision live?**  
     In `New Decision & What-If`, selecting a Controlled Fault-Injection mode injects a fault post-provisionally, and the **Self-Audit Inspection Panel** on `Decision Intelligence` displays the provisional decision, detected issue, auditor override, final decision, and execution time.
 
 ### Natural Language Inference (NLI) & Contradiction Detection

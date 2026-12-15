@@ -1,4 +1,4 @@
-# 🛡️ TrustChain AI — Self-Auditing Decision Intelligence Engine
+# 🛡️ TrustChain AI — Self-Auditing Decision Intelligence Platform
 
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
@@ -62,7 +62,7 @@ flowchart TD
 
 ### Directory Structure
 ```text
-spectoV/
+TrustChain-AI/
 ├── backend/
 │   ├── app/
 │   │   ├── api/            # REST routes (dual /api mount)
@@ -107,7 +107,7 @@ spectoV/
 1.  **Clone the Repository**
     ```bash
     git clone <your-repository-url>
-    cd spectoV
+    cd TrustChain-AI
     ```
 
 2.  **Run Automated Setup** *(creates `.venv`, installs dependencies, builds `frontend/dist`, provisions pinned NLI model)*
@@ -180,4 +180,4 @@ docker compose up --build
 ## 📚 Documentation
 
 - **Architecture & Design:** [Architecture](docs/ARCHITECTURE.md) · [ML Methodology](docs/ML_METHODOLOGY.md) · [API Reference](docs/API_REFERENCE.md) · [Known Limitations](docs/KNOWN_LIMITATIONS.md)
-- **Release `v1.0.1` Audits:** [Production Readiness](reports/PRODUCTION_READINESS_REPORT.md) · [Final Test Results](reports/FINAL_TEST_RESULTS.md) · [Security Audit](reports/SECURITY_AUDIT.md) · [Browser QA Report](reports/BROWSER_TEST_REPORT.md)
+- **Operations & Governance:** [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) · [Security Model](docs/SECURITY_MODEL.md) · [Operations Guide](docs/OPERATIONS_GUIDE.md) · [Release Manifest](reports/RELEASE_MANIFEST.json)
